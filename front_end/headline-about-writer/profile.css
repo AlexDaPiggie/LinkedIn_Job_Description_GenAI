@@ -1,0 +1,18 @@
+/* Headline and About writer. Uses builder.css fields and writer.css steps. */
+.template-page.profile-page > .profile-app { max-width: 880px; }
+.profile-app textarea#sourceInput { min-height: 220px; }
+.profile-source-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.profile-options { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin: 12px 0; }
+.profile-result[hidden] { display: none; }
+.profile-result h3 { margin: 0 0 8px; font-size: 1.0625rem; color: var(--ink); }
+.profile-headlines { margin: 0 0 28px; padding: 0; list-style: none; }
+.profile-headline { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.profile-headline textarea { min-height: 0; }
+.profile-app .profile-headline textarea { min-height: 58px; font-size: 15px; }
+.profile-app textarea#aboutInput { min-height: 300px; font-size: 15px; line-height: 1.6; }
+.profile-foot { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 6px; }
+.profile-foot button, .profile-undo { padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; color: var(--ink); font: 500 13px var(--body-font); cursor: pointer; }
+.profile-undo[hidden] { display: none; }
+@media (max-width: 640px) {
+  .profile-options { grid-template-columns: 1fr; }
+}

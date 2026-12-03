@@ -6,6 +6,7 @@ from typing import Literal, NamedTuple
 
 from pydantic import BaseModel, Field
 
+from src.agent.cleanup import clean_text
 from src.agent.parser import strip_json
 from src.llm.client import generate_text
 from src.llm.models import MODEL_FALLBACKS
@@ -110,20 +111,11 @@ def is_off_limits(text: str) -> bool:
     return bool(_OFF_LIMITS.search(text))
 
 
-def _clean(value) -> str:
-    """Returns a model string without Markdown marks or long dashes, capped."""
-    if not isinstance(value, str):
-        return ""
-    text = value.replace("**", "").replace("__", "")
-    text = re.sub(r"\s*—\s*", " - ", text).replace("–", "-")
-    return text.strip()[:MAX_FIELD_CHARS]
-
-
 def _read_question(item) -> Question | None:
     """Returns a usable question, or None if it is incomplete or off limits."""
     if not isinstance(item, dict):
         return None
-    fields = {name: _clean(item.get(name)) for name in Question.model_fields}
+    fields = {name: clean_text(item.get(name))[:MAX_FIELD_CHARS] for name in Question.model_fields}
     if not all(fields[name] for name in ("skill", "question", "strong", "weak")):
         return None
     if is_off_limits(fields["question"]) or is_off_limits(fields["follow_up"]):
@@ -148,7 +140,7 @@ def parse_kit(text: str, length: str) -> Kit:
     questions = [question for question in map(_read_question, items) if question]
     if len(questions) < plan.minimum:
         raise ValueError("Too few usable questions")
-    return Kit(role=_clean(data.get("role")) or "Interview", questions=questions[: plan.questions])
+    return Kit(role=clean_text(data.get("role"))[:MAX_FIELD_CHARS] or "Interview", questions=questions[: plan.questions])
 
 
 def write_kit(request: KitRequest) -> Kit:

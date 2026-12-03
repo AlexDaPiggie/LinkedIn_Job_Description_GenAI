@@ -85,6 +85,7 @@ sequenceDiagram
 | `front_end/linkedin-post-writer/` | Post editor and preview; `post-core.js` is DOM-free. AI drafts come from `agent/post_writer.py` via `/post/draft` |
 | `front_end/interview-kit/` | Interview questions and scoring sheet; `kit-core.js` is DOM-free. Kits come from `agent/interview_kit.py` via `/interview/kit`. `front_end/guest-check.js` is the shared bot check |
 | `front_end/pay-transparency-checker/` | Pay rule check page. Logic in `quality/pay_check.py`, rules and their review date in `quality/jurisdictions.py` |
+| `front_end/headline-about-writer/` | Headline and About text from a resume, via `agent/profile_writer.py` and `/profile/draft` |
 | `front_end/resume-builder/` | Resume builder, browser only. `cv-core.js` is DOM-free and tested in `tests/js/` |
 | `tests/` | Offline tests; paid model tests are marked `live` |
 

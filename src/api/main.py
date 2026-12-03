@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from src.api.config import PRODUCTION_ORIGINS
-from src.api.routers import auth, interview, jobs, matching, pay, payments, posts, public
+from src.api.routers import auth, interview, jobs, matching, pay, payments, posts, profile, public
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent.parent / "front_end"
 
@@ -45,6 +45,7 @@ app.include_router(matching.router)
 app.include_router(posts.router)
 app.include_router(interview.router)
 app.include_router(pay.router)
+app.include_router(profile.router)
 
 # Serve the static frontend at "/". Must be mounted after all API routes.
 if FRONTEND_DIR.exists():
