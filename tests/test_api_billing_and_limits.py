@@ -486,3 +486,50 @@ def test_caller_cannot_choose_the_ai_model(client, monkeypatch, path, extra):
     body = {**extra, "provider": "other", "model": "vendor/very-expensive-model"}
     assert client.post(path, json=body).status_code == 200
     assert used == [(DEFAULT_PROVIDER, DEFAULT_MODEL)]
+
+
+# --- text sent to the AI has a size limit -----------------------------------
+
+HUGE = "x" * 40_000
+
+OVERSIZED = [
+    ("/generate", {"job_info": {**JOB_INFO, "role_summary": HUGE}}),
+    ("/generate", {"job_info": {**JOB_INFO, "requirements": ["skill"] * 5_000}}),
+    ("/generate", {"job_info": JOB_INFO, "skipped_fields": [HUGE]}),
+    ("/refine", {"company_name": HUGE, "current_draft": DRAFT, "user_request": "shorter"}),
+    ("/refine", {"company_name": "Acme", "current_draft": {**DRAFT, "about_role": HUGE}, "user_request": "shorter"}),
+    ("/refine", {"company_name": "Acme", "current_draft": DRAFT, "user_request": "shorter", "job_info": {"a": HUGE}}),
+    ("/quick-edit", {"current_draft": {**DRAFT, "requirements": [HUGE]}, "action": "shorter"}),
+    ("/regenerate-section", {"current_draft": {**DRAFT, "title": HUGE}, "section": "about_role"}),
+    ("/regenerate-section", {"current_draft": DRAFT, "section": "about_role", "job_info": {"a": HUGE}}),
+    ("/quality", {"draft": {**DRAFT, "about_company": HUGE}}),
+]
+
+
+@pytest.mark.parametrize("path, body", OVERSIZED)
+def test_oversized_input_is_rejected_before_any_work(client, monkeypatch, path, body):
+    sign_in()
+    called = []
+
+    def record(*args, **kwargs):
+        called.append(path)
+        raise RuntimeError("must not run")
+
+    for name in ("stream_generate_job_description", "stream_refine_job_description",
+                 "quick_edit_job_description", "regenerate_section_job_description",
+                 "build_quality_report"):
+        monkeypatch.setattr(jobs, name, record)
+    monkeypatch.setattr(ledger, "spend", record)
+
+    response = client.post(path, json=body)
+    assert response.status_code == 422
+    assert "too long" in response.text
+    assert called == []
+
+
+def test_long_but_realistic_input_is_accepted(client, monkeypatch):
+    monkeypatch.setattr(jobs, "stream_generate_job_description", fake_generate)
+    job_info = {**JOB_INFO, "role_summary": "é" * 5_000, "requirements": ["Five years of Python " * 5] * 30}
+    assert client.post("/generate", json={"job_info": job_info}).status_code == 200
+    draft = {**DRAFT, "about_role": "word " * 1_000, "responsibilities": ["Own the roadmap " * 10] * 8}
+    assert client.post("/quality", json={"draft": draft}).status_code == 200

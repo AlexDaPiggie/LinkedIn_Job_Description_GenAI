@@ -2,8 +2,9 @@
 
 import json
 from pathlib import Path
+from typing import Annotated
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import AfterValidator, BaseModel, Field, model_validator
 
 from src.schema.job_description import JobDescriptionDraft
 from src.schema.job_info import JobInfo
@@ -30,6 +31,32 @@ def _load_default_llm() -> tuple[str, str]:
 
 
 DEFAULT_PROVIDER, DEFAULT_MODEL = _load_default_llm()
+
+# Size limits, in characters of JSON. Far above real use, low enough that one
+# request cannot run up a large model bill.
+MAX_JOB_INFO_CHARS = 20_000
+MAX_DRAFT_CHARS = 30_000
+MAX_SKIPPED_CHARS = 1_000
+MAX_COMPANY_CHARS = 200
+
+
+def _max_chars(limit: int, label: str) -> AfterValidator:
+    """Builds a validator that rejects a value whose JSON is over `limit`."""
+
+    def check(value):
+        data = value.model_dump() if isinstance(value, BaseModel) else value
+        if len(json.dumps(data, ensure_ascii=False)) > limit:
+            raise ValueError(f"{label} too long (max {limit:,} characters).")
+        return value
+
+    return AfterValidator(check)
+
+
+CompanyName = Annotated[str, _max_chars(MAX_COMPANY_CHARS, "Company name is")]
+SkippedFields = Annotated[list[str], _max_chars(MAX_SKIPPED_CHARS, "Skipped fields are")]
+JobAnswers = Annotated[dict, _max_chars(MAX_JOB_INFO_CHARS, "Job details are")]
+LimitedJobInfo = Annotated[JobInfo, _max_chars(MAX_JOB_INFO_CHARS, "Job details are")]
+LimitedDraft = Annotated[JobDescriptionDraft, _max_chars(MAX_DRAFT_CHARS, "Draft is")]
 
 
 class ServerChosenModel(BaseModel):
@@ -67,8 +94,8 @@ class GenerateRequest(ServerChosenModel):
         skipped_fields: Fields the user chose to skip.
     """
 
-    job_info: JobInfo
-    skipped_fields: list[str] = Field(default_factory=list)
+    job_info: LimitedJobInfo
+    skipped_fields: SkippedFields = Field(default_factory=list)
 
 
 class GenerateResponse(BaseModel):
@@ -95,11 +122,11 @@ class RefineRequest(ServerChosenModel):
         skipped_fields: Fields the user chose to skip.
     """
 
-    company_name: str
-    current_draft: JobDescriptionDraft
+    company_name: CompanyName
+    current_draft: LimitedDraft
     user_request: str
-    skipped_fields: list[str] = Field(default_factory=list)
-    job_info: dict | None = None
+    skipped_fields: SkippedFields = Field(default_factory=list)
+    job_info: JobAnswers | None = None
 
 
 class QuickEditRequest(ServerChosenModel):
@@ -113,28 +140,28 @@ class QuickEditRequest(ServerChosenModel):
         job_info: Intake answers, used for the quality report.
     """
 
-    company_name: str = ""
-    current_draft: JobDescriptionDraft
+    company_name: CompanyName = ""
+    current_draft: LimitedDraft
     action: str
-    skipped_fields: list[str] = Field(default_factory=list)
-    job_info: dict = Field(default_factory=dict)
+    skipped_fields: SkippedFields = Field(default_factory=list)
+    job_info: JobAnswers = Field(default_factory=dict)
 
 
 class SectionRequest(ServerChosenModel):
     """Request body for rewriting one section (free, no typed text)."""
 
-    company_name: str = ""
-    current_draft: JobDescriptionDraft
+    company_name: CompanyName = ""
+    current_draft: LimitedDraft
     section: str
-    skipped_fields: list[str] = Field(default_factory=list)
-    job_info: dict = Field(default_factory=dict)
+    skipped_fields: SkippedFields = Field(default_factory=list)
+    job_info: JobAnswers = Field(default_factory=dict)
 
 
 class QualityRequest(BaseModel):
     """Request body for linting a draft (for example after manual edits)."""
 
-    draft: JobDescriptionDraft
-    job_info: dict = Field(default_factory=dict)
+    draft: LimitedDraft
+    job_info: JobAnswers = Field(default_factory=dict)
 
 
 class EventRequest(BaseModel):
