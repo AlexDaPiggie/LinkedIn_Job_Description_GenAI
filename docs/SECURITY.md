@@ -15,6 +15,7 @@ Tests are in `tests/test_api_billing_and_limits.py` unless noted.
 | Paying for a failed answer | Credit refunded if the model fails before any text | `test_refine_refunds_when_llm_fails` |
 | Ledger not set up | Credit operations fail closed | `test_ledger_fails_closed_when_sql_functions_missing` |
 | Caller picks a costly model | The server replaces any `provider` or `model` sent in a request | `test_caller_cannot_choose_the_ai_model` |
+| Huge text inflating the cost of a call | Size limits on job details, drafts and other request fields; uploads are cut to 12,000 characters | `test_oversized_input_is_rejected_before_any_work` |
 | Bots burning LLM spend | Cloudflare Turnstile, per-IP daily limit, global daily cap | `test_guest_daily_limit_blocks_after_ten`, `test_global_cap_is_a_kill_switch` |
 | Forged client IP | Only the trusted right-most `X-Forwarded-For` hop is used | `test_client_ip_ignores_forged_left_side_of_forwarded_for` |
 | Free-credit farming | One free grant per normalized mailbox; disposable domains blocked | `test_normalize_email_collapses_aliases`, `test_signup_blocks_disposable_email` |
