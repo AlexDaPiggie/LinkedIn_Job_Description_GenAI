@@ -75,6 +75,7 @@ sequenceDiagram
 | `src/schema/` | Pydantic models for input (`JobInfo`) and output (`JobDescriptionDraft`) |
 | `src/rendering/` | JSON draft to markdown |
 | `src/quality/` | Rule-based linter. No network, no LLM. Usable on its own |
+| `src/matching/` | Rule-based resume vs job matcher behind `/match`. No network, no LLM, nothing stored |
 | `src/credits/` | Credit packs and the ledger client |
 | `src/security/` | Rate limits, Turnstile, disposable-email checks |
 | `src/auth/`, `src/database/` | Supabase auth flows and clients |
