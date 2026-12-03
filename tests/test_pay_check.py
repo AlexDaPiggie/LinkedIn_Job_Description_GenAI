@@ -1,5 +1,7 @@
 """Tests for the pay transparency checker. Rule-based, no network."""
 
+import time
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -177,6 +179,19 @@ def test_route_has_a_daily_limit(client, monkeypatch):
 def test_huge_digit_runs_are_handled_quickly():
     find_pay("$" + "1," * 15_000)
     find_pay("salary " + "9" * 29_000)
+
+
+@pytest.mark.parametrize("unit", ["$5 x ", "salary $5 x ", "$5 and ", "$5 budget "])
+def test_many_amounts_in_one_sentence_are_handled_quickly(unit):
+    text = unit * (30_000 // len(unit))
+    started = time.perf_counter()
+    find_pay(text)
+    assert time.perf_counter() - started < 0.5
+
+
+def test_open_ended_words_are_found_among_other_amounts():
+    assert find_pay("Salary " + "x " * 50 + "up to    " + " " * 40 + "$95,000").open_ended
+    assert find_pay("Salary $90,000 CAD up to $95,000").label == "90,000 per year"
 
 
 def test_page_is_served_and_listed(client):

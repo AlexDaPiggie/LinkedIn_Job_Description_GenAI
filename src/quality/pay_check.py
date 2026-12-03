@@ -5,7 +5,7 @@ it with the rules in `src.quality.jurisdictions`. A hint, not legal advice.
 """
 
 import re
-from typing import Literal
+from typing import Literal, NamedTuple
 
 from pydantic import BaseModel
 
@@ -33,8 +33,11 @@ _NOISE_WORD = re.compile(
 _UP_TO = re.compile(r"\bup to\s*\Z", re.IGNORECASE)
 _FROM = re.compile(r"\b(?:from|starting at|starts at|minimum of|at least)\s*\Z", re.IGNORECASE)
 _AND_UP = re.compile(
-    r"\A\s*(?:(?:per|an?|/)\s*(?:hour|hr|year|yr|month|annum)\s*)?(?:\+|and up\b|or more\b)", re.IGNORECASE
+    r"\s*(?:(?:per|an?|/)\s*(?:hour|hr|year|yr|month|annum)\s*)?(?:\+|and up\b|or more\b)", re.IGNORECASE
 )
+_BETWEEN = re.compile("between", re.IGNORECASE)
+_PER_HOUR = re.compile(r"per hour|an hour|/ ?h(?:ou)?r\b|hourly", re.IGNORECASE)
+_PER_MONTH = re.compile(r"per month|a month|/ ?month|monthly", re.IGNORECASE)
 _BENEFITS = re.compile(
     r"benefit|health (?:insurance|care|plan)|dental|\b401\s?\(?k|pension|\bRRSP\b|\bPTO\b"
     r"|paid (?:time off|leave|holidays?|vacation)|vacation|insurance",
@@ -85,6 +88,26 @@ class PayReport(BaseModel):
     results: list[PlaceResult]
 
 
+class _Facts(NamedTuple):
+    """What the words of one segment say, read once for all its amounts."""
+
+    pay_word: bool
+    noise_only: bool
+    period: Literal["month", "hour"] | None
+    between_end: int | None
+
+
+def _facts(segment: str) -> _Facts:
+    between = _BETWEEN.search(segment)
+    period = "hour" if _PER_HOUR.search(segment) else "month" if _PER_MONTH.search(segment) else None
+    return _Facts(
+        pay_word=bool(_PAY_WORD.search(segment)),
+        noise_only=bool(_NOISE_WORD.search(segment)) and not _STRONG_WORD.search(segment),
+        period=period,
+        between_end=between.end() if between else None,
+    )
+
+
 def _value(match: re.Match, thousands: bool) -> float:
     number = re.sub(r"[,.  ](?=\d{3}(?!\d))", "", match["number"])
     return float(number) * (1000 if thousands else 1)
@@ -94,27 +117,22 @@ def _format(value: float) -> str:
     return f"{value:,.0f}" if value == int(value) else f"{value:,.2f}"
 
 
-def _period(segment: str, high: float) -> str:
-    if re.search(r"per hour|an hour|/ ?h(?:ou)?r\b|hourly", segment, re.IGNORECASE):
-        return "hour"
-    if re.search(r"per month|a month|/ ?month|monthly", segment, re.IGNORECASE):
-        return "month"
-    return "hour" if high < 500 else "year"
+def _build(segment: str, facts: _Facts, start: int, first: re.Match, second: re.Match | None) -> Pay | None:
+    """Turns one amount, or a pair forming a range, into pay if it looks like pay.
 
-
-def _build(segment: str, first: re.Match, second: re.Match | None) -> Pay | None:
-    """Turns one amount, or a pair forming a range, into pay if it looks like pay."""
+    `start` is where the previous amount ends. Only the words after it are read,
+    so the work stays proportional to the length of the segment.
+    """
     amounts = [first] + ([second] if second else [])
     if any(match["big"] for match in amounts):
         return None
     currency = any(match["before"] or match["after"] for match in amounts)
     thousands = any(match["k"] for match in amounts)
-    pay_word = bool(_PAY_WORD.search(segment))
-    if not (currency or (thousands and pay_word)):
+    if not (currency or (thousands and facts.pay_word)):
         return None
-    if not (pay_word or second):
+    if not (facts.pay_word or second):
         return None
-    if _NOISE_WORD.search(segment) and not _STRONG_WORD.search(segment):
+    if facts.noise_only:
         return None
 
     # In "80-95k" the k belongs to both numbers.
@@ -126,12 +144,11 @@ def _build(segment: str, first: re.Match, second: re.Match | None) -> Pay | None
     prefix = ""
     open_ended = False
     if not second:
-        before, after = segment[: first.start()], segment[first.end() :]
-        if _UP_TO.search(before):
+        if _UP_TO.search(segment, start, first.start()):
             prefix, open_ended = "up to ", True
-        elif _FROM.search(before) or _AND_UP.search(after):
+        elif _FROM.search(segment, start, first.start()) or _AND_UP.match(segment, first.end()):
             prefix, open_ended = "from ", True
-    period = _period(segment, high)
+    period = facts.period or ("hour" if high < 500 else "year")
     amount = f"{_format(low)} - {_format(high)}" if second else f"{prefix}{_format(low)}"
     return Pay(low=low, high=high, period=period, open_ended=open_ended, label=f"{amount} per {period}")
 
@@ -141,20 +158,25 @@ def find_pay(text: str) -> Pay | None:
     single = None
     for segment in _SEGMENT.split(text):
         matches = list(_AMOUNT.finditer(segment))
-        index = 0
+        if not matches:
+            continue
+        facts = _facts(segment)
+        index = start = 0
         while index < len(matches):
             first = matches[index]
             second = None
             if index + 1 < len(matches):
                 gap = segment[first.end() : matches[index + 1].start()]
                 joined = _CONNECTOR.match(gap)
-                if joined and (gap.strip().lower() != "and" or "between" in segment[: first.start()].lower()):
+                between = facts.between_end is not None and facts.between_end <= first.start()
+                if joined and (gap.strip().lower() != "and" or between):
                     second = matches[index + 1]
-            pay = _build(segment, first, second)
+            pay = _build(segment, facts, start, first, second)
             if pay and second:
                 return pay
             single = single or pay
             index += 2 if second else 1
+            start = (second or first).end()
     return single
 
 
