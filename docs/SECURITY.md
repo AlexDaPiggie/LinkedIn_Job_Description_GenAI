@@ -29,6 +29,9 @@ Tests are in `tests/test_api_billing_and_limits.py` unless noted.
   Stripe event IDs, and simple usage events (which buttons were clicked).
 - Job details typed by users are sent to the model provider through OpenRouter
   to generate the draft. They are not stored in our database.
+- Resume match text is compared on our server and not stored. The resume
+  builder keeps data in the user's browser. Post writer notes go to the model
+  provider only when the user asks for an AI draft.
 - Payments are handled by Stripe Checkout. Card details never reach this app.
 
 ## Known limits

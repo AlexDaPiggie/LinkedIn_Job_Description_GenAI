@@ -24,6 +24,9 @@ LinkedInGenAI turns a short role brief into a LinkedIn-ready job description, th
 - **Refine in your own words.** Type a change ("make it more senior") and get a full new draft. Changing your answers locks refine until you regenerate, so versions never mix.
 - **Quality check with plain rules.** Gender-coded and age-coded words, hype words, missing pay range, bullet caps and reading level. No second AI call, so the same draft always gets the same result.
 - **The AI never writes pay.** Pay ranges are added by code from what you typed.
+- **LinkedIn post writer.** [Draft and preview posts](https://www.linkedingenai.com/linkedin-post-writer/): AI draft from notes (server-fixed model, same bot check and daily limits as generate), feed cut-off preview, character count.
+- **Resume builder.** [Write a resume in the browser](https://www.linkedingenai.com/resume-builder/) with live preview, PDF and Word download. Saved only on the user's device.
+- **Resume job match.** [Compare a resume with a job ad](https://www.linkedingenai.com/resume-job-match/): missing skills, experience gap and basic fixes. Rules only, no account, nothing saved.
 - **Upload and auto-fill.** Upload an old job description; its text is treated as untrusted data and mapped onto the questions.
 - **Free to generate, 1 credit to refine.** 20 free credits on signup, then Stripe Checkout packs ($5 = 20, $10 = 40, $20 = 80). Failed refines are refunded automatically.
 - **Abuse protection.** Cloudflare Turnstile, per-IP and global daily limits, disposable-email blocking.
@@ -88,7 +91,8 @@ We benchmarked 18 models on the real generate and refine prompts before picking 
 ## Tests
 
 ```bash
-python -m pytest            # 103 offline tests, about 3 s
+python -m pytest            # 163 offline tests, about 3 s
+node --test tests/js/*.test.js         # resume builder and post writer logic
 python -m pytest -m live    # paid: one real call per model through OpenRouter
 ```
 
@@ -137,6 +141,7 @@ Open http://localhost:8000. API docs are at http://localhost:8000/docs. Sign-in 
 | `src/agent/` | Generate, refine and edit logic; prompts; JSON parsing |
 | `src/llm/` | OpenRouter client, retries, fallback chain |
 | `src/quality/` | Rule-based linter ([its own README](src/quality/README.md)) |
+| `src/matching/` | Rule-based resume vs job matcher |
 | `src/credits/`, `docs/migrations/` | Credit packs, ledger client, SQL |
 | `src/security/` | Rate limits, Turnstile, email checks |
 | `src/evaluation/`, `scripts/` | Benchmark harness and chart rendering |

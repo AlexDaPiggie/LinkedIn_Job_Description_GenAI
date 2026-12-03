@@ -23,6 +23,7 @@ Secret Manager).
 | `TURNSTILE_SITE_KEY` | optional | - | sent to the browser | no |
 | `TURNSTILE_SECRET_KEY` | optional | - | `src/security/turnstile.py` | yes |
 | `GUEST_DAILY_LIMIT` | optional | 10 | free LLM calls per IP per day | no |
+| `TOOL_DAILY_LIMIT` | optional | 100 | free non-AI tool runs (resume match) per IP per day | no |
 | `GLOBAL_DAILY_LLM_CALLS` | optional | 3000 | daily kill switch | no |
 | `USER_HOURLY_LIMIT` | optional | 60 | calls per signed-in user per hour | no |
 | `TRUSTED_PROXY_HOPS` | optional | 1 | proxies in front of the app | no |

@@ -17,12 +17,14 @@ from fastapi import HTTPException, Request
 GUEST_DAILY_LIMIT = int(os.getenv("GUEST_DAILY_LIMIT", "10"))
 GLOBAL_DAILY_LLM_CALLS = int(os.getenv("GLOBAL_DAILY_LLM_CALLS", "3000"))
 USER_HOURLY_LIMIT = int(os.getenv("USER_HOURLY_LIMIT", "60"))
+TOOL_DAILY_LIMIT = int(os.getenv("TOOL_DAILY_LIMIT", "100"))
 TRUSTED_PROXY_HOPS = int(os.getenv("TRUSTED_PROXY_HOPS", "1"))
 
 _lock = threading.Lock()
 _guest_counts: dict[tuple[str, date], int] = defaultdict(int)
 _global_counts: dict[date, int] = defaultdict(int)
 _user_hits: dict[str, deque] = defaultdict(deque)
+_tool_counts: dict[tuple[str, date], int] = defaultdict(int)
 
 
 def client_ip(request: Request) -> str:
@@ -88,6 +90,21 @@ def check_guest_limit(request: Request) -> None:
         _guest_counts[key] += 1
 
 
+def check_tool_limit(request: Request) -> None:
+    """Counts one run of a free non-AI tool against the per-IP daily limit.
+
+    Raises:
+        HTTPException: 429 when the IP used its daily runs.
+    """
+    key = (_hash_ip(client_ip(request)), date.today())
+    with _lock:
+        for old_key in [k for k in _tool_counts if k[1] != key[1]]:
+            del _tool_counts[old_key]
+        if _tool_counts[key] >= TOOL_DAILY_LIMIT:
+            raise HTTPException(status_code=429, detail="Daily limit reached. Please come back tomorrow.")
+        _tool_counts[key] += 1
+
+
 def check_user_limit(user_id: str) -> None:
     """Applies a per-user hourly limit (sliding window) to LLM calls.
 
@@ -110,3 +127,4 @@ def reset_for_tests() -> None:
         _guest_counts.clear()
         _global_counts.clear()
         _user_hits.clear()
+        _tool_counts.clear()
