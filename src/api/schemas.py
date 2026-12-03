@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from src.schema.job_description import JobDescriptionDraft
 from src.schema.job_info import JobInfo
@@ -32,6 +32,23 @@ def _load_default_llm() -> tuple[str, str]:
 DEFAULT_PROVIDER, DEFAULT_MODEL = _load_default_llm()
 
 
+class ServerChosenModel(BaseModel):
+    """Base for requests that lead to an LLM call.
+
+    The server picks the model. Values sent by a caller are replaced, so
+    nobody can run a costlier model on the app's API key.
+    """
+
+    provider: str = DEFAULT_PROVIDER
+    model: str = DEFAULT_MODEL
+
+    @model_validator(mode="after")
+    def _use_server_model(self):
+        self.provider = DEFAULT_PROVIDER
+        self.model = DEFAULT_MODEL
+        return self
+
+
 class QuestionResponse(BaseModel):
     """An intake question as exposed by the API."""
 
@@ -42,20 +59,16 @@ class QuestionResponse(BaseModel):
     recommended: bool = False
 
 
-class GenerateRequest(BaseModel):
+class GenerateRequest(ServerChosenModel):
     """Request body for generating a job description.
 
     Attributes:
         job_info: Hiring details supplied by the user.
         skipped_fields: Fields the user chose to skip.
-        provider: LLM provider name.
-        model: Model identifier.
     """
 
     job_info: JobInfo
     skipped_fields: list[str] = Field(default_factory=list)
-    provider: str = DEFAULT_PROVIDER
-    model: str = DEFAULT_MODEL
 
 
 class GenerateResponse(BaseModel):
@@ -72,7 +85,7 @@ class GenerateResponse(BaseModel):
     credits_remaining: int | None = None
 
 
-class RefineRequest(BaseModel):
+class RefineRequest(ServerChosenModel):
     """Request body for refining an existing draft.
 
     Attributes:
@@ -80,8 +93,6 @@ class RefineRequest(BaseModel):
         current_draft: Draft to revise.
         user_request: Free-text change requested by the user.
         skipped_fields: Fields the user chose to skip.
-        provider: LLM provider name.
-        model: Model identifier.
     """
 
     company_name: str
@@ -89,11 +100,9 @@ class RefineRequest(BaseModel):
     user_request: str
     skipped_fields: list[str] = Field(default_factory=list)
     job_info: dict | None = None
-    provider: str = DEFAULT_PROVIDER
-    model: str = DEFAULT_MODEL
 
 
-class QuickEditRequest(BaseModel):
+class QuickEditRequest(ServerChosenModel):
     """Request body for a one-click edit (free, no typed text).
 
     Attributes:
@@ -109,11 +118,9 @@ class QuickEditRequest(BaseModel):
     action: str
     skipped_fields: list[str] = Field(default_factory=list)
     job_info: dict = Field(default_factory=dict)
-    provider: str = DEFAULT_PROVIDER
-    model: str = DEFAULT_MODEL
 
 
-class SectionRequest(BaseModel):
+class SectionRequest(ServerChosenModel):
     """Request body for rewriting one section (free, no typed text)."""
 
     company_name: str = ""
@@ -121,8 +128,6 @@ class SectionRequest(BaseModel):
     section: str
     skipped_fields: list[str] = Field(default_factory=list)
     job_info: dict = Field(default_factory=dict)
-    provider: str = DEFAULT_PROVIDER
-    model: str = DEFAULT_MODEL
 
 
 class QualityRequest(BaseModel):

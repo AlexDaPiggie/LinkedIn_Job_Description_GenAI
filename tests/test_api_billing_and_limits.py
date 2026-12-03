@@ -10,6 +10,7 @@ from src.api.config import is_allowed_redirect
 from src.api.dependencies import get_optional_user_id_from_auth, get_user_id_from_auth
 from src.api.main import app
 from src.api.routers import jobs, payments
+from src.api.schemas import DEFAULT_MODEL, DEFAULT_PROVIDER
 from src.credits import ledger
 from src.credits.packs import CREDIT_PACKS, get_pack
 from src.security import limits
@@ -453,3 +454,35 @@ def test_ledger_fails_closed_without_service_key(monkeypatch):
     monkeypatch.setattr("src.database.supabase_client._service_client", None)
     with pytest.raises(RuntimeError):
         ledger.grant("u", 5, "k", "purchase")
+
+
+# --- the server, not the caller, picks the AI model -------------------------
+
+@pytest.mark.parametrize("path, extra", [
+    ("/generate", {"job_info": JOB_INFO}),
+    ("/refine", {"company_name": "Acme", "current_draft": DRAFT, "user_request": "shorter"}),
+    ("/quick-edit", {"current_draft": DRAFT, "action": "shorter"}),
+    ("/regenerate-section", {"current_draft": DRAFT, "section": "about_role"}),
+])
+def test_caller_cannot_choose_the_ai_model(client, monkeypatch, path, extra):
+    sign_in()
+    used = []
+
+    def stream(request):
+        used.append((request.provider, request.model))
+        yield {"event": "done", "draft": DRAFT, "markdown": "m"}
+
+    def edit(company, draft, choice, skipped, job_info, provider, model):
+        used.append((provider, model))
+        return {}
+
+    monkeypatch.setattr(jobs, "stream_generate_job_description", stream)
+    monkeypatch.setattr(jobs, "stream_refine_job_description", stream)
+    monkeypatch.setattr(jobs, "quick_edit_job_description", edit)
+    monkeypatch.setattr(jobs, "regenerate_section_job_description", edit)
+    monkeypatch.setattr(jobs, "get_supabase_credits", lambda uid: 5)
+    monkeypatch.setattr(ledger, "spend", lambda *a: 4)
+
+    body = {**extra, "provider": "other", "model": "vendor/very-expensive-model"}
+    assert client.post(path, json=body).status_code == 200
+    assert used == [(DEFAULT_PROVIDER, DEFAULT_MODEL)]
