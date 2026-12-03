@@ -25,6 +25,7 @@ LinkedInGenAI turns a short role brief into a LinkedIn-ready job description, th
 - **Quality check with plain rules.** Gender-coded and age-coded words, hype words, missing pay range, bullet caps and reading level. No second AI call, so the same draft always gets the same result.
 - **The AI never writes pay.** Pay ranges are added by code from what you typed.
 - **LinkedIn post writer.** [Draft and preview posts](https://www.linkedingenai.com/linkedin-post-writer/): AI draft from notes (server-fixed model, same bot check and daily limits as generate), feed cut-off preview, character count.
+- **Interview kit.** [Questions and scorecard from a job description](https://www.linkedingenai.com/interview-kit/): what strong and weak answers sound like, 1-4 scoring, print or copy. Candidate names and notes stay in the browser.
 - **Resume builder.** [Write a resume in the browser](https://www.linkedingenai.com/resume-builder/) with live preview, PDF and Word download. Saved only on the user's device.
 - **Resume job match.** [Compare a resume with a job ad](https://www.linkedingenai.com/resume-job-match/): missing skills, experience gap and basic fixes. Rules only, no account, nothing saved.
 - **Upload and auto-fill.** Upload an old job description; its text is treated as untrusted data and mapped onto the questions.
@@ -91,8 +92,8 @@ We benchmarked 18 models on the real generate and refine prompts before picking 
 ## Tests
 
 ```bash
-python -m pytest            # 163 offline tests, about 3 s
-node --test tests/js/*.test.js         # resume builder and post writer logic
+python -m pytest            # 194 offline tests, about 3 s
+node --test tests/js/*.test.js         # front-end logic of the tools
 python -m pytest -m live    # paid: one real call per model through OpenRouter
 ```
 

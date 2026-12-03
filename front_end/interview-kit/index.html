@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-N9XPSF6SR2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-N9XPSF6SR2');
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interview Question Generator and Scorecard from a Job Description | LinkedInGenAI</title>
+    <meta name="description" content="Paste a job description and get interview questions, what strong and weak answers sound like, and a printable scoring sheet. Free, no account." />
+    <link rel="canonical" href="https://www.linkedingenai.com/interview-kit/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LinkedIn GenAI" />
+    <meta property="og:title" content="Interview Question Generator and Scorecard from a Job Description | LinkedInGenAI" />
+    <meta property="og:description" content="Paste a job description and get interview questions, what strong and weak answers sound like, and a printable scoring sheet. Free, no account." />
+    <meta property="og:url" content="https://www.linkedingenai.com/interview-kit/" />
+    <meta property="og:image" content="https://www.linkedingenai.com/images/social-preview.png?v=20260909" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Interview Question Generator and Scorecard from a Job Description | LinkedInGenAI" />
+    <meta name="twitter:description" content="Paste a job description and get interview questions, what strong and weak answers sound like, and a printable scoring sheet. Free, no account." />
+    <meta name="twitter:image" content="https://www.linkedingenai.com/images/social-preview.png?v=20260909" />
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;450;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css?v=pro-v15" />
+    <link rel="stylesheet" href="/templates/templates.css?v=pro-v4" />
+    <link rel="stylesheet" href="/landing.css?v=2" />
+    <link rel="stylesheet" href="/tools.css?v=2" />
+    <link rel="stylesheet" href="/resume-builder/builder.css?v=2" />
+    <link rel="stylesheet" href="/linkedin-post-writer/writer.css?v=1" />
+    <link rel="stylesheet" href="/interview-kit/kit.css?v=1" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.linkedingenai.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://www.linkedingenai.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Interview Kit",
+          "item": "https://www.linkedingenai.com/interview-kit/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Interview Kit Generator",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://www.linkedingenai.com/interview-kit/",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the interview kit free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. No account is needed. There is a daily limit to stop abuse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to the job description and my notes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The job description is sent to our server and on to an AI model provider (through OpenRouter) to write the questions. Candidate names, scores and notes are not sent: they stay in your own browser. Clear them if you share the device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the questions safe to ask?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The AI is told not to ask about protected or private topics, and obvious cases are filtered out. It can still miss things. Read every question and check the rules where you hire."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should I score answers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask every candidate the same questions, score each answer from 1 to 4 right after it, and write down what the person said. Compare candidates only after scoring."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <nav class="nav-bar">
+      <a href="/" class="nav-brand">LinkedInGenAI</a>
+      <a href="/" class="nav-link nav-link-anchor">Home</a>
+      <a href="/tools/" class="nav-link nav-link-anchor active">Tools</a>
+      <a href="/templates/" class="nav-link nav-link-anchor">Templates</a>
+      <a href="/architecture.html" class="nav-link nav-link-anchor">How it works</a>
+      <a href="/eval.html" class="nav-link nav-link-anchor">Evaluation</a>
+      <a href="/#authors" class="nav-link nav-link-anchor">Authors</a>
+    </nav>
+
+    <div class="template-page kit-page">
+      <div class="breadcrumbs">
+        <a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; <span>Interview Kit</span>
+      </div>
+
+      <header class="template-hero lp-hero">
+        <span class="badge-category">Free tool, no account</span>
+        <h1>Interview Questions and Scorecard from a Job Description</h1>
+        <p class="lp-lede">
+          Paste the job ad. Get questions, what to listen for and a scoring sheet.
+          <strong>The job text goes to our server and a model provider. Candidate names, scores and notes stay in your browser.</strong>
+        </p>
+      </header>
+
+      <div class="kit-app">
+        <section class="post-step kit-build" aria-label="Job description">
+          <h2>1. Paste the job description</h2>
+          <label class="cv-input"><span class="post-hidden-label">Job description</span>
+            <textarea id="jobInput" maxlength="12000" placeholder="Paste the full job description: duties, requirements, team."></textarea>
+          </label>
+          <div class="kit-controls">
+            <label class="cv-input"><span>Interview length</span><select id="lengthSelect"><option value="short">30 minutes, 5 questions</option><option value="full">60 minutes, 8 questions</option></select></label>
+            <button type="button" class="btn-primary-lg post-button" id="buildBtn">Build interview kit</button>
+          </div>
+          <p class="match-status" id="buildStatus" role="alert"></p>
+          <div id="turnstileBox"></div>
+        </section>
+
+        <section class="post-step kit-result" id="kitResult" aria-label="Scoring sheet" hidden>
+          <div class="kit-head"><h2 id="kitRole"></h2></div>
+          <div class="kit-bar">
+            <label class="cv-input"><span>Candidate</span><input id="candidateInput" maxlength="80" placeholder="Name" /></label>
+            <button type="button" id="printBtn">Print or save PDF</button>
+            <button type="button" id="copyBtn">Copy as text</button>
+            <button type="button" id="clearBtn">Clear for next candidate</button>
+            <button type="button" id="undoBtn" hidden>Bring back previous sheet</button>
+          </div>
+          <p class="kit-score" id="kitScore" aria-live="polite"></p>
+          <p class="post-status kit-status" id="kitStatus" role="status"></p>
+          <ol class="kit-list" id="kitList"></ol>
+        </section>
+      </div>
+
+      <section class="lp-section">
+        <h2 class="section-title">Run a fairer interview</h2>
+        <div class="lp-prose">
+          <p>Ask every candidate the same questions in the same order. Score right after each answer, not at the end.</p>
+          <p>Write down what the person said and did, not how they made you feel.</p>
+          <p>No job description yet? <a href="/">Generate one first</a>.</p>
+        </div>
+      </section>
+
+      <section class="template-faqs">
+        <h2 class="section-title">Frequently asked questions</h2>
+        <div class="faqs-grid">
+          <div class="faq-item">
+            <h3 class="faq-question">Is the interview kit free?</h3>
+            <p class="faq-answer">Yes. No account is needed. There is a daily limit to stop abuse.</p>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-question">What happens to the job description and my notes?</h3>
+            <p class="faq-answer">The job description is sent to our server and on to an AI model provider (through OpenRouter) to write the questions. Candidate names, scores and notes are not sent: they stay in your own browser. Clear them if you share the device.</p>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-question">Are the questions safe to ask?</h3>
+            <p class="faq-answer">The AI is told not to ask about protected or private topics, and obvious cases are filtered out. It can still miss things. Read every question and check the rules where you hire.</p>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-question">How should I score answers?</h3>
+            <p class="faq-answer">Ask every candidate the same questions, score each answer from 1 to 4 right after it, and write down what the person said. Compare candidates only after scoring.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="template-footer">
+        <div>&copy; 2026 LinkedInGenAI. Not affiliated with LinkedIn Corporation.</div>
+        <div class="footer-links">
+          <a href="/">Job Description Generator</a>
+          <a href="/tools/">All tools</a>
+          <a href="/templates/">Templates</a>
+          <a href="/architecture.html">How it works</a>
+        </div>
+      </footer>
+    </div>
+    <script src="/guest-check.js?v=1"></script>
+    <script src="/interview-kit/kit-core.js?v=1"></script>
+    <script src="/interview-kit/kit.js?v=1"></script>
+  </body>
+</html>

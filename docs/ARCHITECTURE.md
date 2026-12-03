@@ -83,6 +83,7 @@ sequenceDiagram
 | `docs/migrations/` | SQL for the credit ledger tables and functions |
 | `front_end/` | Static site served by FastAPI at `/` |
 | `front_end/linkedin-post-writer/` | Post editor and preview; `post-core.js` is DOM-free. AI drafts come from `agent/post_writer.py` via `/post/draft` |
+| `front_end/interview-kit/` | Interview questions and scoring sheet; `kit-core.js` is DOM-free. Kits come from `agent/interview_kit.py` via `/interview/kit`. `front_end/guest-check.js` is the shared bot check |
 | `front_end/resume-builder/` | Resume builder, browser only. `cv-core.js` is DOM-free and tested in `tests/js/` |
 | `tests/` | Offline tests; paid model tests are marked `live` |
 

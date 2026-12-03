@@ -94,33 +94,6 @@
     input.setSelectionRange(start, start + styled.length);
   }
 
-  // Bot check for guests, only when the server turns it on.
-  async function guestHeaders() {
-    const config = await fetch("/config").then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    const siteKey = config && config.turnstile_site_key;
-    if (!siteKey) return {};
-    if (!window.turnstile) {
-      await new Promise((resolve) => {
-        const script = el("script");
-        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-        script.onload = script.onerror = resolve;
-        document.head.append(script);
-      });
-    }
-    if (!window.turnstile) return {};
-    const box = $("turnstileBox");
-    box.replaceChildren();
-    const token = await new Promise((resolve) => {
-      const timer = setTimeout(() => resolve(null), 20000);
-      const done = (value) => { clearTimeout(timer); resolve(value); };
-      window.turnstile.render(box, {
-        sitekey: siteKey, appearance: "interaction-only",
-        callback: done, "error-callback": () => done(null),
-      });
-    });
-    return token ? { "X-Turnstile-Token": token } : {};
-  }
-
   async function errorMessage(response) {
     if (response.status === 429) return "You have used today's free AI drafts. You can keep writing and previewing, or come back tomorrow.";
     const body = await response.json().catch(() => null);
@@ -142,7 +115,7 @@
     try {
       const response = await fetch("/post/draft", {
         method: "POST",
-        headers: { "Content-Type": "application/json", ...(await guestHeaders()) },
+        headers: { "Content-Type": "application/json", ...(await guestCheckHeaders($("turnstileBox"))) },
         body: JSON.stringify({ notes, kind: fields.kind.value, tone: fields.tone.value, length: fields.length.value }),
       });
       if (!response.ok) {
