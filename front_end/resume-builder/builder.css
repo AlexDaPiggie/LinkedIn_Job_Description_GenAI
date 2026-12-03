@@ -1,0 +1,65 @@
+/* Resume builder. Builds on tools.css. */
+.template-page.cv-page > .cv-app { max-width: 1320px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; }
+
+.cv-form fieldset { min-width: 0; margin: 0 0 28px; padding: 0; border: 0; }
+.cv-form legend { width: 100%; padding: 0 0 8px; margin-bottom: 14px; border-bottom: 1px solid var(--ink); font-family: var(--heading-font); font-size: 1.25rem; font-weight: 500; color: var(--ink); }
+.cv-form-tools { display: flex; justify-content: flex-end; gap: 20px; margin-bottom: 12px; }
+.cv-grid, .cv-form-entry { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cv-form-entry { padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.cv-input { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.cv-input-wide { grid-column: 1 / -1; }
+.cv-input input, .cv-input textarea, .cv-toolbar select { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; color: var(--ink); font: 400 14px/1.5 var(--body-font); }
+.cv-input textarea { min-height: 84px; resize: vertical; }
+.cv-input input:focus, .cv-input textarea:focus, .cv-toolbar select:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.cv-entry-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 20px; }
+.cv-link-button { padding: 0; border: 0; background: none; color: var(--blue); font: 600 13px var(--body-font); cursor: pointer; }
+.cv-link-button:disabled { color: var(--muted); cursor: default; opacity: 0.5; }
+.cv-add { width: 100%; padding: 10px; border: 1px dashed var(--line-strong); border-radius: 6px; background: transparent; color: var(--blue); font: 600 13px var(--body-font); cursor: pointer; }
+.cv-add:hover { border-color: var(--blue); }
+
+.cv-side { position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; min-width: 0; }
+.cv-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.cv-toolbar label { display: flex; align-items: center; gap: 8px; margin-right: auto; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.cv-toolbar select { width: auto; }
+.cv-toolbar button { border: 0; cursor: pointer; font: 600 14px var(--body-font); padding: 10px 16px; }
+.cv-side .match-status { margin: 0 0 12px; }
+.cv-side .match-status:empty { display: none; }
+
+/* The page itself: one column, real text, standard headings */
+.cv-paper { flex: 1; min-height: 520px; overflow: auto; padding: 40px 44px; background: #fff; border: 1px solid var(--line); color: #14181f; font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.cv-classic { font-family: Georgia, "Times New Roman", serif; }
+.cv-compact { font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 13px; line-height: 1.35; }
+.cv-paper h2.cv-name { margin: 0; font: inherit; font-size: 2em; font-weight: 700; line-height: 1.15; }
+.cv-paper p { margin: 2px 0 0; }
+.cv-paper h3 { margin: 18px 0 8px; padding-bottom: 3px; border-bottom: 1px solid #0e1d36; font: inherit; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.cv-compact h3 { margin: 12px 0 6px; }
+.cv-paper .cv-contact { color: #3b4350; white-space: pre-wrap; }
+.cv-entry { margin-bottom: 10px; break-inside: avoid; }
+.cv-entry-head { display: flex; justify-content: space-between; gap: 16px; }
+.cv-entry-head span { white-space: nowrap; }
+.cv-paper .cv-meta { font-style: italic; color: #3b4350; }
+.cv-paper ul { margin: 4px 0 0; padding-left: 18px; list-style: disc; }
+.cv-paper .cv-empty { color: var(--muted); font-family: var(--body-font); }
+
+@media (max-width: 1100px) {
+  .template-page.cv-page > .cv-app { grid-template-columns: 1fr; }
+  .cv-side { position: static; max-height: none; }
+  .cv-paper { padding: 24px 20px; }
+}
+@media (max-width: 560px) {
+  .cv-grid, .cv-form-entry { grid-template-columns: 1fr; }
+  .cv-entry-head { flex-direction: column; gap: 0; }
+}
+
+/* PDF: print the resume and nothing else */
+@page { size: A4; margin: 13mm; }
+@media print {
+  body { background: #fff !important; margin: 0; }
+  body > *:not(.cv-page), .cv-page > *:not(.cv-app), .cv-form, .cv-toolbar, .cv-side .match-status { display: none !important; }
+  .template-page.cv-page { margin: 0 !important; padding: 0 !important; width: auto !important; }
+  .template-page.cv-page > * { animation: none !important; }
+  .template-page.cv-page > .cv-app { display: block; max-width: none; }
+  .cv-side { position: static; display: block; max-height: none; }
+  .cv-paper { min-height: 0; overflow: visible; padding: 0; border: 0; }
+  .cv-entry-head { flex-direction: row; }
+}

@@ -82,6 +82,7 @@ sequenceDiagram
 | `src/evaluation/` | Benchmark harness, scenarios, judge, price snapshot |
 | `docs/migrations/` | SQL for the credit ledger tables and functions |
 | `front_end/` | Static site served by FastAPI at `/` |
+| `front_end/resume-builder/` | Resume builder, browser only. `cv-core.js` is DOM-free and tested in `tests/js/` |
 | `tests/` | Offline tests; paid model tests are marked `live` |
 
 ## Rules the code never breaks

@@ -24,6 +24,7 @@ LinkedInGenAI turns a short role brief into a LinkedIn-ready job description, th
 - **Refine in your own words.** Type a change ("make it more senior") and get a full new draft. Changing your answers locks refine until you regenerate, so versions never mix.
 - **Quality check with plain rules.** Gender-coded and age-coded words, hype words, missing pay range, bullet caps and reading level. No second AI call, so the same draft always gets the same result.
 - **The AI never writes pay.** Pay ranges are added by code from what you typed.
+- **Resume builder.** [Write a resume in the browser](https://www.linkedingenai.com/resume-builder/) with live preview, PDF and Word download. Saved only on the user's device.
 - **Resume job match.** [Compare a resume with a job ad](https://www.linkedingenai.com/resume-job-match/): missing skills, experience gap and basic fixes. Rules only, no account, nothing saved.
 - **Upload and auto-fill.** Upload an old job description; its text is treated as untrusted data and mapped onto the questions.
 - **Free to generate, 1 credit to refine.** 20 free credits on signup, then Stripe Checkout packs ($5 = 20, $10 = 40, $20 = 80). Failed refines are refunded automatically.
@@ -89,7 +90,8 @@ We benchmarked 18 models on the real generate and refine prompts before picking 
 ## Tests
 
 ```bash
-python -m pytest            # 118 offline tests, about 3 s
+python -m pytest            # 120 offline tests, about 3 s
+node --test tests/js/cv-core.test.js   # resume builder logic
 python -m pytest -m live    # paid: one real call per model through OpenRouter
 ```
 

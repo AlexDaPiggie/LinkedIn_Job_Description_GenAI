@@ -170,6 +170,18 @@ async function uploadResume() {
   }
 }
 
+// The resume builder hands its text over through sessionStorage.
+try {
+  const handedOver = sessionStorage.getItem("resumeForMatch");
+  if (handedOver) {
+    resumeEl.value = handedOver;
+    sessionStorage.removeItem("resumeForMatch");
+    jobEl.focus();
+  }
+} catch {
+  // Storage is blocked; the user can paste instead.
+}
+
 buttonEl.addEventListener("click", runMatch);
 fileEl.addEventListener("change", uploadResume);
 document.getElementById("exampleBtn").addEventListener("click", () => {
