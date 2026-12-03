@@ -35,6 +35,7 @@ Tests are in `tests/test_api_billing_and_limits.py` unless noted.
   provider only when the user asks for an AI draft.
 - Interview kit: the job description is sent to the model provider. Candidate
   names, scores and notes stay in the browser.
+- Pay check: the ad is checked on our server and not stored.
 - Payments are handled by Stripe Checkout. Card details never reach this app.
 
 ## Known limits
