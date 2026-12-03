@@ -40,14 +40,9 @@ from src.credits.packs import CREDIT_PACKS, FREE_SIGNUP_CREDITS, REFINE_COST
 from src.database.supabase_client import get_service_client, supabase
 from src.database.supabase_credits import get_supabase_credits
 from src.quality.jurisdictions import JURISDICTIONS
-from src.security.limits import (
-    GUEST_DAILY_LIMIT,
-    check_global_cap,
-    check_guest_limit,
-    check_user_limit,
-    client_ip,
-)
-from src.security.turnstile import turnstile_enabled, verify_turnstile
+from src.security.guards import guard_free_llm_call
+from src.security.limits import GUEST_DAILY_LIMIT, check_global_cap, check_user_limit
+from src.security.turnstile import turnstile_enabled
 
 router = APIRouter()
 
@@ -64,23 +59,6 @@ def _sse_response(event_stream: Iterator[str]) -> StreamingResponse:
         media_type="text/event-stream",
         headers=SSE_HEADERS,
     )
-
-
-def _guard_free_llm_call(request: Request, user_id: str | None, turnstile_token: str | None) -> None:
-    """Applies abuse protection to a free LLM endpoint.
-
-    Signed-in users get a per-user hourly limit. Guests must pass Turnstile
-    and are limited per IP per day. Everyone counts against the global cap.
-
-    Raises:
-        HTTPException: 400/429/503 when a check fails.
-    """
-    if user_id:
-        check_user_limit(user_id)
-    else:
-        verify_turnstile(turnstile_token, client_ip(request))
-        check_guest_limit(request)
-    check_global_cap()
 
 
 @router.api_route("/health", methods=["GET", "HEAD"])
@@ -135,7 +113,7 @@ def generate(
     Raises:
         HTTPException: 400 for a failed human check, 429/503 for limits.
     """
-    _guard_free_llm_call(request, user_id, x_turnstile_token)
+    guard_free_llm_call(request, user_id, x_turnstile_token)
 
     def event_stream() -> Iterator[str]:
         try:
@@ -247,7 +225,7 @@ def quick_edit(
     """Applies a one-click edit such as "shorter" or "more inclusive" (free)."""
     if payload.action not in QUICK_ACTIONS:
         raise HTTPException(status_code=422, detail="Unknown action")
-    _guard_free_llm_call(request, user_id, x_turnstile_token)
+    guard_free_llm_call(request, user_id, x_turnstile_token)
     try:
         return quick_edit_job_description(
             payload.company_name, payload.current_draft, payload.action,
@@ -267,7 +245,7 @@ def regenerate_section(
     """Rewrites one section and keeps the rest of the draft as is (free)."""
     if payload.section not in SECTION_LABELS:
         raise HTTPException(status_code=422, detail="Unknown section")
-    _guard_free_llm_call(request, user_id, x_turnstile_token)
+    guard_free_llm_call(request, user_id, x_turnstile_token)
     try:
         return regenerate_section_job_description(
             payload.company_name, payload.current_draft, payload.section,
@@ -332,7 +310,7 @@ async def extract_doc(
     if len(file_bytes) > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=400, detail="File is too large (max 5 MB).")
 
-    _guard_free_llm_call(request, user_id, x_turnstile_token)
+    guard_free_llm_call(request, user_id, x_turnstile_token)
     try:
         result = extract_job_info_from_doc(file_bytes, filename)
         return {"status": "success", "data": result["data"], "original_text": result["original_text"]}

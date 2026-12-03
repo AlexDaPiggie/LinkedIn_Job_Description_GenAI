@@ -54,8 +54,8 @@
 /* PDF: print the resume and nothing else */
 @page { size: A4; margin: 13mm; }
 @media print {
-  body { background: #fff !important; margin: 0; }
-  body > *:not(.cv-page), .cv-page > *:not(.cv-app), .cv-form, .cv-toolbar, .cv-side .match-status { display: none !important; }
+  body:has(> .cv-page) { background: #fff !important; margin: 0; }
+  body:has(> .cv-page) > *:not(.cv-page), .cv-page > *:not(.cv-app), .cv-form, .cv-toolbar, .cv-side .match-status { display: none !important; }
   .template-page.cv-page { margin: 0 !important; padding: 0 !important; width: auto !important; }
   .template-page.cv-page > * { animation: none !important; }
   .template-page.cv-page > .cv-app { display: block; max-width: none; }

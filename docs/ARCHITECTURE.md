@@ -25,7 +25,7 @@ flowchart LR
 
 **Generate** (`POST /generate`, free)
 
-1. `security/limits.py` and `security/turnstile.py` check the bot token, the
+1. `security/guards.py` (using `limits.py` and `turnstile.py`) checks the bot token, the
    per-IP daily limit and the global daily cap.
 2. `agent/prompts.py` builds the prompt: fixed instructions first, user data
    last, wrapped as data.
@@ -82,6 +82,7 @@ sequenceDiagram
 | `src/evaluation/` | Benchmark harness, scenarios, judge, price snapshot |
 | `docs/migrations/` | SQL for the credit ledger tables and functions |
 | `front_end/` | Static site served by FastAPI at `/` |
+| `front_end/linkedin-post-writer/` | Post editor and preview; `post-core.js` is DOM-free. AI drafts come from `agent/post_writer.py` via `/post/draft` |
 | `front_end/resume-builder/` | Resume builder, browser only. `cv-core.js` is DOM-free and tested in `tests/js/` |
 | `tests/` | Offline tests; paid model tests are marked `live` |
 
