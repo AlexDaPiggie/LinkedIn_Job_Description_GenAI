@@ -91,7 +91,7 @@ We benchmarked 18 models on the real generate and refine prompts before picking 
 ## Tests
 
 ```bash
-python -m pytest            # 148 offline tests, about 3 s
+python -m pytest            # 152 offline tests, about 3 s
 node --test tests/js/*.test.js         # resume builder and post writer logic
 python -m pytest -m live    # paid: one real call per model through OpenRouter
 ```

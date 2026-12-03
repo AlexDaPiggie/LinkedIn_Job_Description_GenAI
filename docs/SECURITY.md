@@ -14,6 +14,7 @@ Tests are in `tests/test_api_billing_and_limits.py` unless noted.
 | Credit double spend | One SQL function checks and subtracts in one step, keyed per request | `test_refine_charges_one_credit_on_success` |
 | Paying for a failed answer | Credit refunded if the model fails before any text | `test_refine_refunds_when_llm_fails` |
 | Ledger not set up | Credit operations fail closed | `test_ledger_fails_closed_when_sql_functions_missing` |
+| Caller picks a costly model | The server replaces any `provider` or `model` sent in a request | `test_caller_cannot_choose_the_ai_model` |
 | Bots burning LLM spend | Cloudflare Turnstile, per-IP daily limit, global daily cap | `test_guest_daily_limit_blocks_after_ten`, `test_global_cap_is_a_kill_switch` |
 | Forged client IP | Only the trusted right-most `X-Forwarded-For` hop is used | `test_client_ip_ignores_forged_left_side_of_forwarded_for` |
 | Free-credit farming | One free grant per normalized mailbox; disposable domains blocked | `test_normalize_email_collapses_aliases`, `test_signup_blocks_disposable_email` |
@@ -27,6 +28,9 @@ Tests are in `tests/test_api_billing_and_limits.py` unless noted.
   Stripe event IDs, and simple usage events (which buttons were clicked).
 - Job details typed by users are sent to the model provider through OpenRouter
   to generate the draft. They are not stored in our database.
+- Resume match text is compared on our server and not stored. The resume
+  builder keeps data in the user's browser. Post writer notes go to the model
+  provider only when the user asks for an AI draft.
 - Payments are handled by Stripe Checkout. Card details never reach this app.
 
 ## Known limits
