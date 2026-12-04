@@ -228,7 +228,7 @@ h3.part{font-size:30px;letter-spacing:-.035em;margin:68px 0 20px;text-align:cent
   .stats{grid-template-columns:minmax(0,1fr)}
   .vbar .tag{display:none}
   .explainer{padding:0 8px 8px;border-radius:20px}
-  .explainer .ex-big-play{white-space:nowrap;font-size:.75rem;min-height:0;bottom:5%;padding:4px 12px 4px 4px}
+  .explainer .ex-big-play{white-space:nowrap;font-size:.75rem;min-height:44px;bottom:5%;padding:4px 12px 4px 4px}
   .explainer .ex-big-icon{width:28px;height:28px}
   .chart text{font-size:12px}.tipbox{width:178px}
 }

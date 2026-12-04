@@ -256,3 +256,5 @@ details[open] p{animation:in .45s var(--ease)}
 @media(max-width:560px){.tools{grid-template-columns:1fr}.tbl{overflow-x:auto}table{min-width:560px}.url{display:none}.doc,.side{padding:18px}#demo .stepper{gap:4px;flex-wrap:nowrap}#demo .stepper button{flex:1 1 auto;min-width:0;padding:0 6px;font-size:12px}.seg{width:100%}.seg button{flex:1;white-space:nowrap;padding:7px 8px}}
 @media(max-width:900px){.brief,.cursor,.pop{display:none}.app{height:auto}.doc{min-height:400px}.stepper{gap:5px}.ex{display:none}.dl{bottom:auto;top:60px}.demo-shell{padding:12px}}
 @media(prefers-reduced-motion:reduce){.js .rv .flags .chipo,.js .ln,.js .log li{clip-path:none!important;opacity:1!important;transform:none!important;scale:1!important}}
+.chips button,.seg button,.packs button,#demo .stepper button{min-height:44px}
+.link{min-height:44px;align-items:center}

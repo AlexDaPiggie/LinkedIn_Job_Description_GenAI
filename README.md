@@ -94,7 +94,7 @@ We benchmarked 18 models on the real generate and refine prompts before picking 
 ## Tests
 
 ```bash
-python -m pytest            # 278 offline tests, about 3 s
+python -m pytest            # offline tests
 node --test tests/js/*.test.js         # front-end logic of the tools
 python -m pytest -m live    # paid: one real call per model through OpenRouter
 ```
@@ -114,6 +114,10 @@ uvicorn src.api.main:app --reload
 ```
 
 Open http://localhost:8000. API docs are at http://localhost:8000/docs. Sign-in and payments also need the Supabase and Stripe keys and the SQL migration - see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+The landing page is at `/`. The generator is at `/write/`; old role, sign-in and payment-return links forward there. How it works and model evaluation are sections on `/` (`/#how`, `/#eval`).
+
+With the local server running, `python scripts/check_pages.py` checks every sitemap page at 375, 768 and 1280px. It reports console errors, overflow, small text and tap targets, contrast, and hidden sections under reduced motion. Screenshots and the JSON report go to `output/screens/`. Shared styles and navigation live in `front_end/site.css` and `site.js`; inner pages also use `pages.css`.
 
 ## Limitations
 

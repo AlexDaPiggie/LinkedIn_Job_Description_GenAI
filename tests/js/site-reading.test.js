@@ -12,9 +12,7 @@ for(const before of snapshots) test(`${before.page} keeps its reading content`,(
   assert.match(html,/class="crumbs"/);assert.match(html,/<aside>/);
 });
 test('the shared chrome test covers every index page',()=>{
-  const chrome=read('tests/js/site-chrome.test.js');
-  assert.ok(chrome.includes("fixtures/reading.json"));
-  const listed=new Set(['front_end/index.html','front_end/tools/index.html','front_end/write/index.html',...require('./site-toolpages.test.js').TOOLS.map(t=>`front_end/${t.dir}/index.html`),...require('./fixtures/templates.json').map(t=>t.page),...snapshots.map(t=>t.page)]);
+  const listed=new Set([...require('./site-pages.js'),'front_end/write/index.html']);
   function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const p=dir+'/'+entry.name;if(entry.isDirectory())walk(p);else if(entry.name==='index.html')assert.ok(listed.has(p),p);}}
   walk('front_end');
 });

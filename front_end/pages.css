@@ -439,3 +439,10 @@ main.hubmain{padding-top:20px;padding-bottom:96px}
   font-size: 15px;
 }
 
+/* Whole-site accessibility checks: controls keep a full tap area. */
+.lp-verify{font-size:12px}
+.lp-toc a{display:inline-flex;align-items:center;min-height:44px}
+.cv-link-button,.cv-add,.post-tools button,.post-devices button{min-height:44px}
+.crumbs a,.box>a{display:inline-flex;align-items:center;min-height:44px}.box>a{display:flex}
+.upsell .btn{min-height:44px}
+.filters button{min-height:44px}

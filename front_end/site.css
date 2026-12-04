@@ -20,9 +20,11 @@ a:hover>.arr,button:hover>.arr{transform:translateX(4px)}
 .btn{white-space:nowrap;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;font:600 14px Geist,sans-serif;letter-spacing:-.01em;border:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(11,26,46,.05),0 8px 16px -12px rgba(11,26,46,.3);transition:transform .18s var(--ease),box-shadow .25s,border-color .2s;overflow:hidden}
 .btn:hover{transform:translateY(-1px);border-color:#c5d6ea;box-shadow:0 2px 3px rgba(11,26,46,.06),0 14px 24px -14px rgba(11,52,102,.45)}
 .btn:active{transform:scale(.97)}
-.btn-main{color:#fbfdff;border-color:#163859;background:linear-gradient(rgba(255,255,255,.09),rgba(0,0,0,.07)) var(--blue);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.22),0 1px 1.5px rgba(11,26,46,.22),0 6px 16px -6px rgba(31,74,120,.5)}
+.btn-main{color:#fbfdff;border-color:#163859;background:var(--blue);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.22),0 1px 1.5px rgba(11,26,46,.22),0 6px 16px -6px rgba(31,74,120,.5)}
 .btn-main:hover{border-color:#102b46;background-color:var(--hover);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.22),0 2px 3px rgba(11,26,46,.22),0 14px 24px -10px rgba(31,74,120,.6)}
 .btn-main:active{box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.logo{min-height:44px}
+footer.site .cols nav a{min-height:44px;box-sizing:border-box}
 .btn{box-sizing:border-box;text-decoration:none;cursor:pointer}
 .btn-aqua{background:var(--aqua);border-color:var(--aqua);color:var(--night);box-shadow:inset 0 1px 0 #ffffff80,0 12px 24px -10px rgba(169,208,255,.55)}
 .btn-aqua:hover{border-color:var(--aqua)}
@@ -162,10 +164,14 @@ footer.site .cin input{padding:0 20px}footer.site .cchips button{padding:6px 13p
 @media(max-width:900px){
 header.top .wrap{flex-wrap:wrap;gap:12px;padding-top:0;padding-bottom:0}
 header.top .logo{height:64px;margin-right:auto}
-header.top .menu{display:grid;order:3}
+header.top .menu{display:none;order:3}
+.menu-ready header.top .menu{display:grid}
 header.top .signin+.btn{order:2;min-height:44px}
 header.top .signin{order:1;display:inline-flex;align-items:center;min-height:44px}
-header.top nav{display:none;order:4;width:100%;flex-direction:column;gap:2px;margin:0;padding:0 0 14px}
+header.top nav{display:flex;order:4;width:100%;flex-direction:column;gap:2px;margin:0;padding:0 0 14px}
+.menu-ready header.top nav{display:none}
+.menu-ready header.top.open nav{display:flex}
+html:not(.menu-ready) header.top{position:static}
 header.top nav a{padding:11px 12px;font-size:15px;min-height:44px;box-sizing:border-box}
 header.top.open{background:#f8fafc;border-color:var(--line);box-shadow:0 20px 30px -22px rgba(11,52,102,.45)}
 header.top.open nav{display:flex}
@@ -182,3 +188,9 @@ footer.site .cols{gap:20px 16px}
 }
 @media(max-width:370px){header.top .signin+.btn{display:none}header.top.open .signin+.btn{display:flex;order:6;width:100%;margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.smooth{scroll-behavior:auto}.js .rv .up1{opacity:1!important;transform:none!important}}
+header.top nav a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
+header.top .signin{min-height:44px;box-sizing:border-box}
+@media(min-width:1061px){header.top .signin{display:inline-flex;align-items:center}}
+header.top .btn{min-height:44px}
+footer.site .cchips button{min-height:44px}
+footer.site .legal a{display:inline-flex;align-items:center;min-height:44px}

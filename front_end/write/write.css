@@ -86,6 +86,9 @@ header.top .user-username{font:600 14px Geist,sans-serif;background:none;-webkit
 .modal-content h2{font-family:Geist,sans-serif;font-weight:600;letter-spacing:-.03em;background:none;-webkit-text-fill-color:currentColor;color:var(--ink)}
 .pack-list>*{border-radius:16px}
 .toast,.notice,.message-box{border-radius:14px}
+.pref-group-label{font-size:12px}
+#signInBtn,#clearButton,#generateButton,#docUploadBox,.segment-btn{min-height:44px}
+#eeoInfoBtn{min-height:44px;min-width:44px}
 
 @media (max-width:1080px){
   .workspace-grid{grid-template-columns:minmax(0,1fr)}
@@ -102,3 +105,4 @@ header.top .user-username{font:600 14px Geist,sans-serif;background:none;-webkit
 @media (prefers-reduced-motion:reduce){
   .primary-button,.secondary-button{transition:none;transform:none}
 }
+#railToggle,.rail-button{min-height:44px;min-width:44px}

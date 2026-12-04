@@ -62,6 +62,7 @@
       setOpen(false);
       button?.focus();
     });
+    document.documentElement.classList.add("menu-ready");
   }
 
   // Role boxes: an example role fills the box, an empty box opens the generator as it is.
