@@ -2,14 +2,14 @@
 
 Date: 2026-12-03
 Status: waiting for approval
-Mock-up: `2026-12-03-blue-landing/landing.html` (look, layout and motion; sample text and scores are made up). Second version: the first was rejected for lacking motion, shadow and diagram detail.
+Mock-up: `2026-12-03-blue-landing/landing.html` (look, layout and motion; sample text and scores are made up). Third version. Owner feedback applied: motion and detail added; number panel kept to the generator only; original glass J restored; calmer hero wash; hero tag removed; solid blue buttons.
 
 ## 1. Intent
 
 - Go back to the launched blue design (the look on linkedingenai.com today). Xavier is dropped.
 - Add a landing page that uses the design language of linkedinrank.com: calm background with a grid, large tight headlines, pill buttons, small product pictures and diagrams.
 - Why: the owner likes how that site does background, buttons, type, images and diagrams.
-- Keep the trademarks: blue theme, gradient, glass "J", scrolling number panel.
+- Keep the trademarks: blue theme, the original glass "J", and the scrolling number panel on the generator.
 
 ## 2. Goals, non-goals, anti-goals
 
@@ -24,7 +24,7 @@ Non-goals
 
 Anti-goals
 - A copy of linkedinrank (its green, lime, mascot, text or images).
-- A page that loses the J or the number panel.
+- A page that loses the J, or a number panel anywhere but the generator.
 - Invented customers, logos, quotes or numbers.
 
 ## 3. Constraints
@@ -33,7 +33,7 @@ Anti-goals
 - Saved answers, drafts and sign-in keep working (same domain, same storage keys).
 - Google tag, canonical link, home page search text and structured data stay on `/`.
 - Short dash `-` only. No Claude attribution in commits.
-- The owner's global rules ban blue gradients, glow and glass. This request overrides that for the J, primary buttons, the active panel number and the faint wash behind the hero. Nowhere else.
+- The owner's global rules ban blue gradients, glow and glass. This request overrides that for the glass J and the faint wash behind the hero. Buttons, panels and bands are solid colour.
 
 ## 4. Approaches
 
@@ -49,16 +49,18 @@ Page placement: the owner picked "new landing at `/`, generator at `/write/`" ov
 
 | Token | Value |
 |---|---|
-| Background | `#f7f9fc`, alternating with white sections |
+| Background | `#f8fafc`, alternating with white sections |
 | Ink / body | `#0b1a2e` / `#4b5d75` |
-| Line | `#e0e7f0` |
-| Blue / deep / cyan | `#0a66c2` / `#073f7a` / `#13bfd5` |
-| Night band | `#0a1a31`, accent `#5fe0f0` |
+| Line | `#e1e8f2` |
+| Blue (buttons, accents) / deep / hover | `#124a8c` / `#0e3b70` / `#0e3c74` |
+| Night band | `#0b1524`, accent `#a9d0ff` |
+| Hero wash | soft `rgba(96,165,250,.30)`, one even fade from the top, behind the header too |
 
 - Fonts: **Geist** (everything), **Instrument Serif italic** (accent phrase in headlines, as on the reference), **Fraunces** only for the glass J and the logo.
 - Headlines: 60px hero, 42px sections, 600 weight, tight letter spacing.
-- Grid: 56px squares in faint blue, fading out from the top centre. Hero and test numbers section.
-- Buttons: pills. Primary has the blue gradient and a slight raised edge.
+- Grid: 56px squares, very faint neutral lines, fading out from the top centre.
+- Glass J: the exact rules of the launched `styles.css` (`.gradient-letter`), copied unchanged; only size is tuned to sit beside Geist.
+- Buttons: pills. Primary is solid blue with a thin raised edge, like the reference.
 - Pictures are small mock-ups of the product built in HTML and CSS: score ring, before and after line, check chips, quality report bars. No stock images, no mascot.
 - The glass J reuses the current site's effect.
 
@@ -67,31 +69,31 @@ References checked: linkedinrank.com (main), tealhq.com resume builder (product 
 ### Depth
 
 - Shadows have two layers: a tight 1px one and a long soft one tinted navy. Three strengths: resting, raised, floating.
-- Cards lift on hover. Primary buttons have a raised edge and a light sweep on hover.
+- Cards lift on hover. Primary buttons darken and lift on hover.
 
 ### Diagram detail
 
-Window bar with address, panel header with "Example" tag, score rings with rounded ends, status dots, struck-out "before" line, tick and plus chips, bars with values such as "17 / 30", tip boxes, small bar charts under the test numbers (decoration, except 19 of 24 and 18, which match their figures).
+Window bar with address, panel header with "Example" tag, score rings with rounded ends, status dots, struck-out "before" line, tick and plus chips, bars with values such as "17 / 30", tip boxes, pictures under the test numbers that each show their own figure.
 
 ### Motion
 
 | Where | What moves |
 |---|---|
-| Hero | staged entrance, role name types itself, shine across the J, grid squares light up, three small cards float (wide screens) |
+| Hero | staged entrance, role name types itself, two small cards float beside the form (wide screens) |
 | Live example | loops Draft, Check, Fix words, Add pay; score climbs 48 to 96; step buttons jump; pauses off screen |
 | What you get | rings draw, "before" line is struck out, chips pop in |
 | How it works | line fills, numbers light up in order, draft lines stream |
 | Test numbers | count up, bars grow |
 | Tools | picking a tool redraws the example panel |
 | Templates | role cards scroll sideways, pause on hover or focus |
-| Elsewhere | sections fade up once, question boxes open, pricing pack switch, scrolling panel shows progress |
+| Elsewhere | sections fade up once, question boxes open, pricing pack switch, start-mode switch |
 
 With reduced motion on, everything shows its final state and nothing moves. Without scripts, content is visible.
 
 ## 6. Landing page
 
-1. Header: logo, Product, Tools, Templates, Pricing, How it works, Evaluation, Sign in, "Write a job post"
-2. Hero: tag "LinkedIn job description generator", headline "**J**ob posts for *[role]* hires, written in minutes." (all inside the `h1`, with a fixed text alternative for screen readers and search), role box with example roles, upload link
+1. Header: wordmark, Tools, Templates, Pricing, How it works, Evaluation, Sign in, "Write a job post"
+2. Hero: headline "**J**ob posts for *[role]* hires." with hidden "LinkedIn job description generator" text in the `h1` and the same words visible in the line below; role box with example roles; switch between "Answer questions" and "Upload old one"
 3. What you get: three cards with pictures
 4. Live example: a draft in a browser window gets checked and fixed
 5. Night band: how it works in three steps, then three promises
@@ -104,11 +106,11 @@ With reduced motion on, everything shows its final state and nothing moves. With
 12. Authors (`/#authors`)
 13. Closing box and footer
 
-Scrolling panel: the number panel on the left edge, one number per main section, current one filled blue, section name shown on hover or keyboard focus. Click scrolls there. Hidden under 1180px.
+No number panel on this page.
 
 Behaviour
 - Role box and example roles open `/write/?role=...`. Empty box opens `/write/`.
-- Upload link opens `/write/`, where the upload button is.
+- "Upload old one" leads to `/write/`, where the upload button is.
 - Examples are labelled "Example".
 - Every claim is checked against the code before release; a false one is changed or removed. Verified text from the Xavier landing page is the source where possible.
 - All headings, search text and FAQ data now on `/` stay on `/`. FAQ wording is the current full wording.
@@ -116,7 +118,7 @@ Behaviour
 
 ## 7. Generator page `/write/`
 
-- Today's home page, same look: title with glass J, questions, draft, quality panel, number panel, pop-ups.
+- Today's home page, same look: title with glass J, questions, draft, quality panel, number panel (only here), pop-ups.
 - Pricing, "how it works" text, FAQ, templates and the Authors view leave it for the landing page.
 - Menu: "Home" goes to `/`, "Authors" to `/#authors`.
 - Title and canonical for the page are its own; `/write/` is added to the sitemap.
