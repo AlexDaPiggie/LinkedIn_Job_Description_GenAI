@@ -4,7 +4,7 @@
  * summarised the same way as scripts/render_eval_charts.py.
  */
 (() => {
-  const svg = document.getElementById("exSvg");
+  const svg = document.getElementById("exSvgEval");
   if (!svg || !window.Explainer) return;
 
   // [name, role, $ per 1k calls, median s, p90 s, tokens in, tokens out, judge, ok, calls]

@@ -5,7 +5,7 @@
  * docs/migrations/001_credit_ledger.sql (spend/refund/grant, stripe_events).
  */
 (() => {
-  const svg = document.getElementById("exSvg");
+  const svg = document.getElementById("exSvgHow");
   if (!svg || !window.Explainer) return;
   window.Explainer(svg, ({ C, K, el, group, txt, appear, hide, write, draw, pop, moveTo, travel, box, showBox, cylinder, showCylinder, edge, showEdge, chip, checkIcon, crossIcon, lockIcon, lin, smooth, back, svg }) => {
   /* =========================================================

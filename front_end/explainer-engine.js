@@ -12,7 +12,7 @@ window.Explainer = function (svg, build) {
 
   const C = {
     ink: "#0e1d36", soft: "#3b4d6b", muted: "#5c6b8c", line: "#d3dcee",
-    blue: "#0a66c2", deep: "#073f7a", tint: "#eaf3ff", paper: "#ffffff", canvas: "#f4f7fc",
+    blue: "#1f4a78", deep: "#183b61", tint: "#e9f0f8", paper: "#ffffff", canvas: "#f4f7fc",
     green: "#087852", greenSoft: "#e3f4ec", red: "#b3261e", redSoft: "#fdecea",
     amber: "#9a6400", amberSoft: "#fdf3e1",
   };

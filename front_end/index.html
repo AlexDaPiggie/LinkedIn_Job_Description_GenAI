@@ -125,6 +125,8 @@
     <script src="/config.js"></script>
     <link rel="stylesheet" href="/site.css?v=blue-1">
     <link rel="stylesheet" href="/home.css?v=blue-1">
+    <link rel="stylesheet" href="/explainer.css?v=blue-1">
+    <link rel="stylesheet" href="/home-show.css?v=blue-1">
   </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -225,9 +227,128 @@
   </div>
 </div></section>
 
-<section class="block white" id="how"></section>
-<section class="block" id="limits"></section>
-<section class="block gridbg" id="eval"></section>
+<section class="block white" id="how"><div class="wrap">
+  <div class="center rv"><p class="eyebrow up1">How it works</p><h2 class="up1" style="--d:.05s">There is AI inside, <em>but the steps are simple.</em></h2><p class="sub up1" style="--d:.1s">One job as the example: a Data Analyst at Acme.</p></div>
+  <ol class="flow5 rv"><li style="--i:0"><span class="fn">1</span><h3>Your answers</h3><small>you</small><div class="fp" aria-hidden="true"><div class="p-in"><span>Acme</span><span>Data Analyst</span><span>$80,000 - $100,000</span></div></div></li><li style="--i:1" class="ai"><span class="fn">2</span><h3>AI draft</h3><small>the only AI step</small><div class="fp" aria-hidden="true"><div class="p-draft"><b>About the role</b><i style="--w:94%"></i><i style="--w:80%"></i><i style="--w:88%"></i><b>Requirements</b><i style="--w:72%"></i><i style="--w:58%"></i></div></div></li><li style="--i:2"><span class="fn">3</span><h3>Complete check</h3><small>code</small><div class="fp" aria-hidden="true"><ul class="p-list"><li>Summary<em><svg width="11" height="11"><use href="#ck"/></svg></em></li><li>Duties<em><svg width="11" height="11"><use href="#ck"/></svg></em></li><li class="retry">Requirements<em>retry</em></li></ul></div></li><li style="--i:3"><span class="fn">4</span><h3>Wording check</h3><small>plain rules</small><div class="fp" aria-hidden="true"><div class="p-words"><span><s>rockstar</s><small>hype</small></span><span><s>ninja</s><small>hype</small></span><span><s>digital native</s><small>age-coded</small></span></div></div></li><li style="--i:4"><span class="fn">5</span><h3>Edit and export</h3><small>you</small><div class="fp" aria-hidden="true"><div class="p-out"><span class="ghost">"More casual"</span><span>Copy for LinkedIn</span><span>Download Word</span></div></div></li></ol>
+  <div class="rv"><div class="up1"><figure class="explainer" aria-label="Animated explainer: how the generator works"><div class="vbar"><i></i><i></i><i></i><b>How the generator works</b><span class="tag plain">3:19, animated</span></div>
+          <div class="ex-stage">
+            <svg id="exSvgHow" viewBox="0 0 1280 720" role="img" aria-label="Animated diagram of the system: browser, FastAPI server, OpenRouter models, checks, Supabase database and Stripe payments"></svg>
+            <button type="button" class="ex-big-play" aria-label="Play the animated tour">
+              <span class="ex-big-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+              <span class="ex-big-label">Watch the 3 minute tour</span>
+            </button>
+          </div>
+          <p class="ex-caption">Press play to watch one job go through the system.</p>
+          <div class="ex-controls">
+            <button type="button" class="ex-btn ex-play" aria-label="Play">
+              <svg class="ex-icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              <svg class="ex-icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+            </button>
+            <div class="ex-track">
+              <input type="range" class="ex-seek" min="0" max="1990" step="1" value="0" aria-label="Seek" />
+              <div class="ex-ticks" aria-hidden="true"></div>
+            </div>
+            <span class="ex-time">0:00 / 3:19</span>
+            <button type="button" class="ex-btn ex-speed" aria-label="Playback speed">1x</button>
+            <button type="button" class="ex-btn ex-fs" aria-label="Full screen">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+          <ol class="ex-chapters" aria-label="Chapters"></ol>
+        </figure></div></div>
+</div></section>
+<section class="block dark rv" id="limits"><div class="wrap">
+  <div class="center"><h2 class="up1">Three things it <em>will not do.</em></h2></div>
+  <div class="limits">
+    <article class="lim wide up1" style="--d:.08s">
+      <div class="say"><h3>Write your pay numbers</h3><p>The AI writes the words. Your range is added by code, exactly as you typed it.</p></div>
+      <div class="route" role="img" aria-label="Your pay range goes around the AI and is added to the post by code">
+        <div class="card a"><small>Your answers</small><span class="fld">Data Analyst</span><span class="fld">SQL, reporting</span><span class="fld money">$80,000 - $100,000</span></div>
+        <span class="wire w1"></span>
+        <div class="card b"><small>AI draft</small><b>About the role</b><i class="sk" style="--w:92%"></i><i class="sk" style="--w:76%"></i><i class="sk" style="--w:84%"></i><b>Requirements</b><i class="sk" style="--w:68%"></i><i class="sk" style="--w:52%"></i></div>
+        <span class="wire w2"></span>
+        <div class="card c"><small>Your post</small><i class="sk" style="--w:88%"></i><i class="sk" style="--w:70%"></i><i class="sk" style="--w:80%"></i><i class="sk" style="--w:58%"></i><span class="fld money">$80,000 - $100,000<em><svg width="10" height="10"><use href="#ck"/></svg></em></span></div>
+        <div class="bypass"><i></i><span>added by code, never rewritten</span></div>
+      </div>
+    </article>
+    <article class="lim up1" style="--d:.16s">
+      <div class="say"><h3>Ask a second AI to grade</h3><p>Plain word lists do the check, so one draft always gets one score.</p></div>
+      <div class="card sheet"><div class="top3"><small>Word lists, in code</small><span class="tag g">0 AI calls</span></div><div class="lists"><span>Hype words</span><span>Gender-coded</span><span>Age-coded</span><span>Missing pay</span></div>
+        <div class="runs3"><figure><div class="ring" style="--s:70px;--c:#1f9d6c" data-v="96"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>96</b></div><figcaption>Run 1</figcaption></figure><figure><div class="ring" style="--s:70px;--c:#1f9d6c" data-v="96"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>96</b></div><figcaption>Run 2</figcaption></figure><figure><div class="ring" style="--s:70px;--c:#1f9d6c" data-v="96"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>96</b></div><figcaption>Run 50</figcaption></figure></div></div>
+    </article>
+    <article class="lim up1" style="--d:.24s">
+      <div class="say"><h3>Charge you for the basics</h3><p>Only a change you type yourself uses a credit.</p></div>
+      <div class="card bill"><div class="top3"><small>What it costs</small><span class="tag plain">credits</span></div>
+        <ul><li style="--i:0"><em><svg width="11" height="11"><use href="#ck"/></svg></em><span>Write a draft</span><b>0</b></li><li style="--i:1"><em><svg width="11" height="11"><use href="#ck"/></svg></em><span>Fill answers from an old post</span><b>0</b></li><li style="--i:2"><em><svg width="11" height="11"><use href="#ck"/></svg></em><span>Quality check</span><b>0</b></li><li style="--i:3"><em><svg width="11" height="11"><use href="#ck"/></svg></em><span>Quick edits and undo</span><b>0</b></li><li style="--i:4"><em><svg width="11" height="11"><use href="#ck"/></svg></em><span>Copy and Word export</span><b>0</b></li><li class="paid" style="--i:5"><em>1</em><span>A change you type</span><b>1</b></li></ul>
+        <p class="back"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 0 0-10h-1"/></svg>AI call failed? The credit comes back.</p></div>
+    </article>
+  </div>
+  <div class="center up1" style="--d:.34s"><a class="btn btn-aqua" href="/write/">Write a job post <span class="arr">→</span></a></div>
+</div></section>
+<section class="block gridbg" id="eval"><div class="wrap">
+  <div class="center rv"><h2 class="up1">How we <em>test the AI.</em></h2><p class="sub up1" style="--d:.05s">Same four hiring cases for every model. One pick.</p><p class="runs up1" style="--d:.1s" id="metaLine">18 models - 4 scenarios - 421 runs</p></div>
+  <div class="rv"><div class="inuse up1"><p>In use today</p><h3 id="modelName">The chosen model</h3></div>
+  <dl class="stats" id="stats"></dl>
+  <div class="up1" style="--d:.15s"><figure class="explainer" aria-label="Animated explainer: how the AI model was chosen"><div class="vbar"><i></i><i></i><i></i><b>How we picked the AI model</b><span class="tag plain">4:18, animated</span></div>
+          <div class="ex-stage">
+            <svg id="exSvgEval" viewBox="0 0 1280 720" role="img" aria-label="Animated charts of the model benchmark: cost per call, tokens used, latency and judge score for 18 models"></svg>
+            <button type="button" class="ex-big-play" aria-label="Play the animated tour">
+              <span class="ex-big-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+              <span class="ex-big-label">Watch how we picked the model</span>
+            </button>
+          </div>
+          <p class="ex-caption">Press play to watch 18 models take the same tests.</p>
+          <div class="ex-controls">
+            <button type="button" class="ex-btn ex-play" aria-label="Play">
+              <svg class="ex-icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              <svg class="ex-icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+            </button>
+            <div class="ex-track">
+              <input type="range" class="ex-seek" min="0" max="1990" step="1" value="0" aria-label="Seek" />
+              <div class="ex-ticks" aria-hidden="true"></div>
+            </div>
+            <span class="ex-time">0:00</span>
+            <button type="button" class="ex-btn ex-speed" aria-label="Playback speed">1x</button>
+            <button type="button" class="ex-btn ex-fs" aria-label="Full screen">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+          <ol class="ex-chapters" aria-label="Chapters"></ol>
+        </figure></div></div>
+  <div class="rv"><h3 class="part up1">Quality against speed</h3>
+  <figure class="chart up1" style="--d:.05s">
+    <div class="legend"><span><i class="k use"></i>In use</span><span><i class="k"></i>Other models</span><span><i class="k line"></i>Best quality at each speed</span></div>
+    <div class="plot"><div id="chartHost"></div><div class="tipbox" id="tipbox" hidden></div></div>
+    <figcaption>Higher is better quality. Further left is faster. Point at a dot for its numbers.</figcaption>
+  </figure></div>
+  <h3 class="part">How the test works</h3>
+  <ol class="method rv">
+    <li class="up1"><div class="mp"><div class="p-docs"><span><i></i><i></i><i></i>Required only</span><span><i></i><i></i><i></i>Every field</span><span><i></i><i></i><i></i>Mixed</span><span><i></i><i></i><i></i>Edge case</span></div></div><h3>4 hiring cases</h3><p>Each with a change request.</p></li>
+    <li class="up1" style="--d:.1s"><div class="mp"><ul class="p-checks"><li><em><svg width="11" height="11"><use href="#ck"/></svg></em>Valid JSON</li><li><em><svg width="11" height="11"><use href="#ck"/></svg></em>Right structure</li><li><em><svg width="11" height="11"><use href="#ck"/></svg></em>Given facts kept</li><li><em><svg width="11" height="11"><use href="#ck"/></svg></em>Nothing made up</li></ul></div><h3>Rule checks</h3><p>Is the output usable?</p></li>
+    <li class="up1" style="--d:.2s"><div class="mp"><div class="p-judge" id="judge"></div></div><h3>A second AI scores it</h3><p>1 to 5, from a model family we did not test.</p></li>
+    <li class="up1" style="--d:.3s"><div class="mp"><div class="p-meas" id="meas"></div></div><h3>Speed and cost</h3><p>Measured on every call.</p></li>
+  </ol>
+  <details class="full-table">
+          <summary>Show the full table</summary>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th class="num">Quality (1-5)</th>
+                  <th class="num">Faithful</th>
+                  <th class="num">Valid structure</th>
+                  <th class="num">Latency</th>
+                  <th class="num">Cost / call</th>
+                  <th class="num">Runs</th>
+                </tr>
+              </thead>
+              <tbody id="modelRows"></tbody>
+            </table>
+          </div>
+        </details>
+  <p class="limitnote">A small test, scored by an AI judge. Treat quality gaps under about 0.3 as ties.</p>
+</div></section>
 
 <section class="block white rv" id="tools"><div class="wrap two">
   <div>
@@ -294,5 +415,6 @@
 </div></footer>
 <script src="/site.js?v=blue-1"></script>
 <script src="/home.js?v=blue-1"></script>
+<script src="/home-eval.js?v=blue-1"></script>
 </body>
 </html>
