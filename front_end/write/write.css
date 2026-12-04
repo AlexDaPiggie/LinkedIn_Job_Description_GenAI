@@ -1,0 +1,104 @@
+/* The generator in the new look. Loaded after styles.css and site.css: new
+   colours, type and surfaces only. Layout and behaviour stay in styles.css. */
+:root{
+  --canvas:#f8fafc;--paper:#fff;--paper-soft:#f8fafd;--ink:#0b1a2e;--ink-soft:#33465f;--muted:#566882;
+  --line:#e1e8f2;--line-strong:#a9bdd8;--blue:#1f4a78;--blue-deep:#183b61;--cyan:#1f4a78;--cyan-soft:#e9f0f8;
+  --shadow-small:var(--sh1);--shadow-panel:var(--sh2);--shadow-active:var(--sh2);
+  --heading-font:Geist,system-ui,sans-serif;--body-font:Geist,system-ui,sans-serif;
+}
+html{scrollbar-color:#a9bdd8 transparent}
+body{background:var(--canvas);color:var(--ink)}
+/* faint grid behind the title */
+body::before{content:"";display:block;position:absolute;inset:0 0 auto;height:520px;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(11,26,46,.05) 1px,transparent 1px) 50% 0/56px 56px,linear-gradient(rgba(11,26,46,.05) 1px,transparent 1px) 50% 0/56px 56px;
+  -webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+
+/* one column width for header, page and footer; the room on the left is for the number panel */
+header.top .wrap,footer.site .wrap{max-width:1384px;padding-left:76px;padding-right:76px}
+.app-shell{box-sizing:border-box;width:100%;max-width:1384px;margin:0 auto;padding:36px 76px 96px}
+.workspace-grid{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:24px}
+footer.site{padding-top:48px}
+footer.site .cols{margin-top:0;padding-top:0;border-top:0}
+
+/* account block in the header */
+header.top .header-auth{margin:0;gap:10px}
+header.top .header-auth .primary-button,header.top .header-auth .secondary-button{min-height:38px;padding:0 16px;font-size:13.5px;margin:0}
+header.top .user-username{font:600 14px Geist,sans-serif;background:none;-webkit-text-fill-color:currentColor;color:var(--ink);max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* credit count and version line */
+.credit-badge{width:auto;white-space:nowrap;border-radius:999px;border:1px solid var(--line);background:#fff;padding:8px 14px;letter-spacing:0}
+.version-label{font-weight:500;font-size:.8125rem}
+
+/* title: the glass J keeps its serif, the words take the new pair */
+.topbar{margin-bottom:34px}
+.topbar h1{font:600 clamp(2.4rem,4.8vw,3.9rem)/1.06 Geist,sans-serif;letter-spacing:-.05em}
+.topbar h1 .gradient-letter{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:0;margin-right:.03em}
+.topbar h1 .h1-soft{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:1.12em;letter-spacing:-.012em;color:var(--blue)}
+.hero-subtitle{color:var(--ink-soft);font-size:1rem}
+
+/* surfaces */
+.builder,.result-section,.pay-card{border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:var(--sh2)}
+.pay-card{border-radius:18px;box-shadow:none;background:#fafcfe}
+.markdown-preview,.markdown-preview.empty,.quality-panel,.diff-panel{border:1px solid var(--line);border-radius:16px}
+.markdown-preview.empty{background:linear-gradient(90deg,rgba(11,26,46,.035) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(rgba(11,26,46,.035) 1px,transparent 1px) 0 0/28px 28px,#fcfdff}
+.section-head h2,.draft-title h2{font-weight:600;letter-spacing:-.025em}
+
+/* buttons */
+.primary-button,.secondary-button{border-radius:999px;font-family:Geist,sans-serif;font-weight:600;letter-spacing:-.01em;transition:transform .25s var(--ease),box-shadow .25s,background-color .2s,border-color .2s}
+.primary-button,.primary-button:hover:not(:disabled){color:#fbfdff;border:1px solid #163859;background:linear-gradient(rgba(255,255,255,.09),rgba(0,0,0,.07)) var(--blue);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 1.5px rgba(11,26,46,.22),0 10px 18px -12px rgba(31,74,120,.7)}
+.primary-button:hover:not(:disabled){background-color:var(--blue-deep);transform:translateY(-1px)}
+.primary-button:disabled{color:#566882;border:1px solid #d5dfec;background:#e6edf6;box-shadow:none;opacity:1}
+.primary-button:disabled .btn-cost{color:inherit}
+.secondary-button{border:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:var(--sh1)}
+.secondary-button:hover:not(:disabled){border-color:#c5d6ea;background:#fff;transform:translateY(-1px)}
+.secondary-button:disabled{color:#66788f;background:#f6f8fb;box-shadow:none;opacity:1}
+.primary-button:active:not(:disabled),.secondary-button:active:not(:disabled){transform:scale(.97)}
+.doc-upload-inline{border-radius:999px;border:1px dashed var(--line-strong);background:#f8fbfe}
+.chip{border-radius:999px}
+:is(button,a,select,input,textarea):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* fields */
+.question-card textarea,textarea,.pay-card input,.pay-card select,.modal-form input{border:1px solid var(--line);border-radius:14px;background:#fff;font-family:Geist,sans-serif}
+.question-card textarea:focus,textarea:focus,.pay-card :is(input,select):focus,.modal-form input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,74,120,.14)}
+.pref-select{border:1px solid var(--line);border-radius:999px;padding-top:6px;padding-bottom:6px}
+.segmented-control{border:1px solid var(--line);border-radius:999px;background:#f1f5fa;padding:3px}
+.segment-btn{border-radius:999px}
+.segment-btn.active{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(11,26,46,.14)}
+.expand-label,.question-card.open .expand-label{color:var(--blue)}
+
+/* question numbers: flat blue while open, flat green once answered */
+.question-number,.rail-button{border-radius:10px;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.question-card.open .question-number,.rail-button.active{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 14px -8px rgba(31,74,120,.7)}
+.question-card.answered:not(.missing):not(.open) .question-number,.rail-button.answered:not(.active){background:var(--gsoft);border-color:#a8dcc6;color:var(--green);box-shadow:none}
+.question-rail,.question-rail:hover,.rail-pinned .question-rail{border:1px solid var(--line);border-left:0;border-radius:0 18px 18px 0;background:#fff;box-shadow:var(--sh2)}
+.question-rail::before{display:none}
+.rail-button{border-color:var(--line);background:#f8fbfe}
+.rail-icon-toggle{border-radius:10px}
+
+/* quality score */
+.q-score.q-good{background:var(--gsoft);color:var(--green);border:1px solid #a8dcc6;box-shadow:none}
+.q-score.q-ok{background:#fdf3de;color:#7a5200;border:1px solid #efd49a;box-shadow:none}
+.q-score.q-bad{background:#fdeceb;color:#9b1c13;border:1px solid #f3bfba;box-shadow:none}
+
+/* pop-ups */
+.modal-overlay{background:rgba(11,21,36,.55);backdrop-filter:none}
+.modal-content{border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh3)}
+.modal-content h2{font-family:Geist,sans-serif;font-weight:600;letter-spacing:-.03em;background:none;-webkit-text-fill-color:currentColor;color:var(--ink)}
+.pack-list>*{border-radius:16px}
+.toast,.notice,.message-box{border-radius:14px}
+
+@media (max-width:1080px){
+  .workspace-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  header.top .wrap,footer.site .wrap{padding-left:20px;padding-right:20px}
+  .app-shell{padding:28px 76px 72px}
+}
+@media (max-width:720px){
+  .app-shell{padding:22px 12px 64px}
+  header.top .header-auth{margin-left:auto}
+  header.top .user-username{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .primary-button,.secondary-button{transition:none;transform:none}
+}

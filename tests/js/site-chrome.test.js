@@ -31,3 +31,15 @@ test("the glass J keeps the launched rules", () => {
   const shared = rules(read("front_end/site.css"), ".J");
   for (const rule of launched) assert.ok(shared.includes(rule), rule.slice(0, 40));
 });
+
+test("the generator shares the menu and the footer columns", () => {
+  const page = read("front_end/write/index.html");
+  const home = read(PAGES[0]);
+  const nav = (h) => norm(h.match(/<nav aria-label="Main"[\s\S]*?<\/nav>/)[0]);
+  assert.equal(nav(page), nav(home));
+  assert.equal(norm(block(page, "div", "cols")), norm(block(home, "div", "cols")));
+  const head = block(page, "header", "top");
+  for (const id of ["headerAuth", "signInBtn", "userProfile", "userUsername", "signOutBtn"]) assert.ok(head.includes(`id="${id}"`), id);
+  assert.ok(!head.includes("Write a job post"));
+  assert.match(head, /<button[^>]+class="menu"/);
+});

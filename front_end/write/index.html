@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>document.documentElement.classList.add('js')</script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-N9XPSF6SR2"></script>
     <script>
@@ -58,11 +59,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;450;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;450;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
       rel="stylesheet"
     />
     <script src="/config.js"></script>
     <link rel="stylesheet" href="/styles.css?v=pro-v15" />
+    <link rel="stylesheet" href="/site.css?v=blue-1" />
+    <link rel="stylesheet" href="/write/write.css?v=blue-1" />
     <style>
       /* --- Password Toggle Styling --- */
       .password-wrapper {
@@ -99,15 +102,23 @@
     </style>
   </head>
   <body>
-    <nav class="nav-bar">
-      <a href="/" class="nav-brand">LinkedInGenAI</a>
-      <a href="/" class="nav-link nav-link-anchor">Home</a>
-      <a href="/tools/" class="nav-link nav-link-anchor">Tools</a>
-      <a href="/templates/" class="nav-link nav-link-anchor">Templates</a>
-      <a href="/architecture.html" class="nav-link nav-link-anchor">How it works</a>
-      <a href="/eval.html" class="nav-link nav-link-anchor">Evaluation</a>
-      <a href="/#authors" class="nav-link nav-link-anchor">Authors</a>
-    </nav>
+<header class="top" id="hd"><div class="wrap">
+  <a class="logo" href="/"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a>
+  <nav aria-label="Main" id="mainNav"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Evaluation</a><a href="/#authors">Authors</a></nav>
+  
+          <div class="header-auth" id="headerAuth">
+    <button id="signInBtn" class="primary-button" type="button">
+      Sign In
+    </button>
+    <div id="userProfile" class="user-profile hidden">
+      <span id="userUsername" class="user-username"></span>
+      <button id="signOutBtn" class="secondary-button" type="button">
+        Sign Out
+      </button>
+    </div>
+  </div>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><i></i></button>
+</div></header>
 
     <nav class="question-rail" aria-label="Question navigation">
       <div class="rail-hint" aria-hidden="true">
@@ -144,17 +155,6 @@
             <p class="hero-subtitle">
               Answer a few questions and get a LinkedIn-ready job description in minutes. Generating is free with no account. Refine it with AI and export to Word.
             </p>
-          </div>
-          <div class="header-auth" id="headerAuth">
-            <button id="signInBtn" class="primary-button" type="button">
-              Sign In
-            </button>
-            <div id="userProfile" class="user-profile hidden">
-              <span id="userUsername" class="user-username"></span>
-              <button id="signOutBtn" class="secondary-button" type="button">
-                Sign Out
-              </button>
-            </div>
           </div>
         </div>
       </header>
@@ -387,39 +387,13 @@
           </div>
         </section>
 
-        <!-- Site Footer -->
-        <footer class="app-footer">
-          <div class="footer-grid">
-            <div class="footer-brand">
-              <p class="footer-brand-name">LinkedInGenAI</p>
-              <p class="footer-blurb">Built for hiring teams, recruiters, and founders who want better LinkedIn job descriptions, faster.</p>
-            </div>
-            <nav class="footer-column" aria-label="Product">
-              <p class="footer-heading">Product</p>
-              <a href="/write/" class="footer-link">Generator</a>
-              <a href="/job-description-writer/" class="footer-link">Job description writer</a>
-              <a href="/free-job-description-generator/" class="footer-link">Free job description generator</a>
-              <a href="/templates/" class="footer-link">Templates</a>
-              <a href="/tools/" class="footer-link">All tools</a>
-              <a href="/architecture.html" class="footer-link">How it works</a>
-              <a href="/eval.html" class="footer-link">Model evaluation</a>
-              <a href="/#authors" class="footer-link">Authors</a>
-            </nav>
-            <nav class="footer-column" aria-label="Resources">
-              <p class="footer-heading">Resources</p>
-              <a href="/linkedin-post-writer/" class="footer-link">LinkedIn post writer</a>
-              <a href="/resume-builder/" class="footer-link">Free resume builder</a>
-              <a href="/resume-job-match/" class="footer-link">Resume job match checker</a>
-              <a href="/job-description-bias-checker/" class="footer-link">Job description bias checker</a>
-              <a href="/how-to-write-a-job-description/" class="footer-link">How to write a job description</a>
-              <a href="/vs/chatgpt/" class="footer-link">ChatGPT vs job description generator</a>
-            </nav>
-          </div>
-          <p class="footer-copy">&copy; 2026 LinkedIn GenAI</p>
-        </footer>
       </div>
 
     </main>
+<footer class="site"><div class="wrap">
+  <div class="cols"><div class="brand"><a class="logo" href="/"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a><p>Write LinkedIn job descriptions that say what the work is, then check them before you post.</p><p class="made">Made by <a href="/#authors">Phong Nguyen and Huy Phan</a></p></div><nav aria-label="Product"><b>Product</b><a href="/write/">Generator</a><a href="/job-description-writer/">Job description writer</a><a href="/free-job-description-generator/">Free job description generator</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Model evaluation</a></nav><nav aria-label="Free tools"><b>Free tools</b><a href="/tools/">All tools</a><a href="/job-description-bias-checker/">Bias checker</a><a href="/pay-transparency-checker/">Pay transparency checker</a><a href="/interview-kit/">Interview kit</a><a href="/resume-builder/">Resume builder</a><a href="/resume-job-match/">Resume job match</a><a href="/headline-about-writer/">Headline and About writer</a><a href="/linkedin-post-writer/">LinkedIn post writer</a></nav><nav aria-label="Templates"><b>Templates</b><a href="/templates/software-engineer/">Software Engineer</a><a href="/templates/product-manager/">Product Manager</a><a href="/templates/data-scientist/">Data Scientist</a><a href="/templates/data-analyst/">Data Analyst</a><a href="/templates/marketing-manager/">Marketing Manager</a><a href="/templates/">All templates</a></nav><nav aria-label="Resources"><b>Resources</b><a href="/how-to-write-a-job-description/">How to write a job description</a><a href="/vs/chatgpt/">ChatGPT comparison</a><a href="/#faq">Questions</a><a href="/#authors">Authors</a></nav></div>
+  <div class="legal"><p>© 2026 LinkedInGenAI</p><p>Not affiliated with LinkedIn Corporation.</p><a href="#hd">Back to top ↑</a></div>
+</div></footer>
 
     <!-- Auth Modal Overlay -->
     <div id="authModal" class="modal-overlay hidden">
@@ -675,6 +649,7 @@
 
     <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
     <div id="turnstileBox" style="position:fixed;right:16px;bottom:16px;z-index:60"></div>
+    <script src="/site.js?v=blue-1"></script>
     <script src="/app.js?v=blue-v1"></script>
     <script src="/features.js?v=tools-v2"></script>
   </body>

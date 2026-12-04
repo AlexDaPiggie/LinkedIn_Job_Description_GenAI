@@ -31,3 +31,11 @@ test("saved work keeps its storage keys", () => {
   assert.deepEqual(keys(read("front_end/app.js")), KEYS_BEFORE);
   assert.ok(read("front_end/features.js").includes('"linkedinJobGeneratorVersions"'));
 });
+
+test("/write/ takes the new look on top of its own styles", () => {
+  const at = (file) => page().indexOf(`href="${file}`);
+  assert.ok(at("/styles.css") > 0);
+  assert.ok(at("/site.css") > at("/styles.css"));
+  assert.ok(at("/write/write.css") > at("/site.css"));
+  assert.ok(page().includes('src="/site.js'));
+});
