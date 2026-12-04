@@ -81,6 +81,9 @@
     });
   });
 
+  // Smooth scrolling only once the page has settled, so a link to a section lands on it.
+  window.addEventListener("load", () => setTimeout(() => document.documentElement.classList.add("smooth"), 600));
+
   window.site = { calm, setRing, count, reveal };
   $$(".rv").forEach(reveal);
 })();
