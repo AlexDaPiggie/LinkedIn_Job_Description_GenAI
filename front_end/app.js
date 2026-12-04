@@ -1061,6 +1061,16 @@ async function loadSession() {
   }
 }
 
+// "Sign in" links elsewhere on the site point to /write/?signin=1.
+function openSignInFromLink() {
+  const params = new URLSearchParams(window.location.search);
+  if (!params.has("signin")) return;
+  params.delete("signin");
+  const query = params.toString();
+  window.history.replaceState(null, "", window.location.pathname + (query ? `?${query}` : "") + window.location.hash);
+  if (!state.accessToken) openModal();
+}
+
 async function generateDraft() {
   const missing = missingRequiredFields();
   if (missing.length) {
@@ -2060,6 +2070,7 @@ checkApi();
 renderRailPin();
 loadConfig();
 loadSession().then(() => configPromise).then(handleCheckoutReturn);
+loadSession().then(openSignInFromLink);
 loadQuestions();
 loadAuthors();
 

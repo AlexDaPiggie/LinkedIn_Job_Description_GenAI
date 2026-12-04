@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-N9XPSF6SR2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-N9XPSF6SR2');
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Write a Job Post | LinkedInGenAI</title>
+    <meta
+      name="description"
+      content="Generate, refine, copy, and export polished LinkedIn job descriptions with an AI LinkedIn JD writer built for hiring teams and recruiters."
+    />
+    <meta
+      name="keywords"
+      content="LinkedIn job description generator, LinkedIn JD writer, AI JD writer, AI job description writer, hiring post generator, recruiter tools, job posting template, LinkedIn hiring post, JD generator"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="LinkedIn GenAI" />
+    <link rel="canonical" href="https://www.linkedingenai.com/write/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LinkedIn GenAI" />
+    <meta
+      property="og:title"
+      content="Write a Job Post | LinkedInGenAI"
+    />
+    <meta
+      property="og:description"
+      content="Create LinkedIn-ready job descriptions and hiring posts from short role notes with an AI JD writer."
+    />
+    <meta property="og:url" content="https://www.linkedingenai.com/write/" />
+    <meta
+      property="og:image"
+      content="https://www.linkedingenai.com/images/social-preview.png?v=20260909"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Write a Job Post | LinkedInGenAI"
+    />
+    <meta
+      name="twitter:description"
+      content="Create LinkedIn-ready job descriptions and hiring posts from short role notes with an AI JD writer."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.linkedingenai.com/images/social-preview.png?v=20260909"
+    />
+    <link rel="icon" type="image/png" href="/images/favicon.png?v=1" />
+    <link rel="shortcut icon" href="/favicon.ico?v=1" />
+    <link rel="apple-touch-icon" href="/images/favicon.png?v=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;450;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="/config.js"></script>
+    <link rel="stylesheet" href="/styles.css?v=pro-v15" />
+    <style>
+      /* --- Password Toggle Styling --- */
+      .password-wrapper {
+        position: relative !important;
+        width: 100% !important;
+      }
+
+      .password-wrapper input {
+        width: 100% !important;
+        padding-right: 44px !important;
+        box-sizing: border-box !important;
+      }
+
+      .toggle-password-btn {
+        position: absolute !important;
+        right: 12px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        background: none !important;
+        border: none !important;
+        cursor: pointer !important;
+        color: #64748b !important;
+        padding: 4px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-shadow: none !important;
+        transition: color 150ms ease !important;
+      }
+
+      .toggle-password-btn:hover {
+        color: #0a66c2 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav-bar">
+      <a href="/" class="nav-brand">LinkedInGenAI</a>
+      <a href="/" class="nav-link nav-link-anchor">Home</a>
+      <a href="/tools/" class="nav-link nav-link-anchor">Tools</a>
+      <a href="/templates/" class="nav-link nav-link-anchor">Templates</a>
+      <a href="/architecture.html" class="nav-link nav-link-anchor">How it works</a>
+      <a href="/eval.html" class="nav-link nav-link-anchor">Evaluation</a>
+      <a href="/#authors" class="nav-link nav-link-anchor">Authors</a>
+    </nav>
+
+    <nav class="question-rail" aria-label="Question navigation">
+      <div class="rail-hint" aria-hidden="true">
+        <span class="rail-hint-hover">Hover</span>
+        <span>Question</span>
+      </div>
+      <button
+        id="railToggle"
+        class="rail-icon-toggle"
+        type="button"
+        aria-label="Toggle navigation pin"
+        title="Unpin / Auto-hide"
+      >
+        <svg class="icon-pin" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="17" x2="12" y2="22"></line>
+          <path d="M5 17h14v-2l-2-2V5a1 1 0 0 0-1-1h-8a1 1 0 0 0-1 1v8l-2 2v2z"></path>
+        </svg>
+        <svg class="icon-pin-off" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="2" y1="2" x2="22" y2="22"></line>
+          <line x1="12" y1="17" x2="12" y2="22"></line>
+          <path d="M9 9v3l-2 2v2h8m2-2l-2-2V5a1 1 0 0 0-1-1H9"></path>
+        </svg>
+      </button>
+      <div id="questionRail" class="rail-list"></div>
+    </nav>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="topbar-row">
+          <div>
+            <h1>
+              <span class="gradient-letter">J</span>ob Description <span class="h1-soft">Generator</span>
+            </h1>
+            <p class="hero-subtitle">
+              Answer a few questions and get a LinkedIn-ready job description in minutes. Generating is free with no account. Refine it with AI and export to Word.
+            </p>
+          </div>
+          <div class="header-auth" id="headerAuth">
+            <button id="signInBtn" class="primary-button" type="button">
+              Sign In
+            </button>
+            <div id="userProfile" class="user-profile hidden">
+              <span id="userUsername" class="user-username"></span>
+              <button id="signOutBtn" class="secondary-button" type="button">
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Home View -->
+      <div id="homeView" class="page-view">
+        <div class="workspace-prebar">
+          <div class="workspace-prebar-left">
+            <div id="creditsContainer" class="credits-container hidden">
+              <span id="workspaceCredits" class="credit-badge" title="Credits are used only for refine requests you type. Generating is free.">20 refine credits</span>
+              <button id="buyCreditsBtn" class="primary-button" type="button">
+                Buy more credits
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <section class="workspace-grid">
+          <section class="builder">
+            <div class="section-head">
+              <div>
+                <h2>Answer the questions</h2>
+              </div>
+              <!--
+              <button id="sampleButton" class="secondary-button" type="button">
+                Fill sample
+              </button>
+              -->
+              <button id="clearButton" class="secondary-button" type="button">
+                Clear answers & draft
+              </button>
+            </div>
+
+            <div class="doc-upload-row">
+              <span class="doc-upload-prompt">Have an existing Job Description?</span>
+              <div class="doc-upload-inline" id="docUploadBox" role="button" tabindex="0">
+                <input type="file" id="docFileInput" accept=".pdf,.docx,.doc,.txt,.md" class="hidden-input" />
+                <div class="doc-upload-content" id="docUploadContent">
+                  <svg class="doc-upload-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                    <line x1="9" y1="15" x2="15" y2="15"></line>
+                  </svg>
+                  <span class="doc-upload-text-link">Upload file & Auto-fill</span>
+                </div>
+                <div class="doc-upload-status hidden" id="docUploadStatus">
+                  <span class="doc-spinner"></span>
+                  <span id="docUploadStatusText">Extracting with Gemini...</span>
+                </div>
+                <div class="doc-upload-tooltip" role="tooltip">
+                  AI model reads your Job Description file and answers the questions below automatically
+                </div>
+              </div>
+            </div>
+
+            <div
+              id="questionList"
+              class="question-list"
+              aria-live="polite"
+            ></div>
+
+            <section class="pay-card" aria-labelledby="payHeading">
+              <div class="pay-head">
+                <h3 id="payHeading">Pay range</h3>
+                <span class="pay-tag">Optional</span>
+              </div>
+              <div class="pay-grid">
+                <label class="pay-field">
+                  <span>Minimum</span>
+                  <input id="payMin" type="number" min="0" step="any" inputmode="decimal" placeholder="90000" />
+                </label>
+                <label class="pay-field">
+                  <span>Maximum</span>
+                  <input id="payMax" type="number" min="0" step="any" inputmode="decimal" placeholder="120000" />
+                </label>
+                <label class="pay-field">
+                  <span>Currency</span>
+                  <select id="payCurrency">
+                    <option value="USD">USD</option>
+                    <option value="CAD">CAD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                  </select>
+                </label>
+                <label class="pay-field">
+                  <span>Per</span>
+                  <select id="payPeriod">
+                    <option value="year">Year</option>
+                    <option value="month">Month</option>
+                    <option value="hour">Hour</option>
+                  </select>
+                </label>
+              </div>
+              <p id="payNotice" class="pay-notice">Leave it empty to skip. If you add it, it appears exactly as you type it. The AI never writes pay numbers.</p>
+            </section>
+          </section>
+
+          <div class="result-column">
+            <section class="result-section">
+              <div class="section-head result-heading">
+                <div>
+                  <h2>Generate the job description</h2>
+                </div>
+                <div class="draft-button-group">
+                  <button id="copyButton" class="secondary-button" type="button">Copy</button>
+                  <button id="exportDocxButton" class="secondary-button" type="button">Word</button>
+                  <!--
+                  <button
+                    id="sampleOutputButton"
+                    class="secondary-button sample-output-button"
+                    type="button"
+                  >
+                    Sample output
+                  </button>
+                  -->
+                  <button
+                    id="generateButton"
+                    class="primary-button generate-button"
+                    type="button"
+                  >
+                    Generate
+                  </button>
+                </div>
+              </div>
+
+              <div class="preferences-bar" title="Starting settings for the first draft. After it is written, use 'Change this draft' below it.">
+                <span class="pref-group-label">Start with</span>
+                <div class="pref-item">
+                  <label for="settingTone" class="pref-label">Tone</label>
+                  <select id="settingTone" class="pref-select">
+                    <option value="Professional & Authoritative" selected>Professional & Authoritative</option>
+                    <option value="Conversational & Warm">Conversational & Warm</option>
+                    <option value="Fast-Paced & Startup-like">Fast-Paced & Startup-like</option>
+                    <option value="Bold, Modern & Visionary">Bold, Modern & Visionary</option>
+                  </select>
+                </div>
+
+                <div class="pref-item">
+                  <span class="pref-label">Length</span>
+                  <div class="segmented-control" id="lengthControl">
+                    <button type="button" class="segment-btn" data-value="short">Short</button>
+                    <button type="button" class="segment-btn active" data-value="medium">Medium</button>
+                    <button type="button" class="segment-btn" data-value="long">Long</button>
+                  </div>
+                </div>
+
+                <div class="pref-item">
+                  <span class="pref-label">EEO</span>
+                  <div class="eeo-tooltip-wrapper">
+                    <button
+                      type="button"
+                      class="eeo-info-badge"
+                      id="eeoInfoBtn"
+                      aria-label="What is EEO?"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                      </svg>
+                    </button>
+                    <div class="eeo-tooltip-card" id="eeoTooltip" role="tooltip">
+                      <strong>Equal Employment Opportunity (EEO)</strong>
+                      <p>A statement declaring that hiring is free from discrimination based on race, gender, age, disability, or background.</p>
+                    </div>
+                  </div>
+                  <div class="segmented-control" id="eeoControl">
+                    <button type="button" class="segment-btn active" data-value="yes">Yes</button>
+                    <button type="button" class="segment-btn" data-value="no">No</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="draftWarning" class="notice hidden">
+                Answers changed after generation. Regenerate before refining
+                again.
+              </div>
+              <div id="messageBox" class="message-box hidden"></div>
+              <div id="versionBar" class="version-bar hidden">
+                <button id="undoBtn" class="vbtn" type="button" aria-label="Undo last change">&lsaquo; Undo</button>
+                <button id="redoBtn" class="vbtn" type="button" aria-label="Redo change">Redo &rsaquo;</button>
+                <span id="versionLabel" class="version-label"></span>
+              </div>
+              <div id="changeNote" class="change-note hidden">
+                <span id="changeNoteText"></span>
+                <label class="highlight-toggle">
+                  <input id="highlightToggle" type="checkbox" checked /> Highlight changes
+                </label>
+              </div>
+              <article id="markdownPreview" class="markdown-preview empty">
+                Generate a draft to preview the job description.
+              </article>
+
+              <div id="diffPanel" class="diff-panel hidden"></div>
+              <div id="toast" class="toast hidden" role="status"></div>
+              <div id="qualityPanel" class="quality-panel hidden"></div>
+
+              <div id="adjustBlock" class="adjust hidden">
+                <div class="adjust-head">
+                  <h3>Change this draft</h3>
+                  <span class="adjust-free">free</span>
+                  <span class="adjust-info" tabindex="0" title="One-click edits on the draft you already have, no account needed. Hover a section title to rewrite just that part. The Tone, Length and EEO settings at the top are for the first draft.">?</span>
+                </div>
+                <div id="chipRow" class="adjust-rows">
+                  <div class="adjust-row"><span class="adjust-label">Length</span>
+                    <div class="seg"><button type="button" class="seg-btn" data-action="shorter">Shorter</button><button type="button" class="seg-btn" data-action="cut_bullets">Fewer bullets</button></div></div>
+                  <div class="adjust-row"><span class="adjust-label">Tone</span>
+                    <div class="seg"><button type="button" class="seg-btn" data-action="more_casual">More casual</button><button type="button" class="seg-btn" data-action="more_formal">More formal</button></div></div>
+                  <div class="adjust-row"><span class="adjust-label">Wording</span>
+                    <div class="seg"><button type="button" class="seg-btn" data-action="more_inclusive">More inclusive</button><button type="button" class="seg-btn" data-action="simplify">Simpler words</button></div></div>
+                  <button type="button" class="adjust-link seg-link" data-action="nice_to_have">Move extras to nice-to-have</button>
+                </div>
+              </div>
+
+              <div class="refine-panel">
+                <label for="refineInput">Refine with your own words</label>
+                <textarea
+                  id="refineInput"
+                  rows="4"
+                  placeholder="Example: Mention that the team is fully remote and add a line about mentoring."
+                ></textarea>
+                <button id="refineButton" class="primary-button" type="button">
+                  Refine <span class="btn-cost">1 credit</span>
+                </button>
+              </div>
+
+              
+            </section>
+          </div>
+        </section>
+
+        <!-- Site Footer -->
+        <footer class="app-footer">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <p class="footer-brand-name">LinkedInGenAI</p>
+              <p class="footer-blurb">Built for hiring teams, recruiters, and founders who want better LinkedIn job descriptions, faster.</p>
+            </div>
+            <nav class="footer-column" aria-label="Product">
+              <p class="footer-heading">Product</p>
+              <a href="/write/" class="footer-link">Generator</a>
+              <a href="/job-description-writer/" class="footer-link">Job description writer</a>
+              <a href="/free-job-description-generator/" class="footer-link">Free job description generator</a>
+              <a href="/templates/" class="footer-link">Templates</a>
+              <a href="/tools/" class="footer-link">All tools</a>
+              <a href="/architecture.html" class="footer-link">How it works</a>
+              <a href="/eval.html" class="footer-link">Model evaluation</a>
+              <a href="/#authors" class="footer-link">Authors</a>
+            </nav>
+            <nav class="footer-column" aria-label="Resources">
+              <p class="footer-heading">Resources</p>
+              <a href="/linkedin-post-writer/" class="footer-link">LinkedIn post writer</a>
+              <a href="/resume-builder/" class="footer-link">Free resume builder</a>
+              <a href="/resume-job-match/" class="footer-link">Resume job match checker</a>
+              <a href="/job-description-bias-checker/" class="footer-link">Job description bias checker</a>
+              <a href="/how-to-write-a-job-description/" class="footer-link">How to write a job description</a>
+              <a href="/vs/chatgpt/" class="footer-link">ChatGPT vs job description generator</a>
+            </nav>
+          </div>
+          <p class="footer-copy">&copy; 2026 LinkedIn GenAI</p>
+        </footer>
+      </div>
+
+    </main>
+
+    <!-- Auth Modal Overlay -->
+    <div id="authModal" class="modal-overlay hidden">
+      <div class="modal-content">
+        <button
+          id="closeModalBtn"
+          class="close-modal"
+          type="button"
+          aria-label="Close modal"
+        >
+          &times;
+        </button>
+
+        <!-- Login / Signup View -->
+        <div id="authView">
+          <h2 id="modalTitle">Sign In</h2>
+          <p id="modalSubtitle">Access the features and credits.</p>
+          <form id="modalAuthForm" class="modal-form">
+            <input
+              id="modalUsername"
+              type="text"
+              placeholder="Username"
+              autocomplete="username"
+              class="hidden"
+            />
+            <input
+              id="modalEmail"
+              type="email"
+              placeholder="Email"
+              autocomplete="email"
+              required
+            />
+            <div class="password-wrapper">
+              <input
+                id="modalPassword"
+                type="password"
+                placeholder="Password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password-btn"
+                aria-label="Toggle password visibility"
+              >
+                <svg
+                  class="eye-icon"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    class="eye-open"
+                    d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                  />
+                  <circle cx="12" cy="12" r="3" />
+                  <line
+                    class="eye-slash hidden"
+                    x1="1"
+                    y1="1"
+                    x2="23"
+                    y2="23"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                </svg>
+              </button>
+            </div>
+            <button
+              id="modalForgotPasswordBtn"
+              class="link-button forgot-password-link"
+              type="button"
+            >
+              Forgot password?
+            </button>
+            <button id="modalSubmitBtn" class="primary-button" type="submit">
+              Sign In
+            </button>
+            <button id="modalToggleModeBtn" class="link-button" type="button">
+              Create account
+            </button>
+          </form>
+        </div>
+
+        <!-- OTP Verification View -->
+        <div id="otpView" class="hidden">
+          <h2>Verify Email</h2>
+          <p>Enter the 6-digit verification code sent to your email.</p>
+          <p class="modal-hint">Didn't receive it? Please check your <strong>spam</strong> or junk folder.</p>
+          <form id="modalOtpForm" class="modal-form">
+            <input
+              id="modalOtp"
+              type="text"
+              placeholder="Verification code"
+              required
+            />
+            <button id="modalOtpSubmitBtn" class="primary-button" type="submit">
+              Verify Code
+            </button>
+            <div class="otp-actions-row">
+              <button id="modalResendOtpBtn" class="link-button link-button-small" type="button">
+                Resend code
+              </button>
+              <button id="modalCancelOtpBtn" class="link-button link-button-small" type="button">
+                Back to Sign Up
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Reset Password View -->
+        <div id="resetPasswordView" class="hidden">
+          <h2>Reset Password</h2>
+          <p>
+            Enter the verification code sent to your email and your new
+            password.
+          </p>
+          <p class="modal-hint">Didn't receive it? Please check your <strong>spam</strong> or junk folder.</p>
+          <form
+            id="modalResetPasswordForm"
+            class="modal-form"
+            autocomplete="off"
+          >
+            <input
+              id="resetOtp"
+              type="text"
+              placeholder="Verification code"
+              required
+              autocomplete="one-time-code"
+            />
+            <div class="password-wrapper">
+              <input
+                id="resetNewPassword"
+                type="password"
+                placeholder="New Password"
+                required
+                minlength="6"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                class="toggle-password-btn"
+                aria-label="Toggle password visibility"
+              >
+                <svg
+                  class="eye-icon"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    class="eye-open"
+                    d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                  />
+                  <circle cx="12" cy="12" r="3" />
+                  <line
+                    class="eye-slash hidden"
+                    x1="1"
+                    y1="1"
+                    x2="23"
+                    y2="23"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                </svg>
+              </button>
+            </div>
+            <button
+              id="modalResetPasswordSubmitBtn"
+              class="primary-button"
+              type="submit"
+            >
+              Reset Password
+            </button>
+            <button id="modalCancelResetBtn" class="link-button" type="button">
+              Back to Sign In
+            </button>
+          </form>
+        </div>
+
+        <div id="modalMessageBox" class="message-box hidden"></div>
+      </div>
+    </div>
+    <!-- Billing Modal Overlay -->
+    <div id="billingModal" class="modal-overlay hidden">
+      <div class="modal-content billing-modal" role="dialog" aria-modal="true" aria-labelledby="billingTitle">
+        <button
+          id="closeBillingModalBtn"
+          class="close-modal"
+          type="button"
+          aria-label="Close modal"
+        >
+          &times;
+        </button>
+
+        <div id="billingView">
+          <h2 id="billingTitle">Buy refine credits</h2>
+          <p class="modal-sub">
+            Generating is always free. Credits only pay for the refine requests you type yourself.
+          </p>
+          <div id="packList" class="pack-list"></div>
+          <ul class="billing-facts">
+            <li>1 credit = 1 refine. A failed refine is refunded automatically.</li>
+            <li>One-time payment, no subscription. Checkout is handled by Stripe.</li>
+          </ul>
+        </div>
+
+        <div id="billingMessageBox" class="message-box hidden"></div>
+      </div>
+    </div>
+
+    <!-- Username Edit Modal Overlay -->
+    <div id="usernameModal" class="modal-overlay hidden">
+      <div class="modal-content">
+        <button
+          id="closeUsernameModalBtn"
+          class="close-modal"
+          type="button"
+          aria-label="Close modal"
+        >
+          &times;
+        </button>
+
+        <div>
+          <h2>Change Username</h2>
+          <p class="modal-sub">Update your display name.</p>
+          <form id="modalUsernameForm" class="modal-form" autocomplete="off">
+            <input
+              id="newUsernameInput"
+              type="text"
+              placeholder="New Username"
+              required
+            />
+            <button id="saveUsernameBtn" class="primary-button" type="submit">
+              Save
+            </button>
+          </form>
+        </div>
+
+        <div id="usernameMessageBox" class="message-box hidden"></div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+    <div id="turnstileBox" style="position:fixed;right:16px;bottom:16px;z-index:60"></div>
+    <script src="/app.js?v=blue-v1"></script>
+    <script src="/features.js?v=tools-v2"></script>
+  </body>
+</html>
