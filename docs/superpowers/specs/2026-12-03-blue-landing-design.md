@@ -1,7 +1,7 @@
 # Blue redesign: landing and inner pages - design document
 
 Date: 2026-12-03
-Status: waiting for approval
+Status: approved 2026-12-03
 Mock-ups in `2026-12-03-blue-landing/`: `landing.html` (now holds How it works and Evaluation, with `show.css` and `show.js`) and `p-tools`, `p-tool`, `p-templates`, `p-template`. Run `build_pages.py` first; it copies the player files and test numbers into `_src/`. Sample draft text and scores are made up; the test numbers are real. Tenth version.
 
 ## 1. Intent
