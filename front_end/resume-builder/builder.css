@@ -1,5 +1,5 @@
 /* Resume builder. Builds on tools.css. */
-.template-page.cv-page > .cv-app { max-width: 1320px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; }
+.cv-app.toolcard { max-width: 1320px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; }
 
 .cv-form fieldset { min-width: 0; margin: 0 0 28px; padding: 0; border: 0; }
 .cv-form legend { width: 100%; padding: 0 0 8px; margin-bottom: 14px; border-bottom: 1px solid var(--ink); font-family: var(--heading-font); font-size: 1.25rem; font-weight: 500; color: var(--ink); }
@@ -42,7 +42,7 @@
 .cv-paper .cv-empty { color: var(--muted); font-family: var(--body-font); }
 
 @media (max-width: 1100px) {
-  .template-page.cv-page > .cv-app { grid-template-columns: 1fr; }
+  .cv-app.toolcard { grid-template-columns: 1fr; }
   .cv-side { position: static; max-height: none; }
   .cv-paper { padding: 24px 20px; }
 }
@@ -54,12 +54,14 @@
 /* PDF: print the resume and nothing else */
 @page { size: A4; margin: 13mm; }
 @media print {
-  body:has(> .cv-page) { background: #fff !important; margin: 0; }
-  body:has(> .cv-page) > *:not(.cv-page), .cv-page > *:not(.cv-app), .cv-form, .cv-toolbar, .cv-side .match-status { display: none !important; }
+  body:has(.cv-app) { background: #fff !important; margin: 0; }
+  body:has(.cv-app) > header, body:has(.cv-app) > footer, .pgtop, .reading, .fineprint, .upsell, .cv-form, .cv-toolbar, .cv-side .match-status { display: none !important; }
   .template-page.cv-page { margin: 0 !important; padding: 0 !important; width: auto !important; }
   .template-page.cv-page > * { animation: none !important; }
-  .template-page.cv-page > .cv-app { display: block; max-width: none; }
+  .cv-app.toolcard { display: block; max-width: none; }
   .cv-side { position: static; display: block; max-height: none; }
   .cv-paper { min-height: 0; overflow: visible; padding: 0; border: 0; }
   .cv-entry-head { flex-direction: row; }
 }
+
+@media print{.toolzone,.toolzone>.wrap{padding:0;max-width:none}.toolcard{border:0;border-radius:0;box-shadow:none;padding:0}}

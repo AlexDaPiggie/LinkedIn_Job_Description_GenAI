@@ -46,6 +46,201 @@ const TOOLS = [
   "styled": [ "pay-items", "pay-note", "pay-place", "pay-result-head"
   ]
  }
+,
+
+ {
+  "dir": "headline-about-writer",
+  "ids": [
+   "aboutCount",
+   "aboutInput",
+   "copyAboutBtn",
+   "copyStatus",
+   "fileInput",
+   "headlineList",
+   "profileResult",
+   "roleInput",
+   "sourceInput",
+   "toneSelect",
+   "turnstileBox",
+   "undoBtn",
+   "writeBtn",
+   "writeStatus"
+  ],
+  "title": "LinkedIn Headline and About Section Writer from Your Resume | LinkedInGenAI",
+  "canonical": "https://www.linkedingenai.com/headline-about-writer/",
+  "jsonld": 1567,
+  "headings": [
+   "h1 LinkedIn Headline and About Writer",
+   "h2 1. Tell it about your work",
+   "h2 2. Edit and copy",
+   "h2 Before you paste it in",
+   "h2 Frequently asked questions",
+   "h3 About",
+   "h3 Does it change my profile?",
+   "h3 Headline options",
+   "h3 Is it free?",
+   "h3 What happens to my resume?",
+   "h3 Will it invent achievements?"
+  ],
+  "scripts": [
+   "/guest-check.js",
+   "/headline-about-writer/profile.js"
+  ],
+  "styled": [
+   "cv-input",
+   "is-over",
+   "post-count",
+   "post-hidden-label",
+   "profile-foot",
+   "profile-headline"
+  ]
+ },
+ {
+  "dir": "interview-kit",
+  "ids": [
+   "buildBtn",
+   "buildStatus",
+   "candidateInput",
+   "clearBtn",
+   "copyBtn",
+   "jobInput",
+   "kitList",
+   "kitResult",
+   "kitRole",
+   "kitScore",
+   "kitStatus",
+   "lengthSelect",
+   "printBtn",
+   "turnstileBox",
+   "undoBtn"
+  ],
+  "title": "Interview Question Generator and Scorecard from a Job Description | LinkedInGenAI",
+  "canonical": "https://www.linkedingenai.com/interview-kit/",
+  "jsonld": 1737,
+  "headings": [
+   "h1 Interview Questions and Scorecard from a Job Description",
+   "h2 ",
+   "h2 1. Paste the job description",
+   "h2 Frequently asked questions",
+   "h2 Run a fairer interview",
+   "h3 Are the questions safe to ask?",
+   "h3 How should I score answers?",
+   "h3 Is the interview kit free?",
+   "h3 What happens to the job description and my notes?"
+  ],
+  "scripts": [
+   "/guest-check.js",
+   "/interview-kit/kit-core.js",
+   "/interview-kit/kit.js"
+  ],
+  "styled": [
+   "cv-input",
+   "kit-follow",
+   "kit-item",
+   "kit-note",
+   "kit-note-print",
+   "kit-rating",
+   "kit-signals",
+   "kit-skill"
+  ]
+ },
+ {
+  "dir": "linkedin-post-writer",
+  "ids": [
+   "boldBtn",
+   "charCount",
+   "copyBtn",
+   "draftBtn",
+   "draftStatus",
+   "feedAvatar",
+   "feedBody",
+   "feedHeadline",
+   "feedName",
+   "headlineInput",
+   "italicBtn",
+   "kindSelect",
+   "lengthSelect",
+   "nameInput",
+   "notesInput",
+   "postChecks",
+   "postFeed",
+   "postInput",
+   "postStatus",
+   "toneSelect",
+   "turnstileBox",
+   "undoBtn"
+  ],
+  "title": "LinkedIn Post Writer and Preview Tool - Free, No Account | LinkedInGenAI",
+  "canonical": "https://www.linkedingenai.com/linkedin-post-writer/",
+  "jsonld": 1917,
+  "headings": [
+   "h1 LinkedIn Post Writer and Preview",
+   "h2 1. Draft with AI optional",
+   "h2 2. Edit your post",
+   "h2 3. Preview",
+   "h2 Frequently asked questions",
+   "h2 What makes a post readable",
+   "h3 Does this post to my account?",
+   "h3 How does bold text work on LinkedIn?",
+   "h3 Is the post writer free?",
+   "h3 Is the see more preview exact?",
+   "h3 What happens to my notes and posts?"
+  ],
+  "scripts": [
+   "/linkedin-post-writer/post-core.js",
+   "/guest-check.js",
+   "/linkedin-post-writer/writer.js"
+  ],
+  "styled": [
+   "is-mobile",
+   "is-over",
+   "post-empty",
+   "post-more"
+  ]
+ },
+ {
+  "dir": "resume-builder",
+  "ids": [
+   "clearBtn",
+   "cvForm",
+   "cvPreview",
+   "cvStatus",
+   "exampleBtn",
+   "layoutSelect",
+   "matchBtn",
+   "pdfBtn",
+   "wordBtn"
+  ],
+  "title": "Free Resume Builder (CV Maker) - PDF and Word, No Account | LinkedInGenAI",
+  "canonical": "https://www.linkedingenai.com/resume-builder/",
+  "jsonld": 1860,
+  "headings": [
+   "h1 Free Resume Builder",
+   "h2 Frequently asked questions",
+   "h2 Writing tips",
+   "h3 Can I import my old resume?",
+   "h3 How do I save it as a PDF?",
+   "h3 Is the resume builder free?",
+   "h3 Where is my resume saved?",
+   "h3 Will applicant tracking systems read it?"
+  ],
+  "scripts": [
+   "https://unpkg.com/docx@8.5.0/build/index.umd.js",
+   "/resume-builder/cv-core.js",
+   "/resume-builder/builder.js"
+  ],
+  "styled": [
+   "cv-contact",
+   "cv-empty",
+   "cv-entry",
+   "cv-entry-actions",
+   "cv-entry-head",
+   "cv-form-entry",
+   "cv-link-button",
+   "cv-meta",
+   "cv-name"
+  ]
+ }
 ];
 
 for (const before of TOOLS) {

@@ -1,5 +1,5 @@
 /* Interview kit. Uses the form fields from builder.css and the steps from writer.css. */
-.template-page.kit-page > .kit-app { max-width: 880px; }
+.kit-app.toolcard { max-width: 880px; }
 .kit-app textarea#jobInput { min-height: 220px; }
 .kit-controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; margin-top: 12px; }
 .kit-controls .cv-input { min-width: 220px; }
@@ -39,11 +39,11 @@
 
 /* PDF: print the scoring sheet and nothing else */
 @media print {
-  body:has(> .kit-page) { background: #fff !important; margin: 0; }
-  body:has(> .kit-page) > *:not(.kit-page), .kit-page > *:not(.kit-app), .kit-build, .kit-bar button, .kit-status { display: none !important; }
+  body:has(.kit-app) { background: #fff !important; margin: 0; }
+  body:has(.kit-app) > header, body:has(.kit-app) > footer, .pgtop, .reading, .fineprint, .upsell, .kit-build, .kit-bar button, .kit-status { display: none !important; }
   .template-page.kit-page { margin: 0 !important; padding: 0 !important; width: auto !important; }
   .template-page.kit-page > * { animation: none !important; }
-  .template-page.kit-page > .kit-app { max-width: none; }
+  .kit-app.toolcard { max-width: none; }
   .kit-item { break-inside: avoid; padding-block: 10px; }
   .kit-item h3 { font-size: 14px; }
   .kit-follow, .kit-signals > div { font-size: 12px; }
@@ -55,3 +55,5 @@
   .kit-app .kit-note textarea { display: none; }
   .kit-note-print { display: block; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--ink); font-weight: 400; line-height: 1.5; white-space: pre-wrap; }
 }
+
+@media print{.toolzone,.toolzone>.wrap{padding:0;max-width:none}.toolcard{border:0;border-radius:0;box-shadow:none;padding:0}}

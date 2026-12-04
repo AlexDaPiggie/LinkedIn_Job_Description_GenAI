@@ -1,5 +1,5 @@
 /* Headline and About writer. Uses builder.css fields and writer.css steps. */
-.template-page.profile-page > .profile-app { max-width: 880px; }
+.profile-app.toolcard { max-width: 880px; }
 .profile-app textarea#sourceInput { min-height: 220px; }
 .profile-source-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
 .profile-options { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin: 12px 0; }

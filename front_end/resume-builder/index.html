@@ -29,14 +29,9 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;450;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/styles.css?v=pro-v15" />
-    <link rel="stylesheet" href="/templates/templates.css?v=pro-v4" />
-    <link rel="stylesheet" href="/landing.css?v=2" />
-    <link rel="stylesheet" href="/tools.css?v=2" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" />
+    <link rel="stylesheet" href="/site.css" /><link rel="stylesheet" href="/pages.css" />
+<link rel="stylesheet" href="/tools.css?v=2" />
     <link rel="stylesheet" href="/resume-builder/builder.css?v=2" />
 
     <script type="application/ld+json">
@@ -126,132 +121,122 @@
   ]
 }
     </script>
-  </head>
-  <body>
-    <nav class="nav-bar">
-      <a href="/" class="nav-brand">LinkedInGenAI</a>
-      <a href="/" class="nav-link nav-link-anchor">Home</a>
-      <a href="/tools/" class="nav-link nav-link-anchor active">Tools</a>
-      <a href="/templates/" class="nav-link nav-link-anchor">Templates</a>
-      <a href="/#how" class="nav-link nav-link-anchor">How it works</a>
-      <a href="/#eval" class="nav-link nav-link-anchor">Evaluation</a>
-      <a href="/#authors" class="nav-link nav-link-anchor">Authors</a>
-    </nav>
+  
+</head>
+  <body class="inner">
+<header class="top" id="hd"><div class="wrap">
+  <a class="logo" href="/"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a>
+  <nav aria-label="Main" id="mainNav"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Evaluation</a><a href="/#authors">Authors</a></nav>
+  <a class="signin" href="/write/?signin=1">Sign in</a><a class="btn btn-main" href="/write/">Write a job post <span class="arr">→</span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><i></i></button>
+</div></header>
+<header class="pgtop gridbg"><div class="wrap slim"><nav aria-label="Breadcrumb" class="crumbs">
+<a href="/">Home</a> › <a href="/tools/">Tools</a> › <span>Resume Builder</span>
+</nav>
 
-    <div class="template-page cv-page">
-      <div class="breadcrumbs">
-        <a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; <span>Resume Builder</span>
-      </div>
-
-      <header class="template-hero lp-hero">
-        <span class="badge-category">Free tool, no account</span>
-        <h1>Free Resume Builder</h1>
-        <p class="lp-lede">
+<div class="pills"><span class="pill solid">Free</span><span class="pill">Runs in your browser</span><span class="pill">No account needed</span></div><h1>Free Resume Builder</h1>
+<p class="sub">
           Fill in the form, watch your resume (CV) take shape, download PDF or Word.
           <strong>It is saved only in your browser. Nothing is uploaded while you write.</strong>
-        </p>
-      </header>
-
-      <div class="cv-app">
-        <form class="cv-form" id="cvForm" autocomplete="off">
-          <div class="cv-form-tools">
-            <button type="button" class="cv-link-button" id="exampleBtn">Fill with an example</button>
-            <button type="button" class="cv-link-button" id="clearBtn">Clear form</button>
-          </div>
-          <fieldset>
-            <legend>Your details</legend>
-            <div class="cv-grid">
-            <label class="cv-input"><span>Full name</span><input data-field="name" placeholder="Jordan Lee" /></label>
-            <label class="cv-input"><span>Headline</span><input data-field="headline" placeholder="Backend Developer" /></label>
-            <label class="cv-input"><span>Email</span><input data-field="email" placeholder="you@example.com" /></label>
-            <label class="cv-input"><span>Phone</span><input data-field="phone" placeholder="+1 415 555 0100" /></label>
-            <label class="cv-input"><span>Location</span><input data-field="location" placeholder="City, Country" /></label>
-            <label class="cv-input"><span>Website or profile link</span><input data-field="links" placeholder="github.com/you" /></label>
-            <label class="cv-input cv-input-wide"><span>Summary (optional)</span><textarea data-field="summary" placeholder="Two sentences on what you do best."></textarea></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Experience</legend>
-            <div class="cv-entries" data-entries="experience"></div>
-            <button type="button" class="cv-add" data-add="experience">Add a job</button>
-          </fieldset>
-          <fieldset>
-            <legend>Projects</legend>
-            <div class="cv-entries" data-entries="projects"></div>
-            <button type="button" class="cv-add" data-add="projects">Add a project</button>
-          </fieldset>
-          <fieldset>
-            <legend>Education</legend>
-            <div class="cv-entries" data-entries="education"></div>
-            <button type="button" class="cv-add" data-add="education">Add a school</button>
-          </fieldset>
-          <fieldset>
-            <legend>Skills</legend>
-            <label class="cv-input cv-input-wide"><span>Separate with commas or new lines</span><textarea data-field="skills" placeholder="Python, SQL, Docker"></textarea></label>
-          </fieldset>
-        </form>
-
-        <div class="cv-side">
-          <div class="cv-toolbar">
-            <label>Layout
+</p>
+</div></header>
+<main><section class="toolzone"><div class="wrap"><div class="cv-app toolcard">
+<form autocomplete="off" class="cv-form" id="cvForm">
+<div class="cv-form-tools">
+<button class="cv-link-button" id="exampleBtn" type="button">Fill with an example</button>
+<button class="cv-link-button" id="clearBtn" type="button">Clear form</button>
+</div>
+<fieldset>
+<legend>Your details</legend>
+<div class="cv-grid">
+<label class="cv-input"><span>Full name</span><input data-field="name" placeholder="Jordan Lee"/></label>
+<label class="cv-input"><span>Headline</span><input data-field="headline" placeholder="Backend Developer"/></label>
+<label class="cv-input"><span>Email</span><input data-field="email" placeholder="you@example.com"/></label>
+<label class="cv-input"><span>Phone</span><input data-field="phone" placeholder="+1 415 555 0100"/></label>
+<label class="cv-input"><span>Location</span><input data-field="location" placeholder="City, Country"/></label>
+<label class="cv-input"><span>Website or profile link</span><input data-field="links" placeholder="github.com/you"/></label>
+<label class="cv-input cv-input-wide"><span>Summary (optional)</span><textarea data-field="summary" placeholder="Two sentences on what you do best."></textarea></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>Experience</legend>
+<div class="cv-entries" data-entries="experience"></div>
+<button class="cv-add" data-add="experience" type="button">Add a job</button>
+</fieldset>
+<fieldset>
+<legend>Projects</legend>
+<div class="cv-entries" data-entries="projects"></div>
+<button class="cv-add" data-add="projects" type="button">Add a project</button>
+</fieldset>
+<fieldset>
+<legend>Education</legend>
+<div class="cv-entries" data-entries="education"></div>
+<button class="cv-add" data-add="education" type="button">Add a school</button>
+</fieldset>
+<fieldset>
+<legend>Skills</legend>
+<label class="cv-input cv-input-wide"><span>Separate with commas or new lines</span><textarea data-field="skills" placeholder="Python, SQL, Docker"></textarea></label>
+</fieldset>
+</form>
+<div class="cv-side">
+<div class="cv-toolbar">
+<label>Layout
               <select id="layoutSelect"><option value="classic">Classic</option><option value="compact">Compact</option></select>
-            </label>
-            <button type="button" class="btn-primary-lg" id="pdfBtn">Download PDF</button>
-            <button type="button" class="btn-secondary-lg" id="wordBtn">Word</button>
-            <button type="button" class="btn-secondary-lg" id="matchBtn">Check against a job</button>
-          </div>
-          <p class="match-status" id="cvStatus" role="alert"></p>
-          <article class="cv-paper cv-classic" id="cvPreview" aria-label="Resume preview"></article>
-        </div>
-      </div>
+</label>
+<button class="btn-primary-lg" id="pdfBtn" type="button">Download PDF</button>
+<button class="btn-secondary-lg" id="wordBtn" type="button">Word</button>
+<button class="btn-secondary-lg" id="matchBtn" type="button">Check against a job</button>
+</div>
+<p class="match-status" id="cvStatus" role="alert"></p>
+<article aria-label="Resume preview" class="cv-paper cv-classic" id="cvPreview"></article>
+</div>
+</div><p class="fineprint">Your text stays in this browser.</p><div class="upsell"><div><b>Free, here</b><p>Use this tool on your own text.</p></div><div><b>In the generator</b><p>Write a full job post from a few answers, then check and refine it.</p><a class="btn btn-white" href="/write/">Write a job post <span class="arr">→</span></a></div></div></div></section><section class="reading"><div class="wrap cols2"><article>
 
-      <section class="lp-section">
-        <h2 class="section-title">Writing tips</h2>
-        <div class="lp-prose">
-          <p>Start each point with what you did, then the result. "Rebuilt checkout, raising completed orders by 8%" beats "Responsible for checkout".</p>
-          <p>Keep to one page early in your career and two at most later. Put the work most relevant to the job at the top.</p>
-          <p>Write dates the same way everywhere, such as "Mar 2021" to "Present".</p>
-        </div>
-      </section>
 
-      <section class="template-faqs">
-        <h2 class="section-title">Frequently asked questions</h2>
-        <div class="faqs-grid">
-          <div class="faq-item">
-            <h3 class="faq-question">Is the resume builder free?</h3>
-            <p class="faq-answer">Yes. You can build, preview and download as PDF or Word without an account or payment.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-question">Where is my resume saved?</h3>
-            <p class="faq-answer">In your own browser, on this device. It is not uploaded to our server. If you use &quot;Check against a job&quot; and press Compare, the text is sent to our server for that comparison only and is not saved. On a shared computer, press Clear form when you finish.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-question">How do I save it as a PDF?</h3>
-            <p class="faq-answer">Press Download PDF, then choose &quot;Save as PDF&quot; as the printer in the dialog that opens. Turn off headers and footers if your browser adds them.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-question">Will applicant tracking systems read it?</h3>
-            <p class="faq-answer">Both layouts use one column, real text and standard headings, which parsers handle well. No layout can promise a result in every system.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-question">Can I import my old resume?</h3>
-            <p class="faq-answer">Not yet. Copy the text across section by section.</p>
-          </div>
-        </div>
-      </section>
 
-      <footer class="template-footer">
-        <div>&copy; 2026 LinkedInGenAI. Not affiliated with LinkedIn Corporation.</div>
-        <div class="footer-links">
-          <a href="/write/">Job Description Generator</a>
-          <a href="/tools/">All tools</a>
-          <a href="/templates/">Templates</a>
-          <a href="/#how">How it works</a>
-        </div>
-      </footer>
-    </div>
-    <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
-    <script src="/resume-builder/cv-core.js?v=1"></script>
-    <script src="/resume-builder/builder.js?v=1"></script>
-  </body>
-</html>
+<section class="lp-section">
+<h2 class="section-title">Writing tips</h2>
+<div class="lp-prose">
+<p>Start each point with what you did, then the result. "Rebuilt checkout, raising completed orders by 8%" beats "Responsible for checkout".</p>
+<p>Keep to one page early in your career and two at most later. Put the work most relevant to the job at the top.</p>
+<p>Write dates the same way everywhere, such as "Mar 2021" to "Present".</p>
+</div>
+</section>
+<section class="template-faqs">
+<h2 class="section-title">Frequently asked questions</h2>
+<div class="qa">
+<details>
+<summary><h3 class="faq-question">Is the resume builder free?</h3><i aria-hidden="true"></i></summary>
+<p class="faq-answer">Yes. You can build, preview and download as PDF or Word without an account or payment.</p>
+</details>
+<details>
+<summary><h3 class="faq-question">Where is my resume saved?</h3><i aria-hidden="true"></i></summary>
+<p class="faq-answer">In your own browser, on this device. It is not uploaded to our server. If you use "Check against a job" and press Compare, the text is sent to our server for that comparison only and is not saved. On a shared computer, press Clear form when you finish.</p>
+</details>
+<details>
+<summary><h3 class="faq-question">How do I save it as a PDF?</h3><i aria-hidden="true"></i></summary>
+<p class="faq-answer">Press Download PDF, then choose "Save as PDF" as the printer in the dialog that opens. Turn off headers and footers if your browser adds them.</p>
+</details>
+<details>
+<summary><h3 class="faq-question">Will applicant tracking systems read it?</h3><i aria-hidden="true"></i></summary>
+<p class="faq-answer">Both layouts use one column, real text and standard headings, which parsers handle well. No layout can promise a result in every system.</p>
+</details>
+<details>
+<summary><h3 class="faq-question">Can I import my old resume?</h3><i aria-hidden="true"></i></summary>
+<p class="faq-answer">Not yet. Copy the text across section by section.</p>
+</details>
+</div>
+</section>
+
+</article><aside><div class="promo"><b>Start with your role</b><p>Answer a few questions. Get a full job post, checked for wording and missing details.</p><a class="btn btn-white" href="/write/">Write a job post</a></div><div class="box"><b>Keep going</b><a href="/tools/">All free tools <span class="arr">→</span></a><a href="/templates/">Job description templates <span class="arr">→</span></a><a href="/how-to-write-a-job-description/">Writing guide <span class="arr">→</span></a></div></aside></div></section></main>
+<footer class="site"><div class="wrap">
+  <div class="cta">
+    <div><p class="ck2">Free to write</p><h2>Your next hire <em>starts here.</em></h2><ul><li>A full draft, not a preview</li><li>No account needed</li><li>Copy or export to Word</li></ul></div>
+    <form class="cr" action="/write/" method="get" data-role-form><label for="ctaRole">Which role are you hiring for?</label><div class="cin"><input id="ctaRole" name="role" placeholder="e.g. Senior Data Analyst" autocomplete="off"><button class="btn btn-white">Start the draft <span class="arr">→</span></button></div><div class="cchips"><button type="button">Software Engineer</button><button type="button">Product Manager</button><button type="button">UI/UX Designer</button><button type="button">DevOps Engineer</button></div><p class="cnote">Then answer a few questions about the work. Guests have a daily limit.</p></form>
+  </div>
+  <div class="cols"><div class="brand"><a class="logo" href="/"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a><p>Write LinkedIn job descriptions that say what the work is, then check them before you post.</p><p class="made">Made by <a href="/#authors">Phong Nguyen and Huy Phan</a></p></div><nav aria-label="Product"><b>Product</b><a href="/write/">Generator</a><a href="/job-description-writer/">Job description writer</a><a href="/free-job-description-generator/">Free job description generator</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Model evaluation</a></nav><nav aria-label="Free tools"><b>Free tools</b><a href="/tools/">All tools</a><a href="/job-description-bias-checker/">Bias checker</a><a href="/pay-transparency-checker/">Pay transparency checker</a><a href="/interview-kit/">Interview kit</a><a href="/resume-builder/">Resume builder</a><a href="/resume-job-match/">Resume job match</a><a href="/headline-about-writer/">Headline and About writer</a><a href="/linkedin-post-writer/">LinkedIn post writer</a></nav><nav aria-label="Templates"><b>Templates</b><a href="/templates/software-engineer/">Software Engineer</a><a href="/templates/product-manager/">Product Manager</a><a href="/templates/data-scientist/">Data Scientist</a><a href="/templates/data-analyst/">Data Analyst</a><a href="/templates/marketing-manager/">Marketing Manager</a><a href="/templates/">All templates</a></nav><nav aria-label="Resources"><b>Resources</b><a href="/how-to-write-a-job-description/">How to write a job description</a><a href="/vs/chatgpt/">ChatGPT comparison</a><a href="/#faq">Questions</a><a href="/#authors">Authors</a></nav></div>
+  <div class="legal"><p>© 2026 LinkedInGenAI</p><p>Not affiliated with LinkedIn Corporation.</p><a href="#hd">Back to top ↑</a></div>
+</div></footer>
+<script src="/site.js" defer></script>
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script><script src="/resume-builder/cv-core.js?v=1"></script><script src="/resume-builder/builder.js?v=1"></script>
+</body></html>
