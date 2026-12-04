@@ -59,7 +59,7 @@ def footer():
 
 def header(active):
     items = [("p-tools.html", "Tools"), ("p-templates.html", "Templates"), ("landing.html#price", "Pricing"),
-             ("landing.html#how", "How it works"), ("landing.html#eval", "Evaluation")]
+             ("landing.html#how", "How it works"), ("landing.html#eval", "Evaluation"), ("landing.html#authors", "Authors")]
     nav = "".join(f'<a href="{u}"{" class=\"on\" aria-current=\"page\"" if t == active else ""}>{t}</a>' for u, t in items)
     logo = LOGO.replace('href="#top"', 'href="landing.html"')
     return (f'<header class="top" id="hd"><div class="wrap">{logo}<nav aria-label="Main">{nav}</nav>'

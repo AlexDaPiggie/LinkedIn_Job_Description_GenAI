@@ -420,6 +420,8 @@ footer{padding:72px 0 36px;color:var(--body);font-size:13.5px;border-top:1px sol
 @media(max-width:900px){h1 .line{white-space:normal}.hero{padding-top:124px}header.top nav{display:none}.signin{margin-left:auto}.three,.steps,.plans,.two,.list{grid-template-columns:1fr}.rule{display:none}.nums{grid-template-columns:1fr 1fr}.num:nth-child(3){border-left:0}.num:nth-child(n+3){border-top:1px solid var(--line)}.app{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line)}.demo-shell{padding:14px 14px 0}.promise{grid-template-columns:1fr}.cta{padding:34px 26px}.line{white-space:normal}.type{display:block;min-height:1.25em}}
 @media(max-width:560px){.tools{grid-template-columns:1fr}.signin{display:none}header.top .btn{margin-left:auto}header.top .btn .arr{display:none}.tbl{overflow-x:auto}table{min-width:560px}.url{display:none}.doc,.side{padding:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv .up1,.js .rv .flags .chipo,.js .ln,.js .log li{clip-path:none!important;opacity:1!important;transform:none!important;scale:1!important}.cell{display:none}}
+header.top nav a{white-space:nowrap}
+@media(min-width:901px) and (max-width:1060px){header.top .wrap{gap:12px}header.top nav{gap:0}header.top nav a{padding:7px 7px;font-size:13px}header.top .signin{display:none}header.top .signin+.btn{margin-left:0}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_src/explainer.css"><link rel="stylesheet" href="show.css">
@@ -434,7 +436,7 @@ footer{padding:72px 0 36px;color:var(--body);font-size:13.5px;border-top:1px sol
 
 <header class="top" id="hd"><div class="wrap">
   <a class="logo" href="#top"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a>
-  <nav aria-label="Main"><a href="p-tools.html">Tools</a><a href="p-templates.html">Templates</a><a href="#price">Pricing</a><a href="#how">How it works</a><a href="#eval">Evaluation</a></nav>
+  <nav aria-label="Main"><a href="p-tools.html">Tools</a><a href="p-templates.html">Templates</a><a href="#price">Pricing</a><a href="#how">How it works</a><a href="#eval">Evaluation</a><a href="#authors">Authors</a></nav>
   <a class="signin" href="#">Sign in</a><a class="btn btn-main" href="#top">Write a job post <span class="arr">→</span></a>
 </div></header>
 
@@ -558,21 +560,30 @@ footer{padding:72px 0 36px;color:var(--body);font-size:13.5px;border-top:1px sol
 <section class="block dark rv" id="limits"><div class="wrap">
   <div class="center"><h2 class="up1">Three things it <em>will not do.</em></h2></div>
   <div class="limits">
-    <article class="lim up1" style="--d:.1s"><div class="pic"><svg viewBox="0 0 320 168" role="img" aria-label="Your pay range skips the AI and is added to the post by code">
-<rect class="bx" x="6" y="22" width="84" height="46" rx="12"/><text x="48" y="50">You type</text>
-<rect class="bx ai" x="119" y="22" width="82" height="46" rx="12"/><text x="160" y="50">AI draft</text>
-<rect class="bx" x="230" y="22" width="84" height="118" rx="12"/><text x="272" y="44">Your post</text>
-<path class="ln" d="M90 45H116M201 45H227"/><path class="ln" d="M113 41l5 4-5 4M224 41l5 4-5 4"/>
-<rect class="sk" x="242" y="58" width="60" height="5" rx="2.5"/><rect class="sk" x="242" y="71" width="46" height="5" rx="2.5"/><rect class="sk" x="242" y="84" width="54" height="5" rx="2.5"/>
-<path class="pay" id="payPath" d="M48 68V108Q48 120 62 120H227"/><path class="pay" d="M222 115l7 5-7 5"/>
-<circle class="coin" r="5"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#payPath"/></animateMotion></circle>
-<rect class="chip" x="6" y="136" width="110" height="26" rx="13"/><text class="w" x="61" y="153">$80k - $100k</text>
-<rect class="chip" x="236" y="100" width="72" height="30" rx="9"/><text class="w" x="272" y="119">$80k-100k</text>
-<text class="note" x="152" y="108">added by code</text></svg></div><h3>Write your pay numbers</h3><p>Your range goes around the AI.</p></article>
-    <article class="lim up1" style="--d:.2s"><div class="pic twin"><figure><div class="ring" style="--s:92px;--c:#35b584" data-v="96"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>96</b></div><figcaption>Run 1</figcaption></figure><span class="eq">=</span><figure><div class="ring" style="--s:92px;--c:#35b584" data-v="96"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>96</b></div><figcaption>Run 2</figcaption></figure></div><h3>Ask a second AI to grade</h3><p>Plain word lists. Same draft, same score.</p></article>
-    <article class="lim up1" style="--d:.3s"><div class="pic"><ul class="ledger"><li><span>Generate a draft</span><b>0</b></li><li><span>Upload an old post</span><b>0</b></li><li><span>Quality check</span><b>0</b></li><li><span>Quick edits and undo</span><b>0</b></li><li class="paid"><span>A change you type</span><b>1 credit</b></li></ul></div><h3>Charge you for the basics</h3><p>If the AI call fails, the credit comes back.</p></article>
+    <article class="lim wide up1" style="--d:.08s">
+      <div class="say"><h3>Write your pay numbers</h3><p>The AI writes the words. Your range is added by code, exactly as you typed it.</p></div>
+      <div class="route" role="img" aria-label="Your pay range goes around the AI and is added to the post by code">
+        <div class="card a"><small>Your answers</small><span class="fld">Data Analyst</span><span class="fld">SQL, reporting</span><span class="fld money">$80,000 - $100,000</span></div>
+        <span class="wire w1"></span>
+        <div class="card b"><small>AI draft</small><b>About the role</b><i class="sk" style="--w:92%"></i><i class="sk" style="--w:76%"></i><i class="sk" style="--w:84%"></i><b>Requirements</b><i class="sk" style="--w:68%"></i><i class="sk" style="--w:52%"></i></div>
+        <span class="wire w2"></span>
+        <div class="card c"><small>Your post</small><i class="sk" style="--w:88%"></i><i class="sk" style="--w:70%"></i><i class="sk" style="--w:80%"></i><i class="sk" style="--w:58%"></i><span class="fld money">$80,000 - $100,000<em><svg width="10" height="10"><use href="#ck"/></svg></em></span></div>
+        <div class="bypass"><i></i><span>added by code, never rewritten</span></div>
+      </div>
+    </article>
+    <article class="lim up1" style="--d:.16s">
+      <div class="say"><h3>Ask a second AI to grade</h3><p>Plain word lists do the check, so one draft always gets one score.</p></div>
+      <div class="card sheet"><div class="top3"><small>Word lists, in code</small><span class="tag g">0 AI calls</span></div><div class="lists"><span>Hype words</span><span>Gender-coded</span><span>Age-coded</span><span>Missing pay</span></div>
+        <div class="runs3"><figure><div class="ring" style="--s:70px;--c:#1f9d6c" data-v="96"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>96</b></div><figcaption>Run 1</figcaption></figure><figure><div class="ring" style="--s:70px;--c:#1f9d6c" data-v="96"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>96</b></div><figcaption>Run 2</figcaption></figure><figure><div class="ring" style="--s:70px;--c:#1f9d6c" data-v="96"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>96</b></div><figcaption>Run 50</figcaption></figure></div></div>
+    </article>
+    <article class="lim up1" style="--d:.24s">
+      <div class="say"><h3>Charge you for the basics</h3><p>Only a change you type yourself uses a credit.</p></div>
+      <div class="card bill"><div class="top3"><small>What it costs</small><span class="tag plain">credits</span></div>
+        <ul><li style="--i:0"><em><svg width="11" height="11"><use href="#ck"/></svg></em><span>Write a draft</span><b>0</b></li><li style="--i:1"><em><svg width="11" height="11"><use href="#ck"/></svg></em><span>Fill answers from an old post</span><b>0</b></li><li style="--i:2"><em><svg width="11" height="11"><use href="#ck"/></svg></em><span>Quality check</span><b>0</b></li><li style="--i:3"><em><svg width="11" height="11"><use href="#ck"/></svg></em><span>Quick edits and undo</span><b>0</b></li><li style="--i:4"><em><svg width="11" height="11"><use href="#ck"/></svg></em><span>Copy and Word export</span><b>0</b></li><li class="paid" style="--i:5"><em>1</em><span>A change you type</span><b>1</b></li></ul>
+        <p class="back"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 0 0-10h-1"/></svg>AI call failed? The credit comes back.</p></div>
+    </article>
   </div>
-  <div class="center up1" style="--d:.4s"><a class="btn btn-aqua" href="#top">Write a job post <span class="arr">→</span></a></div>
+  <div class="center up1" style="--d:.34s"><a class="btn btn-aqua" href="#top">Write a job post <span class="arr">→</span></a></div>
 </div></section>
 
 <section class="block gridbg" id="eval"><div class="wrap">

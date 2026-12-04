@@ -85,7 +85,7 @@ Window bar with address and status, "Example" tags, score rings with rounded end
 | Where | What moves |
 |---|---|
 | How it works | line fills step by step, each picture appears as its number lights |
-| Limits and evaluation | pay marker travels around the AI, rings draw, stat graphics grow, chart dots pop in |
+| Limits and evaluation | pay line draws and a marker travels around the AI, price lines appear one by one, rings draw, stat graphics grow, chart dots pop in |
 | Hero | staged entrance, role name types itself, two small cards float beside the form (wide screens) |
 | Live example | loops Brief, Draft, Check, Fix, Publish: a pointer types the brief, the draft writes in, a scan line flags words, fix pop-ups are applied, the score climbs 48 to 96 with bars and a small burst, then a Word file and a "copied" note; step buttons jump; pauses off screen; narrow screens show the draft and score only |
 | What you get | rings draw, "before" line is struck out, chips pop in |
@@ -99,12 +99,12 @@ With reduced motion on, everything shows its final state and nothing moves. With
 
 ## 6. Landing page
 
-1. Header: wordmark, Tools, Templates, Pricing, How it works (`#how`), Evaluation (`#eval`), Sign in, "Write a job post"
+1. Header: wordmark, Tools, Templates, Pricing, How it works (`#how`), Evaluation (`#eval`), Authors (`#authors`), Sign in, "Write a job post"
 2. Hero: headline "**J**ob posts for *[role]* hires." with hidden "LinkedIn job description generator" text in the `h1` and the same words visible in the line below; role box with example roles; switch between "Answer questions" and "Upload old one"
 3. What you get: three cards with pictures
 4. Live example: a draft in a browser window gets checked and fixed. Its timeline is a quiet row of pills, so the numbered line belongs to How it works
 5. How it works: five-step line (answers, AI draft, complete check, wording check, edit and export) with a picture of each step, then the "How the generator works" player
-6. Night band, "Three things it will not do", each drawn: pay goes around the AI; two identical scores; a price list with one paid line
+6. Night band, "Three things it will not do", each drawn as a product picture: a wide tile where the pay range goes around the AI into the post; a rule-check tile with the same score on three runs; a price list with one paid line
 7. Evaluation: headline and run count; model in use with four stat cards, each with a small graphic; the "How we picked the AI model" player; quality against speed chart (hover or focus a dot for numbers, dashed line for the best quality at each speed, shaded fast-and-good corner); test method as four pictures; full table behind a toggle; one line on limits
 8. Free tools with an example panel per tool
 9. Pricing: no account, free account (20 credits), paid ($5 = 20, $10 = 40, $20 = 80)
@@ -191,4 +191,5 @@ Links inside the site that mean "generate" point to `/write/`. New payments retu
 
 ## 13. Left to the builder
 
+On narrow screens the header links fold into a menu button, so Authors and the rest stay reachable (the mock-up only hides them). 
 File names and CSS structure, exact spacing, small-screen layout, final wording of card text.

@@ -10,8 +10,6 @@
   const f = (v, d = 2) => (typeof v === "number" ? v.toFixed(d) : "-");
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const short = (id) => id.split("/").pop();
-  const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  if (calm) document.querySelectorAll("#limits svg animateMotion").forEach((a) => a.closest("circle").remove());
 
   function stats(chosen, models) {
     const byQ = [...models].sort((a, b) => b.overall_quality_score - a.overall_quality_score);
