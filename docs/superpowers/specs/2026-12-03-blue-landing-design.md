@@ -2,7 +2,7 @@
 
 Date: 2026-12-03
 Status: waiting for approval
-Mock-up: `2026-12-03-blue-landing/landing.html` (look and layout; sample text is shortened)
+Mock-up: `2026-12-03-blue-landing/landing.html` (look, layout and motion; sample text and scores are made up). Second version: the first was rejected for lacking motion, shadow and diagram detail.
 
 ## 1. Intent
 
@@ -64,20 +64,45 @@ Page placement: the owner picked "new landing at `/`, generator at `/write/`" ov
 
 References checked: linkedinrank.com (main), tealhq.com resume builder (product pictures beside text), ashbyhq.com (centred headline, single input).
 
+### Depth
+
+- Shadows have two layers: a tight 1px one and a long soft one tinted navy. Three strengths: resting, raised, floating.
+- Cards lift on hover. Primary buttons have a raised edge and a light sweep on hover.
+
+### Diagram detail
+
+Window bar with address, panel header with "Example" tag, score rings with rounded ends, status dots, struck-out "before" line, tick and plus chips, bars with values such as "17 / 30", tip boxes, small bar charts under the test numbers (decoration, except 19 of 24 and 18, which match their figures).
+
+### Motion
+
+| Where | What moves |
+|---|---|
+| Hero | staged entrance, role name types itself, shine across the J, grid squares light up, three small cards float (wide screens) |
+| Live example | loops Draft, Check, Fix words, Add pay; score climbs 48 to 96; step buttons jump; pauses off screen |
+| What you get | rings draw, "before" line is struck out, chips pop in |
+| How it works | line fills, numbers light up in order, draft lines stream |
+| Test numbers | count up, bars grow |
+| Tools | picking a tool redraws the example panel |
+| Templates | role cards scroll sideways, pause on hover or focus |
+| Elsewhere | sections fade up once, question boxes open, pricing pack switch, scrolling panel shows progress |
+
+With reduced motion on, everything shows its final state and nothing moves. Without scripts, content is visible.
+
 ## 6. Landing page
 
 1. Header: logo, Product, Tools, Templates, Pricing, How it works, Evaluation, Sign in, "Write a job post"
-2. Hero: small line "LinkedIn job description generator", headline "**J**ob posts, written *in minutes.*" (all inside the `h1`), role box with example roles, upload link
+2. Hero: tag "LinkedIn job description generator", headline "**J**ob posts for *[role]* hires, written in minutes." (all inside the `h1`, with a fixed text alternative for screen readers and search), role box with example roles, upload link
 3. What you get: three cards with pictures
-4. Night band: how it works in three steps, then three promises
-5. Test numbers
-6. Free tools with example quality report
-7. Pricing: no account, free account (20 credits), paid ($5 = 20, $10 = 40, $20 = 80)
-8. Comparison with a general chatbot
-9. Questions and answers
-10. Guide: the current home page search text, then template and guide link lists
-11. Authors (`/#authors`)
-12. Closing box and footer
+4. Live example: a draft in a browser window gets checked and fixed
+5. Night band: how it works in three steps, then three promises
+6. Test numbers
+7. Free tools with an example panel per tool
+8. Pricing: no account, free account (20 credits), paid ($5 = 20, $10 = 40, $20 = 80)
+9. Comparison with a general chatbot
+10. Questions and answers
+11. Guide: the current home page search text, sliding template cards and guide links
+12. Authors (`/#authors`)
+13. Closing box and footer
 
 Scrolling panel: the number panel on the left edge, one number per main section, current one filled blue, section name shown on hover or keyboard focus. Click scrolls there. Hidden under 1180px.
 
