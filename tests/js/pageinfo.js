@@ -4,7 +4,7 @@ const path = require("node:path");
 const { ROOT, read, ids } = require("./helpers.js");
 
 const body = (html) => html.slice(html.indexOf("<body")).replace(/<footer[\s\S]*?<\/footer>/g, "").replace(/<script[\s\S]*?<\/script>/g, "");
-const text = (html) => html.replace(/<span class="J">J<\/span>/g, "J").replace(/<[^>]+>/g, " ").replace(/&rarr;|→/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const text = (html) => html.replace(/<span class="(?:J|gradient-letter)">J<\/span>/g, "J").replace(/<[^>]+>/g, " ").replace(/&rarr;|→/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const href = (src) => src.split("?")[0];
 
 const localPath = (page, url) => url.startsWith("/") ? "front_end" + href(url) : path.posix.join(path.posix.dirname(page), href(url));

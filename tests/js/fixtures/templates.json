@@ -1,0 +1,850 @@
+[
+  {
+    "page": "front_end/templates/index.html",
+    "title": "Free Job Description Templates (LinkedIn Ready) | LinkedInGenAI",
+    "canonical": "https://www.linkedingenai.com/templates/",
+    "jsonld": [],
+    "headings": [
+      "h1 Job Description Templates",
+      "h2 Customer Success Manager",
+      "h2 Data Analyst",
+      "h2 Data Scientist",
+      "h2 DevOps Engineer",
+      "h2 Marketing Manager",
+      "h2 Product Manager",
+      "h2 Sales Development Representative (SDR)",
+      "h2 Software Engineer",
+      "h2 UI/UX Designer"
+    ],
+    "jd": null,
+    "copy": null
+  },
+  {
+    "page": "front_end/templates/customer-success-manager/index.html",
+    "title": "Customer Success Manager Job Description Template (Free LinkedIn Ready) | LinkedInGenAI",
+    "canonical": "https://www.linkedingenai.com/templates/customer-success-manager/",
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.linkedingenai.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Templates",
+                "item": "https://www.linkedingenai.com/templates/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Customer Success Manager Job Description",
+                "item": "https://www.linkedingenai.com/templates/customer-success-manager/"
+              }
+            ]
+          },
+          {
+            "@type": "JobPosting",
+            "title": "Customer Success Manager",
+            "description": "Complete Customer Success Manager job description template ready for LinkedIn. Includes responsibilities, qualifications, requirements, and benefits.",
+            "employmentType": "FULL_TIME",
+            "hiringOrganization": {
+              "@type": "Organization",
+              "name": "Your Company Name",
+              "sameAs": "https://www.linkedingenai.com"
+            },
+            "industry": "Operations & HR",
+            "baseSalary": {
+              "@type": "MonetaryAmount",
+              "currency": "USD",
+              "value": {
+                "@type": "QuantitativeValue",
+                "unitText": "YEAR"
+              }
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What metrics should be emphasized in a Customer Success Manager job description?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Mention key performance metrics such as Gross Retention Rate (GRR), Net Revenue Retention (NRR), and Customer Satisfaction (CSAT)."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "headings": [
+      "h1 Customer Success Manager Job Description Template",
+      "h2 About [Company Name]",
+      "h2 About the Role",
+      "h2 Benefits & Perks",
+      "h2 Equal Opportunity Employer",
+      "h2 Explore Related Job Description Templates",
+      "h2 Frequently Asked Questions",
+      "h2 Key Responsibilities",
+      "h2 Preferred Qualifications (Nice-to-Haves)",
+      "h2 Required Qualifications",
+      "h2 Standard Customer Success Manager Job Description",
+      "h3 Data Analyst",
+      "h3 Data Scientist",
+      "h3 Need a custom job description for your exact role?",
+      "h3 Product Manager",
+      "h3 Software Engineer",
+      "h3 What metrics should be emphasized in a Customer Success Manager job description?"
+    ],
+    "jd": "About [Company Name] [Company Name] is a high-growth technology company on a mission to build products that empower modern teams. We value autonomy, rapid execution, and an inclusive culture where great ideas win. About the Role We are looking for an empathetic, proactive Customer Success Manager to guide enterprise customers through onboarding, maximize product adoption, and minimize churn. Key Responsibilities Manage a portfolio of high-value customer accounts through onboarding, adoption, and ongoing renewals. Conduct structured Quarterly Business Reviews (QBRs) and executive check-ins to demonstrate measurable ROI. Monitor account health indicators, proactively identify churn risks, and execute retention action plans. Train client teams, create helpful onboarding guides, and champion customer feature requests to product teams. Identify expansion and upsell opportunities in collaboration with the account sales team. Required Qualifications 2+ years of Customer Success, Account Management, or Client Relationship experience in B2B SaaS. Proven track record of maintaining high customer retention (Net Revenue Retention > 105%). Superb interpersonal, presentation, and written communication skills. Strong organization skills and ability to manage multiple client deadlines simultaneously. Experience using CRM and CS tools like Salesforce, Gainsight, HubSpot, or Zendesk. Preferred Qualifications (Nice-to-Haves) Technical aptitude to troubleshoot customer workflows and API integrations. Experience working with enterprise-level procurement and contract renewals. Benefits & Perks Competitive base salary + retention and renewal bonus. Comprehensive health benefits. Remote work environment with annual company retreats. Generous wellness and home office stipends. Paid time off and flexible scheduling. Equal Opportunity Employer [Company Name] is an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all employees regardless of race, religion, color, gender, sexual orientation, or background.",
+    "copy": "copyTemplateBtn"
+  },
+  {
+    "page": "front_end/templates/data-analyst/index.html",
+    "title": "Data Analyst Job Description Template (Free LinkedIn Ready) | LinkedInGenAI",
+    "canonical": "https://www.linkedingenai.com/templates/data-analyst/",
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.linkedingenai.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Templates",
+                "item": "https://www.linkedingenai.com/templates/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Data Analyst Job Description",
+                "item": "https://www.linkedingenai.com/templates/data-analyst/"
+              }
+            ]
+          },
+          {
+            "@type": "JobPosting",
+            "title": "Data Analyst",
+            "description": "Complete Data Analyst job description template ready for LinkedIn. Includes responsibilities, qualifications, requirements, and benefits.",
+            "employmentType": "FULL_TIME",
+            "hiringOrganization": {
+              "@type": "Organization",
+              "name": "Your Company Name",
+              "sameAs": "https://www.linkedingenai.com"
+            },
+            "industry": "Data & AI",
+            "baseSalary": {
+              "@type": "MonetaryAmount",
+              "currency": "USD",
+              "value": {
+                "@type": "QuantitativeValue",
+                "unitText": "YEAR"
+              }
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do you attract top Data Analysts on LinkedIn?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Mention the exact BI tools and database stacks your company uses. Candidates want to know if you use modern tooling like Snowflake, dbt, and Tableau."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "headings": [
+      "h1 Data Analyst Job Description Template",
+      "h2 About [Company Name]",
+      "h2 About the Role",
+      "h2 Benefits & Perks",
+      "h2 Equal Opportunity Employer",
+      "h2 Explore Related Job Description Templates",
+      "h2 Frequently Asked Questions",
+      "h2 Key Responsibilities",
+      "h2 Preferred Qualifications (Nice-to-Haves)",
+      "h2 Required Qualifications",
+      "h2 Standard Data Analyst Job Description",
+      "h3 Data Scientist",
+      "h3 DevOps Engineer",
+      "h3 How do you attract top Data Analysts on LinkedIn?",
+      "h3 Need a custom job description for your exact role?",
+      "h3 Product Manager",
+      "h3 Software Engineer"
+    ],
+    "jd": "About [Company Name] [Company Name] is a high-growth technology company on a mission to build products that empower modern teams. We value autonomy, rapid execution, and an inclusive culture where great ideas win. About the Role We are looking for a detail-oriented Data Analyst to turn raw business data into actionable dashboards, reports, and strategic recommendations. Key Responsibilities Write complex SQL queries to extract, transform, and analyze operational and customer data. Build and maintain automated BI dashboards in Tableau, PowerBI, or Metabase for leadership. Track core business KPIs across sales, marketing, and product retention funnels. Conduct ad-hoc exploratory analyses to uncover trends, anomalies, and revenue opportunities. Collaborate with engineering to define tracking specs and data governance standards. Required Qualifications 2+ years of professional experience as a Data Analyst or Business Intelligence Analyst. Advanced SQL proficiency (window functions, CTEs, query optimization). Proven track record creating intuitive dashboards with Tableau, PowerBI, or Looker. Strong communication skills with the ability to explain numbers to non-technical stakeholders. Proficiency with Excel (pivot tables, complex formulas) and introductory Python/R. Preferred Qualifications (Nice-to-Haves) Familiarity with modern data stack tools like dbt, Fivetran, and Snowflake. Experience in SaaS metrics (LTV, CAC, MRR, churn rate). Benefits & Perks Competitive salary and performance bonuses. Health, dental, vision coverage. Remote work flexibility. Learning & development budget for certifications. Generous PTO and paid parental leave. Equal Opportunity Employer [Company Name] is an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all employees regardless of race, religion, color, gender, sexual orientation, or background.",
+    "copy": "copyTemplateBtn"
+  },
+  {
+    "page": "front_end/templates/data-scientist/index.html",
+    "title": "Data Scientist Job Description Template (Free LinkedIn Ready) | LinkedInGenAI",
+    "canonical": "https://www.linkedingenai.com/templates/data-scientist/",
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.linkedingenai.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Templates",
+                "item": "https://www.linkedingenai.com/templates/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Data Scientist Job Description",
+                "item": "https://www.linkedingenai.com/templates/data-scientist/"
+              }
+            ]
+          },
+          {
+            "@type": "JobPosting",
+            "title": "Data Scientist",
+            "description": "Complete Data Scientist job description template ready for LinkedIn. Includes responsibilities, qualifications, requirements, and benefits.",
+            "employmentType": "FULL_TIME",
+            "hiringOrganization": {
+              "@type": "Organization",
+              "name": "Your Company Name",
+              "sameAs": "https://www.linkedingenai.com"
+            },
+            "industry": "Data & AI",
+            "baseSalary": {
+              "@type": "MonetaryAmount",
+              "currency": "USD",
+              "value": {
+                "@type": "QuantitativeValue",
+                "unitText": "YEAR"
+              }
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is the difference between a Data Scientist and Data Analyst JD?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Data Scientists focus on predictive modeling, machine learning algorithms, and advanced statistics, while Data Analysts focus on historical data analysis, BI dashboards, and KPI reporting."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "headings": [
+      "h1 Data Scientist Job Description Template",
+      "h2 About [Company Name]",
+      "h2 About the Role",
+      "h2 Benefits & Perks",
+      "h2 Equal Opportunity Employer",
+      "h2 Explore Related Job Description Templates",
+      "h2 Frequently Asked Questions",
+      "h2 Key Responsibilities",
+      "h2 Preferred Qualifications (Nice-to-Haves)",
+      "h2 Required Qualifications",
+      "h2 Standard Data Scientist Job Description",
+      "h3 Data Analyst",
+      "h3 DevOps Engineer",
+      "h3 Need a custom job description for your exact role?",
+      "h3 Product Manager",
+      "h3 Software Engineer",
+      "h3 What is the difference between a Data Scientist and Data Analyst JD?"
+    ],
+    "jd": "About [Company Name] [Company Name] is a high-growth technology company on a mission to build products that empower modern teams. We value autonomy, rapid execution, and an inclusive culture where great ideas win. About the Role Join our AI & Data team as a Data Scientist to build predictive models, extract actionable insights, and deploy machine learning solutions into production. Key Responsibilities Develop, validate, and operationalize machine learning models to solve core business problems. Extract, clean, and analyze large-scale structured and unstructured datasets using SQL and Python. Design and analyze A/B tests to measure feature impact and guide statistical decision making. Partner with software engineers to integrate ML models into low-latency production microservices. Communicate complex technical findings to executive stakeholders through clear visualizations and dashboards. Required Qualifications Degree in Computer Science, Statistics, Mathematics, Data Science, or related quantitative field. 3+ years of industry experience applying machine learning algorithms to real-world datasets. Advanced programming expertise in Python (pandas, scikit-learn, PyTorch, NumPy) and advanced SQL. Deep understanding of probability, statistical inference, regression, classification, and ranking. Experience with cloud data infrastructure (BigQuery, Snowflake, Databricks, or AWS Redshift). Preferred Qualifications (Nice-to-Haves) Experience fine-tuning Large Language Models (LLMs) or implementing RAG pipelines. Familiarity with MLOps frameworks like MLflow, Kubeflow, or Weights & Biases. Published research or Kaggle competition track record. Benefits & Perks Competitive compensation, equity, and performance bonuses. High-end hardware budget (MacBook Pro M3 Max or high-VRAM workstation). Comprehensive medical, dental, and vision coverage. Annual conference budget (NeurIPS, ICML, KDD). Flexible remote work hours. Equal Opportunity Employer [Company Name] is an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all employees regardless of race, religion, color, gender, sexual orientation, or background.",
+    "copy": "copyTemplateBtn"
+  },
+  {
+    "page": "front_end/templates/devops-engineer/index.html",
+    "title": "DevOps Engineer Job Description Template (Free LinkedIn Ready) | LinkedInGenAI",
+    "canonical": "https://www.linkedingenai.com/templates/devops-engineer/",
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.linkedingenai.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Templates",
+                "item": "https://www.linkedingenai.com/templates/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "DevOps Engineer Job Description",
+                "item": "https://www.linkedingenai.com/templates/devops-engineer/"
+              }
+            ]
+          },
+          {
+            "@type": "JobPosting",
+            "title": "DevOps Engineer",
+            "description": "Complete DevOps Engineer job description template ready for LinkedIn. Includes responsibilities, qualifications, requirements, and benefits.",
+            "employmentType": "FULL_TIME",
+            "hiringOrganization": {
+              "@type": "Organization",
+              "name": "Your Company Name",
+              "sameAs": "https://www.linkedingenai.com"
+            },
+            "industry": "Engineering",
+            "baseSalary": {
+              "@type": "MonetaryAmount",
+              "currency": "USD",
+              "value": {
+                "@type": "QuantitativeValue",
+                "unitText": "YEAR"
+              }
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What are the most searched DevOps skills on LinkedIn?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Kubernetes, Docker, Terraform, AWS, and CI/CD pipelines are the top 5 keywords searched by recruiters and candidates alike."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "headings": [
+      "h1 DevOps Engineer Job Description Template",
+      "h2 About [Company Name]",
+      "h2 About the Role",
+      "h2 Benefits & Perks",
+      "h2 Equal Opportunity Employer",
+      "h2 Explore Related Job Description Templates",
+      "h2 Frequently Asked Questions",
+      "h2 Key Responsibilities",
+      "h2 Preferred Qualifications (Nice-to-Haves)",
+      "h2 Required Qualifications",
+      "h2 Standard DevOps Engineer Job Description",
+      "h3 Data Analyst",
+      "h3 Data Scientist",
+      "h3 Need a custom job description for your exact role?",
+      "h3 Product Manager",
+      "h3 Software Engineer",
+      "h3 What are the most searched DevOps skills on LinkedIn?"
+    ],
+    "jd": "About [Company Name] [Company Name] is a high-growth technology company on a mission to build products that empower modern teams. We value autonomy, rapid execution, and an inclusive culture where great ideas win. About the Role We are seeking an experienced DevOps / Cloud Platform Engineer to automate deployments, ensure 99.99% system availability, and manage infrastructure as code. Key Responsibilities Design, build, and maintain cloud infrastructure across AWS or GCP using Terraform. Manage and optimize production Kubernetes clusters (EKS / GKE) for high availability. Develop and enhance automated CI/CD deployment pipelines using GitHub Actions or GitLab CI. Implement robust monitoring, logging, and alerting systems using Prometheus, Grafana, and Datadog. Collaborate with development teams to improve application reliability, security, and build times. Participate in an on-call rotation with blameless post-mortem culture. Required Qualifications 3+ years of dedicated DevOps, SRE, or Cloud Infrastructure experience. Deep expertise with Linux system administration, networking, and shell scripting (Bash/Python). Strong hands-on experience with Docker and Kubernetes in production environments. Proficiency in Infrastructure as Code (IaC) using Terraform. Experience configuring CI/CD pipelines and managing automated release lifecycles. Preferred Qualifications (Nice-to-Haves) AWS Certified Solutions Architect or CKA (Certified Kubernetes Administrator). Experience with security compliance (SOC 2, ISO 27001, HIPAA). Familiarity with serverless architectures and database clustering. Benefits & Perks Top-tier compensation and equity. Full health, dental, and vision benefits. 100% remote work policy with home office stipend. Generous on-call stipend and flexible time off. Annual education and tech conference budget. Equal Opportunity Employer [Company Name] is an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all employees regardless of race, religion, color, gender, sexual orientation, or background.",
+    "copy": "copyTemplateBtn"
+  },
+  {
+    "page": "front_end/templates/marketing-manager/index.html",
+    "title": "Marketing Manager Job Description Template (Free LinkedIn Ready) | LinkedInGenAI",
+    "canonical": "https://www.linkedingenai.com/templates/marketing-manager/",
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.linkedingenai.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Templates",
+                "item": "https://www.linkedingenai.com/templates/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Marketing Manager Job Description",
+                "item": "https://www.linkedingenai.com/templates/marketing-manager/"
+              }
+            ]
+          },
+          {
+            "@type": "JobPosting",
+            "title": "Marketing Manager",
+            "description": "Complete Marketing Manager job description template ready for LinkedIn. Includes responsibilities, qualifications, requirements, and benefits.",
+            "employmentType": "FULL_TIME",
+            "hiringOrganization": {
+              "@type": "Organization",
+              "name": "Your Company Name",
+              "sameAs": "https://www.linkedingenai.com"
+            },
+            "industry": "Sales & Marketing",
+            "baseSalary": {
+              "@type": "MonetaryAmount",
+              "currency": "USD",
+              "value": {
+                "@type": "QuantitativeValue",
+                "unitText": "YEAR"
+              }
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How to make a Marketing Manager job description attract top marketers?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Highlight budget ownership, creative freedom, and past company growth trajectory. Marketers want to know their ideas will actually get funded and launched."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "headings": [
+      "h1 Marketing Manager Job Description Template",
+      "h2 About [Company Name]",
+      "h2 About the Role",
+      "h2 Benefits & Perks",
+      "h2 Equal Opportunity Employer",
+      "h2 Explore Related Job Description Templates",
+      "h2 Frequently Asked Questions",
+      "h2 Key Responsibilities",
+      "h2 Preferred Qualifications (Nice-to-Haves)",
+      "h2 Required Qualifications",
+      "h2 Standard Marketing Manager Job Description",
+      "h3 Data Analyst",
+      "h3 Data Scientist",
+      "h3 How to make a Marketing Manager job description attract top marketers?",
+      "h3 Need a custom job description for your exact role?",
+      "h3 Product Manager",
+      "h3 Software Engineer"
+    ],
+    "jd": "About [Company Name] [Company Name] is a high-growth technology company on a mission to build products that empower modern teams. We value autonomy, rapid execution, and an inclusive culture where great ideas win. About the Role We are looking for a creative and data-driven Marketing Manager to spearhead our multi-channel marketing campaigns, boost inbound leads, and elevate brand awareness. Key Responsibilities Develop and execute end-to-end inbound and outbound marketing strategies to generate qualified leads. Manage digital advertising campaigns across LinkedIn Ads, Google Search, and paid social channels. Oversee content marketing, SEO strategy, case studies, and email newsletter workflows. Analyze campaign ROI, customer acquisition cost (CAC), and pipeline contribution. Partner with sales and product teams to refine brand messaging, value propositions, and sales collateral. Required Qualifications 3+ years of marketing management experience in B2B SaaS or technology companies. Demonstrated track record of scaling inbound lead acquisition and web traffic. Hands-on expertise with marketing automation platforms (HubSpot, Marketo) and Google Analytics 4. Strong copywriting skills with keen eye for brand aesthetics and messaging consistency. Data-driven mindset with experience managing advertising budgets and calculating ROI. Preferred Qualifications (Nice-to-Haves) Experience organizing webinars, podcasts, or community marketing events. Basic design ability in Canva, Figma, or Adobe Creative Suite. Knowledge of Product-Led Growth (PLG) marketing tactics. Benefits & Perks Competitive salary with performance bonuses. Comprehensive health benefits. Remote-first work environment. Generous vacation policy and mental health days. Marketing tech stack and creative experimentation budget. Equal Opportunity Employer [Company Name] is an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all employees regardless of race, religion, color, gender, sexual orientation, or background.",
+    "copy": "copyTemplateBtn"
+  },
+  {
+    "page": "front_end/templates/product-manager/index.html",
+    "title": "Product Manager Job Description Template (Free LinkedIn Ready) | LinkedInGenAI",
+    "canonical": "https://www.linkedingenai.com/templates/product-manager/",
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.linkedingenai.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Templates",
+                "item": "https://www.linkedingenai.com/templates/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Product Manager Job Description",
+                "item": "https://www.linkedingenai.com/templates/product-manager/"
+              }
+            ]
+          },
+          {
+            "@type": "JobPosting",
+            "title": "Product Manager",
+            "description": "Complete Product Manager job description template ready for LinkedIn. Includes responsibilities, qualifications, requirements, and benefits.",
+            "employmentType": "FULL_TIME",
+            "hiringOrganization": {
+              "@type": "Organization",
+              "name": "Your Company Name",
+              "sameAs": "https://www.linkedingenai.com"
+            },
+            "industry": "Product & Design",
+            "baseSalary": {
+              "@type": "MonetaryAmount",
+              "currency": "USD",
+              "value": {
+                "@type": "QuantitativeValue",
+                "unitText": "YEAR"
+              }
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What makes a Product Manager job description stand out on LinkedIn?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Clarity on autonomy, ownership, and the specific business problem the PM will solve. Highlighting company growth and direct access to leadership attracts senior talent."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do you evaluate PM applicants effectively?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Look for measurable business outcomes in past roles (e.g., 'increased retention by 24%'), strong written communication, and structured product thinking."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "headings": [
+      "h1 Product Manager Job Description Template",
+      "h2 About [Company Name]",
+      "h2 About the Role",
+      "h2 Benefits & Perks",
+      "h2 Equal Opportunity Employer",
+      "h2 Explore Related Job Description Templates",
+      "h2 Frequently Asked Questions",
+      "h2 Key Responsibilities",
+      "h2 Preferred Qualifications (Nice-to-Haves)",
+      "h2 Required Qualifications",
+      "h2 Standard Product Manager Job Description",
+      "h3 Data Analyst",
+      "h3 Data Scientist",
+      "h3 DevOps Engineer",
+      "h3 How do you evaluate PM applicants effectively?",
+      "h3 Need a custom job description for your exact role?",
+      "h3 Software Engineer",
+      "h3 What makes a Product Manager job description stand out on LinkedIn?"
+    ],
+    "jd": "About [Company Name] [Company Name] is a high-growth technology company on a mission to build products that empower modern teams. We value autonomy, rapid execution, and an inclusive culture where great ideas win. About the Role We are looking for a Product Manager to lead product discovery, drive roadmap execution, and deliver intuitive user experiences that fuel company growth. Key Responsibilities Define product strategy, roadmaps, and key performance metrics aligned with company goals. Conduct continuous customer discovery, user interviews, and market research to uncover user pain points. Author clear Product Requirement Documents (PRDs) and user stories for engineering and design teams. Prioritize sprint backlogs and facilitate agile rituals (planning, standups, retrospectives). Analyze product usage data and funnel conversion metrics to guide iterative improvements. Collaborate with marketing and sales to ensure successful go-to-market feature launches. Required Qualifications 3+ years of product management experience managing B2B or consumer SaaS products. Demonstrated track record of launching successful features from zero to one. Strong quantitative analytical skills with tools like Mixpanel, Amplitude, SQL, or Google Analytics. Outstanding verbal and written communication skills with cross-functional leadership ability. Empathy for users and deep passion for high-craft UX design. Preferred Qualifications (Nice-to-Haves) Technical background or engineering degree. Experience with AI/GenAI product workflows and prompt engineering. Familiarity with PLG (Product-Led Growth) monetization models. Benefits & Perks Top-tier compensation package with meaningful equity grant. 100% employer-covered health, vision, and dental insurance. Flexible remote-first culture with global co-working passes. Generous parental leave and wellness allowance. Annual team offsites in exciting international locations. Equal Opportunity Employer [Company Name] is an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all employees regardless of race, religion, color, gender, sexual orientation, or background.",
+    "copy": "copyTemplateBtn"
+  },
+  {
+    "page": "front_end/templates/sales-development-representative/index.html",
+    "title": "Sales Development Representative (SDR) Job Description Template (Free LinkedIn Ready) | LinkedInGenAI",
+    "canonical": "https://www.linkedingenai.com/templates/sales-development-representative/",
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.linkedingenai.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Templates",
+                "item": "https://www.linkedingenai.com/templates/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Sales Development Representative (SDR) Job Description",
+                "item": "https://www.linkedingenai.com/templates/sales-development-representative/"
+              }
+            ]
+          },
+          {
+            "@type": "JobPosting",
+            "title": "Sales Development Representative (SDR)",
+            "description": "Complete Sales Development Representative (SDR) job description template ready for LinkedIn. Includes responsibilities, qualifications, requirements, and benefits.",
+            "employmentType": "FULL_TIME",
+            "hiringOrganization": {
+              "@type": "Organization",
+              "name": "Your Company Name",
+              "sameAs": "https://www.linkedingenai.com"
+            },
+            "industry": "Sales & Marketing",
+            "baseSalary": {
+              "@type": "MonetaryAmount",
+              "currency": "USD",
+              "value": {
+                "@type": "QuantitativeValue",
+                "unitText": "YEAR"
+              }
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is the most important section in an SDR job description?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The career progression path and commission structure! High-performing SDRs want to see uncapped commissions and a realistic path to Account Executive."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "headings": [
+      "h1 Sales Development Representative (SDR) Job Description Template",
+      "h2 About [Company Name]",
+      "h2 About the Role",
+      "h2 Benefits & Perks",
+      "h2 Equal Opportunity Employer",
+      "h2 Explore Related Job Description Templates",
+      "h2 Frequently Asked Questions",
+      "h2 Key Responsibilities",
+      "h2 Preferred Qualifications (Nice-to-Haves)",
+      "h2 Required Qualifications",
+      "h2 Standard Sales Development Representative (SDR) Job Description",
+      "h3 Data Analyst",
+      "h3 Data Scientist",
+      "h3 Need a custom job description for your exact role?",
+      "h3 Product Manager",
+      "h3 Software Engineer",
+      "h3 What is the most important section in an SDR job description?"
+    ],
+    "jd": "About [Company Name] [Company Name] is a high-growth technology company on a mission to build products that empower modern teams. We value autonomy, rapid execution, and an inclusive culture where great ideas win. About the Role Kickstart your tech sales career! We are looking for an ambitious Sales Development Representative to discover new prospect accounts, book qualified demos, and drive pipeline. Key Responsibilities Source, prospect, and engage decision-makers via LinkedIn, cold email, and phone outreach. Qualify inbound leads and schedule discovery meetings for Account Executives. Achieve and exceed monthly quotas for qualified meetings booked and pipeline generated. Maintain meticulous CRM records in Salesforce / HubSpot and optimize sales outreach cadences. Continuously test and refine messaging angles to boost cold response rates. Required Qualifications 0-2 years of experience in sales, customer-facing roles, recruiting, or strong desire to break into SaaS sales. Exceptional verbal and written communication skills with strong active listening. High resilience, self-motivation, and disciplined work ethic in overcoming objections. Comfortable picking up the phone and conducting outreach daily. Eagerness to learn, receive feedback, and advance quickly into an Account Executive role. Preferred Qualifications (Nice-to-Haves) Prior experience with sales tech stack (SalesLoft, Outreach, Apollo, ZoomInfo, LinkedIn Sales Navigator). Bachelor's degree or equivalent practical experience. Benefits & Perks Competitive base salary + uncapped commission structure. Clear, documented promotion path to Account Executive within 12-18 months. Comprehensive health, dental, and vision insurance. World-class sales coaching and mentorship programs. Remote work flexibility and technology stipend. Equal Opportunity Employer [Company Name] is an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all employees regardless of race, religion, color, gender, sexual orientation, or background.",
+    "copy": "copyTemplateBtn"
+  },
+  {
+    "page": "front_end/templates/software-engineer/index.html",
+    "title": "Software Engineer Job Description Template (Free LinkedIn Ready) | LinkedInGenAI",
+    "canonical": "https://www.linkedingenai.com/templates/software-engineer/",
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.linkedingenai.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Templates",
+                "item": "https://www.linkedingenai.com/templates/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Software Engineer Job Description",
+                "item": "https://www.linkedingenai.com/templates/software-engineer/"
+              }
+            ]
+          },
+          {
+            "@type": "JobPosting",
+            "title": "Software Engineer",
+            "description": "Complete Software Engineer job description template ready for LinkedIn. Includes responsibilities, qualifications, requirements, and benefits.",
+            "employmentType": "FULL_TIME",
+            "hiringOrganization": {
+              "@type": "Organization",
+              "name": "Your Company Name",
+              "sameAs": "https://www.linkedingenai.com"
+            },
+            "industry": "Engineering",
+            "baseSalary": {
+              "@type": "MonetaryAmount",
+              "currency": "USD",
+              "value": {
+                "@type": "QuantitativeValue",
+                "unitText": "YEAR"
+              }
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What skills should be prioritized in a Software Engineer job description?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Focus on core language proficiency (e.g. Python, TypeScript), system design understanding, testing discipline, and experience with modern deployment workflows (Docker, CI/CD)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How long should a LinkedIn Software Engineer job post be?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Keep it between 300 and 500 words. Software engineers prefer concise, bullet-pointed descriptions that clearly highlight the tech stack, salary range, and company mission."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should I include the tech stack in the job title?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes! Adding keywords like 'Software Engineer (Python / React)' or 'Full Stack Engineer' helps people find the post when they search for the role."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "headings": [
+      "h1 Software Engineer Job Description Template",
+      "h2 About [Company Name]",
+      "h2 About the Role",
+      "h2 Benefits & Perks",
+      "h2 Equal Opportunity Employer",
+      "h2 Explore Related Job Description Templates",
+      "h2 Frequently Asked Questions",
+      "h2 Key Responsibilities",
+      "h2 Preferred Qualifications (Nice-to-Haves)",
+      "h2 Required Qualifications",
+      "h2 Standard Software Engineer Job Description",
+      "h3 Data Analyst",
+      "h3 Data Scientist",
+      "h3 DevOps Engineer",
+      "h3 How long should a LinkedIn Software Engineer job post be?",
+      "h3 Need a custom job description for your exact role?",
+      "h3 Product Manager",
+      "h3 Should I include the tech stack in the job title?",
+      "h3 What skills should be prioritized in a Software Engineer job description?"
+    ],
+    "jd": "About [Company Name] [Company Name] is a high-growth technology company on a mission to build products that empower modern teams. We value autonomy, rapid execution, and an inclusive culture where great ideas win. About the Role We are seeking a talented Software Engineer to design, build, and scale high-impact features across our web platform and microservices. Key Responsibilities Architect, build, and maintain scalable web applications and RESTful APIs. Collaborate closely with product managers, designers, and frontend engineers to ship high-quality features. Write clean, well-tested, and maintainable code adhering to engineering best practices. Optimize backend database queries, application latency, and system throughput. Participate in code reviews, design docs, and architectural discussions. Diagnose, debug, and resolve production issues with minimal downtime. Required Qualifications 2+ years of professional software engineering experience in full-stack or backend development. Proficiency in modern programming languages such as Python, TypeScript, Go, or Java. Hands-on experience with relational databases (PostgreSQL, MySQL) and ORMs. Familiarity with cloud platforms (AWS, Google Cloud, or Azure) and containerization (Docker). Strong understanding of software engineering fundamentals (data structures, algorithms, system design). Excellent problem-solving skills and effective team communication. Preferred Qualifications (Nice-to-Haves) Experience with modern frontend frameworks like React, Next.js, or Vue. Prior background with LLM integration, OpenAI API, or AI-assisted tooling. Experience working in fast-paced startup or agile environments. Benefits & Perks Competitive salary with equity / stock options. Comprehensive health, dental, and vision insurance. Flexible work arrangements (Remote or Hybrid). Unlimited paid time off (PTO) and company holidays. $1,500 annual learning & conference stipend. Home office setup reimbursement. Equal Opportunity Employer [Company Name] is an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all employees regardless of race, religion, color, gender, sexual orientation, or background.",
+    "copy": "copyTemplateBtn"
+  },
+  {
+    "page": "front_end/templates/ui-ux-designer/index.html",
+    "title": "UI/UX Designer Job Description Template (Free LinkedIn Ready) | LinkedInGenAI",
+    "canonical": "https://www.linkedingenai.com/templates/ui-ux-designer/",
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.linkedingenai.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Templates",
+                "item": "https://www.linkedingenai.com/templates/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "UI/UX Designer Job Description",
+                "item": "https://www.linkedingenai.com/templates/ui-ux-designer/"
+              }
+            ]
+          },
+          {
+            "@type": "JobPosting",
+            "title": "UI/UX Designer",
+            "description": "Complete UI/UX Designer job description template ready for LinkedIn. Includes responsibilities, qualifications, requirements, and benefits.",
+            "employmentType": "FULL_TIME",
+            "hiringOrganization": {
+              "@type": "Organization",
+              "name": "Your Company Name",
+              "sameAs": "https://www.linkedingenai.com"
+            },
+            "industry": "Product & Design",
+            "baseSalary": {
+              "@type": "MonetaryAmount",
+              "currency": "USD",
+              "value": {
+                "@type": "QuantitativeValue",
+                "unitText": "YEAR"
+              }
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Should a UI/UX Designer job description require a portfolio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Absolutely. State clearly that applications without a link to an active design portfolio or case studies will not be reviewed."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "headings": [
+      "h1 UI/UX Designer Job Description Template",
+      "h2 About [Company Name]",
+      "h2 About the Role",
+      "h2 Benefits & Perks",
+      "h2 Equal Opportunity Employer",
+      "h2 Explore Related Job Description Templates",
+      "h2 Frequently Asked Questions",
+      "h2 Key Responsibilities",
+      "h2 Preferred Qualifications (Nice-to-Haves)",
+      "h2 Required Qualifications",
+      "h2 Standard UI/UX Designer Job Description",
+      "h3 Data Analyst",
+      "h3 Data Scientist",
+      "h3 Need a custom job description for your exact role?",
+      "h3 Product Manager",
+      "h3 Should a UI/UX Designer job description require a portfolio?",
+      "h3 Software Engineer"
+    ],
+    "jd": "About [Company Name] [Company Name] is a high-growth technology company on a mission to build products that empower modern teams. We value autonomy, rapid execution, and an inclusive culture where great ideas win. About the Role We are seeking a talented UI/UX Designer to craft beautiful, intuitive web and mobile experiences that solve complex user problems and elevate our brand identity. Key Responsibilities Lead end-to-end product design from wireframes, user flows, and interactive Figma prototypes to final UI. Build, scale, and maintain our multi-platform design system and component libraries. Conduct usability testing, user interviews, and competitive design audits to inform design decisions. Partner closely with product managers and engineers to ensure high-fidelity implementation. Advocate for user-centric design principles, accessibility (WCAG), and responsive layouts. Required Qualifications 3+ years of product design (UI/UX) experience with a strong online portfolio showcasing shipped digital products. Expert-level mastery of Figma, auto-layout, component variants, and interactive prototyping. Deep understanding of typography, color theory, spacing, and micro-interactions. Proven ability to translate complex technical workflows into simple, elegant interfaces. Strong communication skills to articulate design rationales to cross-functional teams. Preferred Qualifications (Nice-to-Haves) Basic understanding of HTML/CSS and frontend layout constraints. Experience with motion design, micro-animations, or design systems documentation (Zeroheight, Storybook). Benefits & Perks Top compensation, equity, and performance bonuses. Top-of-the-line design workstation (MacBook Pro + Studio Display). Full health, dental, and vision insurance. Figma and design conference budget. Flexible remote work schedule. Equal Opportunity Employer [Company Name] is an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all employees regardless of race, religion, color, gender, sexual orientation, or background.",
+    "copy": "copyTemplateBtn"
+  }
+]
