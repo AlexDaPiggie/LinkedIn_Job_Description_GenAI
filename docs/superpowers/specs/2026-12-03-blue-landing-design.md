@@ -2,7 +2,7 @@
 
 Date: 2026-12-03
 Status: waiting for approval
-Mock-up: `2026-12-03-blue-landing/landing.html` (look, layout and motion; sample text and scores are made up). Third version. Owner feedback applied: motion and detail added; number panel kept to the generator only; original glass J restored; calmer hero wash; hero tag removed; solid blue buttons.
+Mock-up: `2026-12-03-blue-landing/landing.html` (look, layout and motion; sample text and scores are made up). Fourth version. Owner feedback applied: motion and detail added; number panel kept to the generator only; original glass J restored; calmer hero wash; hero tag removed; lighter blue; live example rebuilt; logo, authors and closing area filled out.
 
 ## 1. Intent
 
@@ -52,7 +52,7 @@ Page placement: the owner picked "new landing at `/`, generator at `/write/`" ov
 | Background | `#f8fafc`, alternating with white sections |
 | Ink / body | `#0b1a2e` / `#4b5d75` |
 | Line | `#e1e8f2` |
-| Blue (buttons, accents) / deep / hover | `#124a8c` / `#0e3b70` / `#0e3c74` |
+| Blue (buttons, accents) / closing box / hover / logo text | `#2372d9` / `#1c62bf` / `#1c66c6` / `#154a8f` |
 | Night band | `#0b1524`, accent `#a9d0ff` |
 | Hero wash | soft `rgba(96,165,250,.30)`, one even fade from the top, behind the header too |
 
@@ -62,7 +62,7 @@ Page placement: the owner picked "new landing at `/`, generator at `/write/`" ov
 - Glass J: the exact rules of the launched `styles.css` (`.gradient-letter`), copied unchanged; only size is tuned to sit beside Geist.
 - Buttons: pills. Primary is solid blue with a thin raised edge, like the reference.
 - Pictures are small mock-ups of the product built in HTML and CSS: score ring, before and after line, check chips, quality report bars. No stock images, no mascot.
-- The glass J reuses the current site's effect.
+- Logo: the glass J in a rounded square, beside the name, in the header and footer.
 
 References checked: linkedinrank.com (main), tealhq.com resume builder (product pictures beside text), ashbyhq.com (centred headline, single input).
 
@@ -73,14 +73,14 @@ References checked: linkedinrank.com (main), tealhq.com resume builder (product 
 
 ### Diagram detail
 
-Window bar with address, panel header with "Example" tag, score rings with rounded ends, status dots, struck-out "before" line, tick and plus chips, bars with values such as "17 / 30", tip boxes, pictures under the test numbers that each show their own figure.
+Window bar with address and status, "Example" tags, score rings with rounded ends, status dots, struck-out "before" line, tick and plus chips, bars with values such as "17 / 30", tip boxes, pictures under the test numbers that each show their own figure.
 
 ### Motion
 
 | Where | What moves |
 |---|---|
 | Hero | staged entrance, role name types itself, two small cards float beside the form (wide screens) |
-| Live example | loops Draft, Check, Fix words, Add pay; score climbs 48 to 96; step buttons jump; pauses off screen |
+| Live example | loops Brief, Draft, Check, Fix, Publish: a pointer types the brief, the draft writes in, a scan line flags words, fix pop-ups are applied, the score climbs 48 to 96 with bars and a small burst, then a Word file and a "copied" note; step buttons jump; pauses off screen; narrow screens show the draft and score only |
 | What you get | rings draw, "before" line is struck out, chips pop in |
 | How it works | line fills, numbers light up in order, draft lines stream |
 | Test numbers | count up, bars grow |
@@ -103,13 +103,13 @@ With reduced motion on, everything shows its final state and nothing moves. With
 9. Comparison with a general chatbot
 10. Questions and answers
 11. Guide: the current home page search text, sliding template cards and guide links
-12. Authors (`/#authors`)
-13. Closing box and footer
+12. Authors (`/#authors`): photo, role, skills, links, donation code and caption for each
+13. Closing box with a role field and example roles, then a footer with logo and four link columns
 
 No number panel on this page.
 
 Behaviour
-- Role box and example roles open `/write/?role=...`. Empty box opens `/write/`.
+- Role boxes (hero and closing) and example roles lead to `/write/?role=...`. Empty box opens `/write/`.
 - "Upload old one" leads to `/write/`, where the upload button is.
 - Examples are labelled "Example".
 - Every claim is checked against the code before release; a false one is changed or removed. Verified text from the Xavier landing page is the source where possible.
