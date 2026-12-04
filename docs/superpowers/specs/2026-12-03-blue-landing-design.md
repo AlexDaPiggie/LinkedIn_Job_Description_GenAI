@@ -1,8 +1,8 @@
-# Blue landing page - design document
+# Blue redesign: landing and inner pages - design document
 
 Date: 2026-12-03
 Status: waiting for approval
-Mock-up: `2026-12-03-blue-landing/landing.html` (look, layout and motion; sample text and scores are made up). Eighth version. Owner feedback applied: motion and detail added; number panel kept to the generator only; original glass J restored; calmer hero wash; hero tag removed; muted deep blue; solid logo tile; live example rebuilt; logo, authors and closing area filled out.
+Mock-ups in `2026-12-03-blue-landing/`: `landing.html` (approved) and `p-tools`, `p-tool`, `p-eval`, `p-how`, `p-templates`, `p-template` (new, waiting). Inner mock-ups are built by `build_pages.py` from the real page content and scripts; landing sample text and scores are made up. Ninth version. Owner feedback applied: motion and detail added; number panel kept to the generator only; original glass J restored; calmer hero wash; hero tag removed; muted deep blue; solid logo tile; live example rebuilt; logo, authors and closing area filled out.
 
 ## 1. Intent
 
@@ -10,16 +10,19 @@ Mock-up: `2026-12-03-blue-landing/landing.html` (look, layout and motion; sample
 - Add a landing page that uses the design language of linkedinrank.com: calm background with a grid, large tight headlines, pill buttons, small product pictures and diagrams.
 - Why: the owner likes how that site does background, buttons, type, images and diagrams.
 - Keep the trademarks: blue theme, the original glass "J", and the scrolling number panel on the generator.
+- Bring the other pages up to the same level, referencing linkedinrank.com/tools and its tool, pricing, method and guide pages. Keep the animated players on Evaluation and How it works.
 
 ## 2. Goals, non-goals, anti-goals
 
 Goals
-- New landing page at `/`. Generator moves to `/write/` and looks and works as it does today.
+- New landing page at `/`. Generator moves to `/write/` and works as it does today.
 - Name stays LinkedInGenAI.
+- Every other page gets the new look (section 8). Tools keep working as they do today.
+- Both animated players stay, with the same story, chapters and length.
 - The three tools never launched (pay transparency checker, headline and About writer, interview kit) ship too.
 
 Non-goals
-- Restyling other pages. Tools, templates, info and tour pages keep the current blue look.
+- Rewriting page copy, tool logic or player scripts.
 - New features, server changes, framework, build step, dark mode.
 
 Anti-goals
@@ -45,7 +48,7 @@ Anti-goals
 
 Page placement: the owner picked "new landing at `/`, generator at `/write/`" over keeping the generator on `/`.
 
-## 5. Look (landing page only)
+## 5. Look (shared by all pages)
 
 | Token | Value |
 |---|---|
@@ -119,12 +122,33 @@ Behaviour
 
 ## 7. Generator page `/write/`
 
-- Today's home page, same look: title with glass J, questions, draft, quality panel, number panel (only here), pop-ups.
+- Today's home page: title with glass J, questions, draft, quality panel, number panel (only here), pop-ups. Layout and behaviour unchanged; it takes the new header, footer, colours and buttons so it matches the rest. (My call.)
 - Pricing, "how it works" text, FAQ, templates and the Authors view leave it for the landing page.
 - Menu: "Home" goes to `/`, "Authors" to `/#authors`.
 - Title and canonical for the page are its own; `/write/` is added to the sitemap.
 
-## 8. Old links
+## 8. Other pages
+
+Same header, footer, background, buttons, type and shadows as the landing page. Page content, headings, search text and structured data are kept. One shared stylesheet; no build step (`build_pages.py` is for the mock-ups only).
+
+From the reference: breadcrumb, headline with italic accent, search and category chips, grouped tool list, tool in a large raised card at the top, reading text below with a side column, round question toggles. Ours instead of theirs: a small picture of each tool's own output on its card, blue theme, no mascot.
+
+| Page type | Pages | Layout | Mock-up |
+|---|---|---|---|
+| Tools hub | `/tools/` | search, filter chips, three groups with counts, picture cards, five-step "blank page to interview" strip | `p-tools` |
+| Tool | bias checker, pay checker, headline writer, interview kit, resume match, post writer | pills (free, where it runs, account), working form in a raised card, privacy line, "free here / in the generator" box, reading column with side column, questions | `p-tool` (bias checker) |
+| Resume builder | `/resume-builder/` | same head, then today's two panes (form, live preview) in the new cards. No mock-up | - |
+| Evaluation | `eval.html` | numbers for the model in use, animated player, chart, method rows, full table, closing button | `p-eval` |
+| How it works | `architecture.html` | three promises, five-step line, animated player, all current sections, closing button | `p-how` |
+| Templates hub | `/templates/` | search, category chips, role cards with a pay-range bar | `p-templates` |
+| Template | nine role pages | document card with copy button, side column with facts, skills and "customise" | `p-template` |
+| Reading | guide, comparison, writer and free-generator pages | the tool page's lower part: breadcrumb, head, reading column, side column. No mock-up | - |
+
+- Glass J: stays on headlines that start with J. The glass "H" on Evaluation and How it works is dropped; it reads as a blur at this style. (My call.)
+- Players: same engine and scripts; recoloured to the new blue.
+- Pay-range bars are drawn from the pay text already on each template.
+
+## 9. Old links
 
 | Old link | Result |
 |---|---|
@@ -135,25 +159,26 @@ Behaviour
 
 Links inside the site that mean "generate" point to `/write/`. New payments return to `/write/` with no server change.
 
-## 9. Quality and testing
+## 10. Quality and testing
 
 - Text contrast 4.5:1 or better, text 12px or larger, tap targets 44px, visible keyboard focus, motion off for reduced motion, no sideways scroll at 375px.
 - Existing tests pass: `node --test tests/js/*.test.js`, `python -m pytest -q`.
 - New tests: old links forward, local links resolve, `/write/` has every element the scripts ask for, home headings and structured data still on `/`.
-- By hand: generate, refine, copy, Word export, upload, sign in, test payment.
+- By hand: generate, refine, copy, Word export, upload, sign in, test payment, each free tool once, both players start and jump between chapters.
 - Screenshots at 375, 768 and 1280px.
 
-## 10. Branch and release
+## 11. Branch and release
 
 - Work on `feat/blue-landing`, from `6b73e02`.
 - Xavier commits stay on local `main`, unpushed. At release, with the owner's OK: save them as branch `archive/xavier`, set local `main` back to `origin/main`, merge `feat/blue-landing`.
 - Nothing is pushed or deployed without the owner saying so.
 
-## 11. Risks
+## 12. Risks
 
 - Search ranking may dip for some weeks because the generator leaves `/`.
-- The landing page and other pages use different body fonts until others are restyled.
+- Restyling about 25 pages at once: old and new style names can clash (it happened in the mock-ups). Pages are checked one by one.
+- The players keep their own fonts and layout; only their colours change. On phones their drawing is small, as today; full screen is the way to read it.
 
-## 12. Left to the builder
+## 13. Left to the builder
 
 File names and CSS structure, exact spacing, small-screen layout, final wording of card text.
