@@ -29,14 +29,10 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;450;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/styles.css?v=pro-v15" />
-    <link rel="stylesheet" href="/templates/templates.css?v=pro-v4" />
-    <link rel="stylesheet" href="/landing.css?v=2" />
-    <link rel="stylesheet" href="/tools.css?v=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site.css?v=blue-1" />
+    <link rel="stylesheet" href="/pages.css?v=blue-1" />
+    <script>document.documentElement.classList.add('js');addEventListener('load',function(){if(!window.site)document.documentElement.classList.remove('js')})</script>
 
     <script type="application/ld+json">
 {
@@ -63,58 +59,38 @@
 }
     </script>
   </head>
-  <body>
-    <nav class="nav-bar">
-      <a href="/" class="nav-brand">LinkedInGenAI</a>
-      <a href="/" class="nav-link nav-link-anchor">Home</a>
-      <a href="/tools/" class="nav-link nav-link-anchor active">Tools</a>
-      <a href="/templates/" class="nav-link nav-link-anchor">Templates</a>
-      <a href="/#how" class="nav-link nav-link-anchor">How it works</a>
-      <a href="/#eval" class="nav-link nav-link-anchor">Evaluation</a>
-      <a href="/#authors" class="nav-link nav-link-anchor">Authors</a>
-    </nav>
-
-    <div class="template-page">
-      <div class="breadcrumbs">
-        <a href="/">Home</a> &rsaquo; <span>Tools</span>
-      </div>
-
-      <header class="template-hero lp-hero">
-        <h1>Free hiring and job search tools</h1>
-        <p class="lp-lede">Every tool here works without an account.</p>
-      </header>
-
-      <section class="tool-group">
-        <h2>For job seekers</h2>
-        <a class="tool-row" href="/resume-builder/"><strong>Resume builder</strong><span>Write your resume with a live preview and download PDF or Word.</span><em>free, no AI</em></a>
-        <a class="tool-row" href="/headline-about-writer/"><strong>Headline and About writer</strong><span>Three headlines and an About section from your resume.</span><em>AI, free</em></a>
-        <a class="tool-row" href="/resume-job-match/"><strong>Resume job match checker</strong><span>Compare your resume with a job ad and see what is missing.</span><em>free, no AI</em></a>
-      </section>
-
-      <section class="tool-group">
-        <h2>For anyone posting</h2>
-        <a class="tool-row" href="/linkedin-post-writer/"><strong>LinkedIn post writer</strong><span>Draft from rough notes, preview the feed cut-off and copy.</span><em>AI optional, free</em></a>
-      </section>
-
-      <section class="tool-group">
-        <h2>For hiring teams</h2>
-        <a class="tool-row" href="/write/"><strong>Job description generator</strong><span>Turn short role notes into a full, checked job description.</span><em>AI, free to generate</em></a>
-        <a class="tool-row" href="/interview-kit/"><strong>Interview kit</strong><span>Turn a job description into questions and a printable scoring sheet.</span><em>AI, free</em></a>
-        <a class="tool-row" href="/pay-transparency-checker/"><strong>Pay transparency checker</strong><span>Check a job ad against salary range rules where you hire.</span><em>free, no AI</em></a>
-        <a class="tool-row" href="/job-description-bias-checker/"><strong>Job description bias checker</strong><span>Find gender-coded, age-coded and exclusionary wording.</span><em>free, no AI</em></a>
-        <a class="tool-row" href="/templates/"><strong>Job description templates</strong><span>Copy-ready job descriptions for common roles.</span><em>free</em></a>
-        <a class="tool-row" href="/how-to-write-a-job-description/"><strong>How to write a job description</strong><span>A step-by-step guide with a checklist and a full example.</span><em>guide</em></a>
-      </section>
-
-      <footer class="template-footer">
-        <div>&copy; 2026 LinkedInGenAI. Not affiliated with LinkedIn Corporation.</div>
-        <div class="footer-links">
-          <a href="/write/">Job Description Generator</a>
-          <a href="/tools/">All tools</a>
-          <a href="/templates/">Templates</a>
-          <a href="/#how">How it works</a>
-        </div>
-      </footer>
-    </div>
+  <body class="inner">
+<header class="top" id="hd"><div class="wrap">
+  <a class="logo" href="/"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a>
+  <nav aria-label="Main" id="mainNav"><a href="/tools/" aria-current="page">Tools</a><a href="/templates/">Templates</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Evaluation</a><a href="/#authors">Authors</a></nav>
+  <a class="signin" href="/write/?signin=1">Sign in</a><a class="btn btn-main" href="/write/">Write a job post <span class="arr">→</span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><i></i></button>
+</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ck" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="pgtop gridbg wide"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i>/</i><span>Tools</span></nav>
+<h1>Free hiring tools, <em>one job each.</em></h1>
+<p class="sub">Every tool here works without an account. For hiring teams, job seekers and anyone posting.</p>
+<div class="finder"><label class="search"><span class="sr">Search tools</span><input id="q" type="search" autocomplete="off" placeholder="Search tools: resume, bias, pay"></label>
+<div class="filters" role="group" aria-label="Filter"><button class="on" data-f="all">All</button><button data-f="hiring">Hiring teams</button><button data-f="seekers">Job seekers</button><button data-f="posting">Posting</button></div></div>
+<p class="count" id="count" aria-live="polite">10 tools, all free to start</p></div></div>
+<main class="wrap hubmain">
+<section class="tgroup rv" data-g="hiring"><div class="ghead up1"><h2>For hiring teams <em>6</em></h2><p>Write the post, check it, then run the interview.</p></div><div class="tgrid"><a class="tcard big up1" data-g="hiring" href="/write/"><div class="art" aria-hidden="true"><div class="paper"><i class="skel" style="width:46%"></i><i class="skel" style="width:92%"></i><i class="skel" style="width:84%"></i><i class="skel" style="width:70%"></i><i class="skel hi" style="width:58%"></i><i class="skel" style="width:88%"></i><i class="skel" style="width:63%"></i></div><div class="score"><div class="ring" style="--s:84px;--c:var(--green)"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" style="stroke-dashoffset:10.6"/></svg><b>96</b></div><span class="tag g">Ready to post</span></div></div><h3>Job description generator</h3><p>Turn short role notes into a full, checked job description.</p><div class="tfoot"><span class="link">Open <span class="arr">→</span></span><span class="badge">AI, free to write</span></div></a><a class="tcard up1" data-g="hiring" href="/job-description-bias-checker/"><div class="art" aria-hidden="true"><div class="swap"><s>rockstar</s><b>skilled</b></div><div class="swap"><s>digital native</s><b>comfortable with SQL</b></div></div><h3>Bias checker</h3><p>Find gender-coded, age-coded and exclusionary wording.</p><div class="tfoot"><span class="link">Open <span class="arr">→</span></span><span class="badge">No AI</span></div></a><a class="tcard up1" data-g="hiring" href="/pay-transparency-checker/"><div class="art" aria-hidden="true"><div class="range"><span>$110k</span><i><b></b></i><span>$130k</span></div><div class="kw"><span class="chipo have"><svg width="11" height="11"><use href="#ck"/></svg>Range found</span><span class="chipo have"><svg width="11" height="11"><use href="#ck"/></svg>Currency</span></div></div><h3>Pay transparency checker</h3><p>Check a job ad against salary range rules where you hire.</p><div class="tfoot"><span class="link">Open <span class="arr">→</span></span><span class="badge">No AI</span></div></a><a class="tcard up1" data-g="hiring" href="/interview-kit/"><div class="art" aria-hidden="true"><div class="sheet"><p><i class="skel" style="width:52%"></i><span><b></b><b></b><b></b><u></u></span></p><p><i class="skel" style="width:44%"></i><span><b></b><b></b><b></b><b></b></span></p><p><i class="skel" style="width:58%"></i><span><b></b><b></b><u></u><u></u></span></p></div></div><h3>Interview kit</h3><p>Turn a job description into questions and a printable scoring sheet.</p><div class="tfoot"><span class="link">Open <span class="arr">→</span></span><span class="badge">AI</span></div></a><a class="tcard up1" data-g="hiring" href="/templates/"><div class="art" aria-hidden="true"><div class="stack"><span>Product Manager</span><span>Data Scientist</span><span>Data Analyst</span></div></div><h3>Templates</h3><p>Copy-ready job descriptions for nine common roles.</p><div class="tfoot"><span class="link">Open <span class="arr">→</span></span><span class="badge">Free</span></div></a><a class="tcard full up1" data-g="hiring" href="/how-to-write-a-job-description/"><div class="art" aria-hidden="true"><p class="todo"><svg width="12" height="12"><use href="#ck"/></svg><i class="skel" style="width:70%"></i></p><p class="todo"><svg width="12" height="12"><use href="#ck"/></svg><i class="skel" style="width:54%"></i></p><p class="todo"><svg width="12" height="12"><use href="#ck"/></svg><i class="skel" style="width:62%"></i></p></div><h3>How to write a job description</h3><p>A step-by-step guide with a checklist and a full example.</p><div class="tfoot"><span class="link">Open <span class="arr">→</span></span><span class="badge">Guide</span></div></a></div></section>
+<section class="tgroup rv" data-g="seekers"><div class="ghead up1"><h2>For job seekers <em>3</em></h2><p>Build the resume and aim it at one job.</p></div><div class="tgrid"><a class="tcard up1" data-g="seekers" href="/resume-builder/"><div class="art" aria-hidden="true"><div class="paper tall"><b>Jordan Lee</b><i class="skel" style="width:40%"></i><i class="skel" style="width:90%"></i><i class="skel" style="width:76%"></i><i class="skel" style="width:84%"></i></div><div class="files"><span class="tag">PDF</span><span class="tag">Word</span></div></div><h3>Resume builder</h3><p>Write your resume with a live preview and download PDF or Word.</p><div class="tfoot"><span class="link">Open <span class="arr">→</span></span><span class="badge">No AI</span></div></a><a class="tcard up1" data-g="seekers" href="/headline-about-writer/"><div class="art" aria-hidden="true"><p class="head on">Data Analyst | SQL, Tableau</p><p class="head">Analyst who turns sales data into decisions</p><p class="head">Reporting and dashboards</p></div><h3>Headline and About writer</h3><p>Three headlines and an About section from your resume.</p><div class="tfoot"><span class="link">Open <span class="arr">→</span></span><span class="badge">AI</span></div></a><a class="tcard up1" data-g="seekers" href="/resume-job-match/"><div class="art" aria-hidden="true"><div class="verdict"><div class="ring" style="--s:70px;--c:var(--abar)"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" style="stroke-dashoffset:81.8"/></svg><b>69</b></div><div class="kw"><span class="chipo have"><svg width="11" height="11"><use href="#ck"/></svg>SQL</span><span class="chipo have"><svg width="11" height="11"><use href="#ck"/></svg>Excel</span><span class="chipo miss">Power BI</span></div></div></div><h3>Resume job match</h3><p>Compare your resume with a job ad and see what is missing.</p><div class="tfoot"><span class="link">Open <span class="arr">→</span></span><span class="badge">No AI</span></div></a></div></section>
+<section class="tgroup rv" data-g="posting"><div class="ghead up1"><h2>For anyone posting <em>1</em></h2><p>Say it well before the feed cuts it off.</p></div><div class="tgrid"><a class="tcard full up1" data-g="posting" href="/linkedin-post-writer/"><div class="art" aria-hidden="true"><div class="paper"><i class="skel" style="width:88%"></i><i class="skel" style="width:94%"></i><i class="skel" style="width:72%"></i><em class="cut">...see more</em><i class="skel" style="width:80%"></i><i class="skel" style="width:46%"></i></div></div><h3>LinkedIn post writer</h3><p>Draft from rough notes, preview the feed cut-off and copy.</p><div class="tfoot"><span class="link">Open <span class="arr">→</span></span><span class="badge">AI optional</span></div></a></div></section>
+<p class="none" id="none" hidden>No tool matches that. Clear the search to see all.</p>
+<section class="route rv"><h2 class="up1">From a blank page to an interview</h2><p class="sub up1">The tools cover one job each. In this order they cover the whole hire.</p><ol><li class="up1" style="--d:0.10s"><i>1</i><h3>Describe the role</h3><p>Answer a few questions or upload an old post.</p><a class="link" href="/write/">Write a draft <span class="arr">→</span></a></li><li class="up1" style="--d:0.18s"><i>2</i><h3>Fix the wording</h3><p>Swap hype and coded words before anyone reads them.</p><a class="link" href="/job-description-bias-checker/">Bias checker <span class="arr">→</span></a></li><li class="up1" style="--d:0.26s"><i>3</i><h3>Check the pay line</h3><p>See what the rules ask for where you hire.</p><a class="link" href="/pay-transparency-checker/">Pay checker <span class="arr">→</span></a></li><li class="up1" style="--d:0.34s"><i>4</i><h3>Publish</h3><p>Copy it into LinkedIn or download Word.</p><a class="link" href="/templates/">Templates <span class="arr">→</span></a></li><li class="up1" style="--d:0.42s"><i>5</i><h3>Interview</h3><p>Questions and a scoring sheet from the same post.</p><a class="link" href="/interview-kit/">Interview kit <span class="arr">→</span></a></li></ol></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="cta">
+    <div><p class="ck2">Free to write</p><h2>Your next hire <em>starts here.</em></h2><ul><li>A full draft, not a preview</li><li>No account needed</li><li>Copy or export to Word</li></ul></div>
+    <form class="cr" action="/write/" method="get" data-role-form><label for="ctaRole">Which role are you hiring for?</label><div class="cin"><input id="ctaRole" name="role" placeholder="e.g. Senior Data Analyst" autocomplete="off"><button class="btn btn-white">Start the draft <span class="arr">→</span></button></div><div class="cchips"><button type="button">Software Engineer</button><button type="button">Product Manager</button><button type="button">UI/UX Designer</button><button type="button">DevOps Engineer</button></div><p class="cnote">Then answer a few questions about the work. Guests have a daily limit.</p></form>
+  </div>
+  <div class="cols"><div class="brand"><a class="logo" href="/"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a><p>Write LinkedIn job descriptions that say what the work is, then check them before you post.</p><p class="made">Made by <a href="/#authors">Phong Nguyen and Huy Phan</a></p></div><nav aria-label="Product"><b>Product</b><a href="/write/">Generator</a><a href="/job-description-writer/">Job description writer</a><a href="/free-job-description-generator/">Free job description generator</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Model evaluation</a></nav><nav aria-label="Free tools"><b>Free tools</b><a href="/tools/">All tools</a><a href="/job-description-bias-checker/">Bias checker</a><a href="/pay-transparency-checker/">Pay transparency checker</a><a href="/interview-kit/">Interview kit</a><a href="/resume-builder/">Resume builder</a><a href="/resume-job-match/">Resume job match</a><a href="/headline-about-writer/">Headline and About writer</a><a href="/linkedin-post-writer/">LinkedIn post writer</a></nav><nav aria-label="Templates"><b>Templates</b><a href="/templates/software-engineer/">Software Engineer</a><a href="/templates/product-manager/">Product Manager</a><a href="/templates/data-scientist/">Data Scientist</a><a href="/templates/data-analyst/">Data Analyst</a><a href="/templates/marketing-manager/">Marketing Manager</a><a href="/templates/">All templates</a></nav><nav aria-label="Resources"><b>Resources</b><a href="/how-to-write-a-job-description/">How to write a job description</a><a href="/vs/chatgpt/">ChatGPT comparison</a><a href="/#faq">Questions</a><a href="/#authors">Authors</a></nav></div>
+  <div class="legal"><p>© 2026 LinkedInGenAI</p><p>Not affiliated with LinkedIn Corporation.</p><a href="#hd">Back to top ↑</a></div>
+</div></footer>
+<script src="/site.js?v=blue-1"></script>
+<script src="/tools/hub.js?v=blue-1"></script>
   </body>
 </html>

@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { read, block } = require("./helpers.js");
 
-const PAGES = ["front_end/index.html"]; // every migrated page is listed here
+const PAGES = ["front_end/index.html", "front_end/tools/index.html"]; // every migrated page is listed here
 const norm = (h) => h.replace(/ aria-current="page"/g, "").replace(/\s+/g, " ").trim();
 const header = (p) => norm(block(read(p), "header", "top"));
 
