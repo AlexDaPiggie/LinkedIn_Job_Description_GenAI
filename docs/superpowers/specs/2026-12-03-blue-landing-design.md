@@ -2,7 +2,7 @@
 
 Date: 2026-12-03
 Status: waiting for approval
-Mock-up: `2026-12-03-blue-landing/landing.html` (look, layout and motion; sample text and scores are made up). Seventh version. Owner feedback applied: motion and detail added; number panel kept to the generator only; original glass J restored; calmer hero wash; hero tag removed; muted deep blue; solid logo tile; live example rebuilt; logo, authors and closing area filled out.
+Mock-up: `2026-12-03-blue-landing/landing.html` (look, layout and motion; sample text and scores are made up). Eighth version. Owner feedback applied: motion and detail added; number panel kept to the generator only; original glass J restored; calmer hero wash; hero tag removed; muted deep blue; solid logo tile; live example rebuilt; logo, authors and closing area filled out.
 
 ## 1. Intent
 
@@ -53,7 +53,7 @@ Page placement: the owner picked "new landing at `/`, generator at `/write/`" ov
 | Ink / body | `#0b1a2e` / `#4b5d75` |
 | Line | `#e1e8f2` |
 | Blue (buttons, accents, logo tile) / closing box / hover | `#1f4a78` / `#1d446f` / `#183b61` |
-| Pale blue (number digits / logo J) | `#b9dcff` / `#a9d4ff` |
+| Number circles and logo J | white on blue |
 | Night band | `#0b1524`, accent `#a9d0ff` |
 | Hero wash | soft `rgba(116,166,222,.24)`, one even fade from the top, behind the header too |
 
@@ -63,7 +63,7 @@ Page placement: the owner picked "new landing at `/`, generator at `/write/`" ov
 - Glass J: the exact rules of the launched `styles.css` (`.gradient-letter`), copied unchanged; only size is tuned to sit beside Geist.
 - Buttons: pills. Primary is solid blue with a thin raised edge, like the reference.
 - Pictures are small mock-ups of the product built in HTML and CSS: score ring, before and after line, check chips, quality report bars. No stock images, no mascot.
-- Logo: a flat rounded-stroke J in pale blue on a solid deep blue rounded square, no dot, beside the name set in Geist, in the header and footer. The glass J stays in headlines.
+- Logo: a flat rounded-stroke white J on a solid deep blue rounded square, no dot, beside the name set in Geist, in the header and footer. The glass J stays in headlines.
 
 References checked: linkedinrank.com (main), tealhq.com resume builder (product pictures beside text), ashbyhq.com (centred headline, single input).
 
