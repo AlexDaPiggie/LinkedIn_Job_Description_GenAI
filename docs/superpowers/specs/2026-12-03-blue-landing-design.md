@@ -2,7 +2,7 @@
 
 Date: 2026-12-03
 Status: waiting for approval
-Mock-up: `2026-12-03-blue-landing/landing.html` (look, layout and motion; sample text and scores are made up). Fourth version. Owner feedback applied: motion and detail added; number panel kept to the generator only; original glass J restored; calmer hero wash; hero tag removed; lighter blue; live example rebuilt; logo, authors and closing area filled out.
+Mock-up: `2026-12-03-blue-landing/landing.html` (look, layout and motion; sample text and scores are made up). Fifth version. Owner feedback applied: motion and detail added; number panel kept to the generator only; original glass J restored; calmer hero wash; hero tag removed; muted deep blue; solid logo tile; live example rebuilt; logo, authors and closing area filled out.
 
 ## 1. Intent
 
@@ -52,9 +52,10 @@ Page placement: the owner picked "new landing at `/`, generator at `/write/`" ov
 | Background | `#f8fafc`, alternating with white sections |
 | Ink / body | `#0b1a2e` / `#4b5d75` |
 | Line | `#e1e8f2` |
-| Blue (buttons, accents) / closing box / hover / logo text | `#2372d9` / `#1c62bf` / `#1c66c6` / `#154a8f` |
+| Blue (buttons, accents, logo tile) / closing box / hover | `#1f4a78` / `#1d446f` / `#183b61` |
+| Pale blue (number digits, logo dot) | `#b9dcff` / `#9fd0ff` |
 | Night band | `#0b1524`, accent `#a9d0ff` |
-| Hero wash | soft `rgba(96,165,250,.30)`, one even fade from the top, behind the header too |
+| Hero wash | soft `rgba(116,166,222,.24)`, one even fade from the top, behind the header too |
 
 - Fonts: **Geist** (everything), **Instrument Serif italic** (accent phrase in headlines, as on the reference), **Fraunces** only for the glass J and the logo.
 - Headlines: 60px hero, 42px sections, 600 weight, tight letter spacing.
@@ -62,7 +63,7 @@ Page placement: the owner picked "new landing at `/`, generator at `/write/`" ov
 - Glass J: the exact rules of the launched `styles.css` (`.gradient-letter`), copied unchanged; only size is tuned to sit beside Geist.
 - Buttons: pills. Primary is solid blue with a thin raised edge, like the reference.
 - Pictures are small mock-ups of the product built in HTML and CSS: score ring, before and after line, check chips, quality report bars. No stock images, no mascot.
-- Logo: the glass J in a rounded square, beside the name, in the header and footer.
+- Logo: a flat white J with one pale blue dot on a solid deep blue rounded square, beside the name set in Geist, in the header and footer. The glass J stays in headlines.
 
 References checked: linkedinrank.com (main), tealhq.com resume builder (product pictures beside text), ashbyhq.com (centred headline, single input).
 
