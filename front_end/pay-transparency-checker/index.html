@@ -29,14 +29,9 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;450;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/styles.css?v=pro-v15" />
-    <link rel="stylesheet" href="/templates/templates.css?v=pro-v4" />
-    <link rel="stylesheet" href="/landing.css?v=2" />
-    <link rel="stylesheet" href="/tools.css?v=2" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" />
+    <link rel="stylesheet" href="/site.css" /><link rel="stylesheet" href="/pages.css" />
+<link rel="stylesheet" href="/tools.css?v=2" />
     <link rel="stylesheet" href="/resume-builder/builder.css?v=2" />
     <link rel="stylesheet" href="/linkedin-post-writer/writer.css?v=1" />
     <link rel="stylesheet" href="/pay-transparency-checker/pay.css?v=1" />
@@ -120,98 +115,91 @@
   ]
 }
     </script>
-  </head>
-  <body>
-    <nav class="nav-bar">
-      <a href="/" class="nav-brand">LinkedInGenAI</a>
-      <a href="/" class="nav-link nav-link-anchor">Home</a>
-      <a href="/tools/" class="nav-link nav-link-anchor active">Tools</a>
-      <a href="/templates/" class="nav-link nav-link-anchor">Templates</a>
-      <a href="/#how" class="nav-link nav-link-anchor">How it works</a>
-      <a href="/#eval" class="nav-link nav-link-anchor">Evaluation</a>
-      <a href="/#authors" class="nav-link nav-link-anchor">Authors</a>
-    </nav>
+  
+</head>
+  <body class="inner">
+<header class="top" id="hd"><div class="wrap">
+  <a class="logo" href="/"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a>
+  <nav aria-label="Main" id="mainNav"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Evaluation</a><a href="/#authors">Authors</a></nav>
+  <a class="signin" href="/write/?signin=1">Sign in</a><a class="btn btn-main" href="/write/">Write a job post <span class="arr">→</span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><i></i></button>
+</div></header>
+<header class="pgtop gridbg"><div class="wrap slim"><nav aria-label="Breadcrumb" class="crumbs">
+<a href="/">Home</a> › <a href="/tools/">Tools</a> › <span>Pay Transparency Checker</span>
+</nav>
 
-    <div class="template-page pay-page">
-      <div class="breadcrumbs">
-        <a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; <span>Pay Transparency Checker</span>
-      </div>
-
-      <header class="template-hero lp-hero">
-        <span class="badge-category">Free tool, no account</span>
-        <h1>Pay Transparency Checker for Job Ads</h1>
-        <p class="lp-lede">
+<div class="pills"><span class="pill solid">Free</span><span class="pill">Uses our server</span><span class="pill">No account needed</span></div><h1>Pay Transparency Checker for Job Ads</h1>
+<p class="sub">
           Paste your ad, pick where you hire, see what is missing.
           <strong>A rule-based hint, not legal advice. No AI, and your ad is not stored on our server.</strong>
-        </p>
-      </header>
+</p>
+</div></header>
+<main><section class="toolzone"><div class="wrap slim"><div class="pay-app toolcard">
+<section aria-label="Job ad" class="post-step">
+<h2>1. Paste the job ad</h2>
+<label class="cv-input"><span class="post-hidden-label">Job ad</span>
+<textarea id="adInput" maxlength="30000" placeholder="Paste the whole ad, including pay and benefits."></textarea>
+</label>
+</section>
+<section aria-label="Where you hire" class="post-step">
+<h2>2. Where could the job be done?</h2>
+<fieldset class="pay-places"><legend>Pick every place that applies. Remote roles often count in several.</legend>
+<div class="pay-place-list" id="placeList"></div>
+</fieldset>
+<div class="pay-controls">
+<label class="cv-input"><span>Employees (optional)</span><input id="employeesInput" inputmode="numeric" min="1" placeholder="e.g. 40" type="number"/></label>
+<button class="btn-primary-lg post-button" id="checkBtn" type="button">Check my ad</button>
+</div>
+<p class="match-status" id="payStatus" role="alert"></p>
+</section>
+<section aria-label="Results" class="post-step pay-results" hidden="" id="payResults">
+<h2 id="paySummary"></h2>
+<p class="pay-reviewed" id="payReviewed"></p>
+<div id="payList"></div>
+</section>
+</div><p class="fineprint">Your text is processed on our server. No account needed.</p><div class="upsell"><div><b>Free, here</b><p>Use this tool on your own text.</p></div><div><b>In the generator</b><p>Write a full job post from a few answers, then check and refine it.</p><a class="btn btn-white" href="/write/">Write a job post <span class="arr">→</span></a></div></div></div></section><section class="reading"><div class="wrap cols2"><article>
 
-      <div class="pay-app">
-        <section class="post-step" aria-label="Job ad">
-          <h2>1. Paste the job ad</h2>
-          <label class="cv-input"><span class="post-hidden-label">Job ad</span>
-            <textarea id="adInput" maxlength="30000" placeholder="Paste the whole ad, including pay and benefits."></textarea>
-          </label>
-        </section>
-        <section class="post-step" aria-label="Where you hire">
-          <h2>2. Where could the job be done?</h2>
-          <fieldset class="pay-places"><legend>Pick every place that applies. Remote roles often count in several.</legend>
-            <div class="pay-place-list" id="placeList"></div>
-          </fieldset>
-          <div class="pay-controls">
-            <label class="cv-input"><span>Employees (optional)</span><input id="employeesInput" type="number" min="1" inputmode="numeric" placeholder="e.g. 40" /></label>
-            <button type="button" class="btn-primary-lg post-button" id="checkBtn">Check my ad</button>
-          </div>
-          <p class="match-status" id="payStatus" role="alert"></p>
-        </section>
-        <section class="post-step pay-results" id="payResults" aria-label="Results" hidden>
-          <h2 id="paySummary"></h2>
-          <p class="pay-reviewed" id="payReviewed"></p>
-          <div id="payList"></div>
-        </section>
-      </div>
 
-      <section class="lp-section">
-        <h2 class="section-title">Writing the pay line</h2>
-        <div class="lp-prose">
-          <p>Give both ends of the range, the currency and the period: "$80,000 - $95,000 per year".</p>
-          <p>Use the range you would really pay. "Up to" and "from" leave one end open.</p>
-          <p>No pay line yet? <a href="/write/">The job description generator</a> adds exactly the figures you type.</p>
-        </div>
-      </section>
 
-      <section class="template-faqs">
-        <h2 class="section-title">Frequently asked questions</h2>
-        <div class="faqs-grid">
-          <div class="faq-item">
-            <h3 class="faq-question">Is this legal advice?</h3>
-            <p class="faq-answer">No. It is a set of simple text checks against a summary of rules. Laws change and have exceptions. Check with your labour agency or a lawyer.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-question">How current are the rules?</h3>
-            <p class="faq-answer">Each result shows the date the list was last reviewed. Cities and some details are not covered.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-question">Is my job ad stored?</h3>
-            <p class="faq-answer">No. It is sent to our server, checked and not saved there. Your browser keeps a copy so you can come back to it.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-question">Why does it miss my pay line?</h3>
-            <p class="faq-answer">It reads common formats with a currency or a pay word. Write the range with a currency symbol or code and say per year or per hour.</p>
-          </div>
-        </div>
-      </section>
+<section class="lp-section">
+<h2 class="section-title">Writing the pay line</h2>
+<div class="lp-prose">
+<p>Give both ends of the range, the currency and the period: "$80,000 - $95,000 per year".</p>
+<p>Use the range you would really pay. "Up to" and "from" leave one end open.</p>
+<p>No pay line yet? <a href="/write/">The job description generator</a> adds exactly the figures you type.</p>
+</div>
+</section>
+<section class="template-faqs">
+<h2 class="section-title">Frequently asked questions</h2>
+<div class="qa">
+<details>
+<summary><h3 class="faq-question">Is this legal advice?</h3><i aria-hidden="true"></i></summary>
+<p class="faq-answer">No. It is a set of simple text checks against a summary of rules. Laws change and have exceptions. Check with your labour agency or a lawyer.</p>
+</details>
+<details>
+<summary><h3 class="faq-question">How current are the rules?</h3><i aria-hidden="true"></i></summary>
+<p class="faq-answer">Each result shows the date the list was last reviewed. Cities and some details are not covered.</p>
+</details>
+<details>
+<summary><h3 class="faq-question">Is my job ad stored?</h3><i aria-hidden="true"></i></summary>
+<p class="faq-answer">No. It is sent to our server, checked and not saved there. Your browser keeps a copy so you can come back to it.</p>
+</details>
+<details>
+<summary><h3 class="faq-question">Why does it miss my pay line?</h3><i aria-hidden="true"></i></summary>
+<p class="faq-answer">It reads common formats with a currency or a pay word. Write the range with a currency symbol or code and say per year or per hour.</p>
+</details>
+</div>
+</section>
 
-      <footer class="template-footer">
-        <div>&copy; 2026 LinkedInGenAI. Not affiliated with LinkedIn Corporation.</div>
-        <div class="footer-links">
-          <a href="/write/">Job Description Generator</a>
-          <a href="/tools/">All tools</a>
-          <a href="/templates/">Templates</a>
-          <a href="/#how">How it works</a>
-        </div>
-      </footer>
-    </div>
-    <script src="/pay-transparency-checker/pay.js?v=1"></script>
-  </body>
-</html>
+</article><aside><div class="promo"><b>Start with your role</b><p>Answer a few questions. Get a full job post, checked for wording and missing details.</p><a class="btn btn-white" href="/write/">Write a job post</a></div><div class="box"><b>Keep going</b><a href="/tools/">All free tools <span class="arr">→</span></a><a href="/templates/">Job description templates <span class="arr">→</span></a><a href="/how-to-write-a-job-description/">Writing guide <span class="arr">→</span></a></div></aside></div></section></main>
+<footer class="site"><div class="wrap">
+  <div class="cta">
+    <div><p class="ck2">Free to write</p><h2>Your next hire <em>starts here.</em></h2><ul><li>A full draft, not a preview</li><li>No account needed</li><li>Copy or export to Word</li></ul></div>
+    <form class="cr" action="/write/" method="get" data-role-form><label for="ctaRole">Which role are you hiring for?</label><div class="cin"><input id="ctaRole" name="role" placeholder="e.g. Senior Data Analyst" autocomplete="off"><button class="btn btn-white">Start the draft <span class="arr">→</span></button></div><div class="cchips"><button type="button">Software Engineer</button><button type="button">Product Manager</button><button type="button">UI/UX Designer</button><button type="button">DevOps Engineer</button></div><p class="cnote">Then answer a few questions about the work. Guests have a daily limit.</p></form>
+  </div>
+  <div class="cols"><div class="brand"><a class="logo" href="/"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a><p>Write LinkedIn job descriptions that say what the work is, then check them before you post.</p><p class="made">Made by <a href="/#authors">Phong Nguyen and Huy Phan</a></p></div><nav aria-label="Product"><b>Product</b><a href="/write/">Generator</a><a href="/job-description-writer/">Job description writer</a><a href="/free-job-description-generator/">Free job description generator</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Model evaluation</a></nav><nav aria-label="Free tools"><b>Free tools</b><a href="/tools/">All tools</a><a href="/job-description-bias-checker/">Bias checker</a><a href="/pay-transparency-checker/">Pay transparency checker</a><a href="/interview-kit/">Interview kit</a><a href="/resume-builder/">Resume builder</a><a href="/resume-job-match/">Resume job match</a><a href="/headline-about-writer/">Headline and About writer</a><a href="/linkedin-post-writer/">LinkedIn post writer</a></nav><nav aria-label="Templates"><b>Templates</b><a href="/templates/software-engineer/">Software Engineer</a><a href="/templates/product-manager/">Product Manager</a><a href="/templates/data-scientist/">Data Scientist</a><a href="/templates/data-analyst/">Data Analyst</a><a href="/templates/marketing-manager/">Marketing Manager</a><a href="/templates/">All templates</a></nav><nav aria-label="Resources"><b>Resources</b><a href="/how-to-write-a-job-description/">How to write a job description</a><a href="/vs/chatgpt/">ChatGPT comparison</a><a href="/#faq">Questions</a><a href="/#authors">Authors</a></nav></div>
+  <div class="legal"><p>© 2026 LinkedInGenAI</p><p>Not affiliated with LinkedIn Corporation.</p><a href="#hd">Back to top ↑</a></div>
+</div></footer>
+<script src="/site.js" defer></script>
+<script src="/pay-transparency-checker/pay.js?v=1"></script>
+</body></html>

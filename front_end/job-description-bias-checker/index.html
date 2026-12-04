@@ -32,13 +32,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;450;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/styles.css?v=pro-v15" />
-    <link rel="stylesheet" href="/templates/templates.css?v=pro-v4" />
-    <link rel="stylesheet" href="/landing.css?v=2" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" />
 
     <script type="application/ld+json">
 {
@@ -93,163 +87,153 @@
   ]
 }
     </script>
-  </head>
-  <body>
-    <nav class="nav-bar">
-      <a href="/" class="nav-brand">LinkedInGenAI</a>
-      <a href="/" class="nav-link nav-link-anchor">Home</a>
-      <a href="/tools/" class="nav-link nav-link-anchor">Tools</a>
-      <a href="/templates/" class="nav-link nav-link-anchor">Templates</a>
-      <a href="/#how" class="nav-link nav-link-anchor">How it works</a>
-      <a href="/#eval" class="nav-link nav-link-anchor">Evaluation</a>
-      <a href="/#authors" class="nav-link nav-link-anchor">Authors</a>
-    </nav>
+  
+<link rel="stylesheet" href="/site.css" /><link rel="stylesheet" href="/pages.css" />
+</head>
+  <body class="inner">
+<header class="top" id="hd"><div class="wrap">
+  <a class="logo" href="/"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a>
+  <nav aria-label="Main" id="mainNav"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Evaluation</a><a href="/#authors">Authors</a></nav>
+  <a class="signin" href="/write/?signin=1">Sign in</a><a class="btn btn-main" href="/write/">Write a job post <span class="arr">→</span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><i></i></button>
+</div></header>
+<header class="pgtop gridbg"><div class="wrap slim"><nav aria-label="Breadcrumb" class="crumbs">
+<a href="/">Home</a> › <span>Job Description Bias Checker</span>
+</nav>
 
-    <div class="template-page">
-      <div class="breadcrumbs">
-        <a href="/">Home</a> &rsaquo; <span>Job Description Bias Checker</span>
-      </div>
-
-      <header class="template-hero lp-hero">
-        <span class="badge-category">Free tool</span>
-        <h1>Job Description Bias Checker</h1>
-        <p class="lp-lede">
+<div class="pills"><span class="pill solid">Free</span><span class="pill">Runs in your browser</span><span class="pill">No account needed</span></div><h1><span class="J">J</span>ob Description Bias Checker</h1>
+<p class="sub">
           Paste a job description to find gender-coded, age-coded and exclusionary wording, hype phrases and missing pay.
           <strong>Runs in your browser. Nothing is stored or sent to an AI.</strong>
-        </p>
-      </header>
+</p>
+</div></header>
+<main><section class="toolzone"><div class="wrap slim"><section aria-labelledby="checkerLabel" class="lp-checker toolcard">
+<label for="jdInput" id="checkerLabel">Your job description</label>
+<textarea id="jdInput" placeholder="Paste the full job description here..."></textarea>
+<div class="lp-checker-actions">
+<button class="btn-primary-lg" id="checkBtn" type="button">Check wording</button>
+<button class="btn-secondary-lg" id="exampleBtn" type="button">Try an example</button>
+<span class="lp-checker-privacy">Plain word lists, no AI. Your text stays on this page.</span>
+</div>
+<div aria-live="polite" class="lp-results" hidden="" id="results"></div>
+</section><p class="fineprint">Your text stays in this browser.</p><div class="upsell"><div><b>Free, here</b><p>Use this tool on your own text.</p></div><div><b>In the generator</b><p>Write a full job post from a few answers, then check and refine it.</p><a class="btn btn-white" href="/write/">Write a job post <span class="arr">→</span></a></div></div></div></section><section class="reading"><div class="wrap cols2"><article>
 
-      <section class="lp-checker" aria-labelledby="checkerLabel">
-        <label id="checkerLabel" for="jdInput">Your job description</label>
-        <textarea id="jdInput" placeholder="Paste the full job description here..."></textarea>
-        <div class="lp-checker-actions">
-          <button type="button" class="btn-primary-lg" id="checkBtn">Check wording</button>
-          <button type="button" class="btn-secondary-lg" id="exampleBtn">Try an example</button>
-          <span class="lp-checker-privacy">Plain word lists, no AI. Your text stays on this page.</span>
-        </div>
-        <div class="lp-results" id="results" hidden aria-live="polite"></div>
-      </section>
 
-      <section class="lp-section">
-        <h2 class="section-title">What the checker looks for</h2>
-        <ul class="lp-checks">
-          <li><strong>Masculine-coded words.</strong> "Dominant", "competitive", "fearless", "assertive" and about 40 more from
+
+<section class="lp-section">
+<h2 class="section-title">What the checker looks for</h2>
+<ul class="lp-checks">
+<li><strong>Masculine-coded words.</strong> "Dominant", "competitive", "fearless", "assertive" and about 40 more from
             Gaucher, Friesen and Kay (2011).</li>
-          <li><strong>Feminine-coded words.</strong> "Nurturing", "collaborative", "supportive", "empathetic" and others from the
+<li><strong>Feminine-coded words.</strong> "Nurturing", "collaborative", "supportive", "empathetic" and others from the
             same study.</li>
-          <li><strong>Age-coded phrases.</strong> "Digital native", "recent graduate", "young and dynamic", "high energy".</li>
-          <li><strong>Exclusionary terms.</strong> "Native English speaker", "culture fit", "salesman", "guys", "he or she".</li>
-          <li><strong>Hype and filler.</strong> "Rockstar", "ninja", "self-starter", "wear many hats", "work hard play hard".</li>
-          <li><strong>Missing pay.</strong> No salary, pay range or hourly rate found anywhere in the text.</li>
-        </ul>
-      </section>
-
-      <section class="lp-section">
-        <h2 class="section-title">Why wording matters</h2>
-        <div class="lp-prose">
-          <p>Job ads are often the first thing a candidate reads about you. Small word choices change who feels the job is
+<li><strong>Age-coded phrases.</strong> "Digital native", "recent graduate", "young and dynamic", "high energy".</li>
+<li><strong>Exclusionary terms.</strong> "Native English speaker", "culture fit", "salesman", "guys", "he or she".</li>
+<li><strong>Hype and filler.</strong> "Rockstar", "ninja", "self-starter", "wear many hats", "work hard play hard".</li>
+<li><strong>Missing pay.</strong> No salary, pay range or hourly rate found anywhere in the text.</li>
+</ul>
+</section>
+<section class="lp-section">
+<h2 class="section-title">Why wording matters</h2>
+<div class="lp-prose">
+<p>Job ads are often the first thing a candidate reads about you. Small word choices change who feels the job is
             for them. In a series of studies, Gaucher, Friesen and Kay (2011) found that ads with more masculine-coded words
             were rated less appealing by women, even when the job itself was the same. The effect came from a sense of not
             belonging, not from doubts about skill.</p>
-          <p>Age works the same way. Phrases like "digital native" or "young team" tell experienced people to look elsewhere,
+<p>Age works the same way. Phrases like "digital native" or "young team" tell experienced people to look elsewhere,
             and in many countries they can also raise legal risk. Terms like "native English speaker" can screen out fluent
             speakers for no job-related reason. Better: "fluent in written and spoken English".</p>
-          <p>Hype words are less harmful but cost you clarity. "Rockstar engineer in a fast-paced environment" tells a
+<p>Hype words are less harmful but cost you clarity. "Rockstar engineer in a fast-paced environment" tells a
             candidate nothing. "Ship features to 40,000 users every two weeks" tells them a lot.</p>
-        </div>
-      </section>
+</div>
+</section>
+<section class="lp-section">
+<h2 class="section-title">Common swaps</h2>
+<div class="lp-table-wrap">
+<table class="lp-table">
+<thead>
+<tr><th>Instead of</th><th>Try</th><th>Why</th></tr>
+</thead>
+<tbody>
+<tr><td>Rockstar, ninja, guru</td><td>Experienced, skilled, expert in [skill]</td><td>Says what you need, not a vibe</td></tr>
+<tr><td>Dominant, aggressive</td><td>Leading, proactive</td><td>Strongly masculine-coded</td></tr>
+<tr><td>Digital native</td><td>Comfortable with [specific tools]</td><td>Signals an age preference</td></tr>
+<tr><td>Recent graduate</td><td>0-2 years of experience</td><td>Describes experience, not age</td></tr>
+<tr><td>Native English speaker</td><td>Fluent in English</td><td>Fluency is what the job needs</td></tr>
+<tr><td>Salesman, chairman</td><td>Salesperson, chair</td><td>Gender-neutral job titles</td></tr>
+<tr><td>Culture fit</td><td>Shares our values of [values]</td><td>Vague and often used to exclude</td></tr>
+<tr><td>Must be able to lift 50 lbs</td><td>Only if the job truly needs it, with accommodation wording</td><td>Can exclude people with disabilities</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<div class="ai-callout lp-section">
+<div class="ai-callout-text">
+<h3>Want a draft that passes from the start?</h3>
+<p>The free generator writes a full job description and runs this same check on every draft.</p>
+</div>
+<a class="btn-white" href="/write/">Generate free →</a>
+</div>
+<section class="template-faqs">
+<h2 class="section-title">Frequently asked questions</h2>
+<div class="qa">
+<details>
+<summary><h3 class="faq-question">What is gender-coded language in a job description?</h3><i aria-hidden="true"></i></summary>
+<p class="faq-answer">Words that research links to one gender, such as "dominant" or "competitive" (masculine-coded) and "nurturing" or "collaborative" (feminine-coded). A 2011 study by Gaucher, Friesen and Kay found that job ads heavy in masculine-coded words made the jobs less appealing to women.</p>
+</details>
+<details>
+<summary><h3 class="faq-question">Is a gender-coded word always wrong?</h3><i aria-hidden="true"></i></summary>
+<p class="faq-answer">No. A single word like "active" or "support" is fine. This checker only flags gender wording when one side clearly dominates: 3 or more coded words and at least twice as many as the other side. Use it as a prompt to review, not a verdict.</p>
+</details>
+<details>
+<summary><h3 class="faq-question">Is my job description stored or sent anywhere?</h3><i aria-hidden="true"></i></summary>
+<p class="faq-answer">No. The check runs entirely in your browser with plain word lists. The text you paste is not sent to a server or an AI.</p>
+</details>
+<details>
+<summary><h3 class="faq-question">What is age-coded language?</h3><i aria-hidden="true"></i></summary>
+<p class="faq-answer">Phrases that signal a preferred age, such as "digital native", "recent graduate" or "young and dynamic". Studies of ageist language in job ads found such wording discourages older applicants, and it can raise age discrimination risk.</p>
+</details>
+<details>
+<summary><h3 class="faq-question">Does this replace a legal review?</h3><i aria-hidden="true"></i></summary>
+<p class="faq-answer">No. It is a screening aid for wording. Laws on job ads and pay transparency differ by place and change often. Check with HR or legal counsel for compliance.</p>
+</details>
+</div>
+</section>
+<section class="lp-section">
+<h2 class="section-title">Related</h2>
+<div class="related-grid">
+<a class="related-card" href="/how-to-write-a-job-description/">
+<span class="related-badge">Guide</span>
+<h3 class="related-title">How to Write a Job Description</h3>
+<p class="related-desc">A step-by-step guide with a checklist and a full example.</p>
+<span class="related-link">Read the guide →</span>
+</a>
+<a class="related-card" href="/job-description-writer/">
+<span class="related-badge">Free tool</span>
+<h3 class="related-title">AI Job Description Writer</h3>
+<p class="related-desc">Turn short role notes into a full, checked job description.</p>
+<span class="related-link">Try the writer →</span>
+</a>
+<a class="related-card" href="/templates/">
+<span class="related-badge">Templates</span>
+<h3 class="related-title">Job Description Templates</h3>
+<p class="related-desc">Copy-ready job descriptions for engineering, data, product, sales and more.</p>
+<span class="related-link">Browse templates →</span>
+</a>
+</div>
+</section>
 
-      <section class="lp-section">
-        <h2 class="section-title">Common swaps</h2>
-        <div class="lp-table-wrap">
-          <table class="lp-table">
-            <thead>
-              <tr><th>Instead of</th><th>Try</th><th>Why</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Rockstar, ninja, guru</td><td>Experienced, skilled, expert in [skill]</td><td>Says what you need, not a vibe</td></tr>
-              <tr><td>Dominant, aggressive</td><td>Leading, proactive</td><td>Strongly masculine-coded</td></tr>
-              <tr><td>Digital native</td><td>Comfortable with [specific tools]</td><td>Signals an age preference</td></tr>
-              <tr><td>Recent graduate</td><td>0-2 years of experience</td><td>Describes experience, not age</td></tr>
-              <tr><td>Native English speaker</td><td>Fluent in English</td><td>Fluency is what the job needs</td></tr>
-              <tr><td>Salesman, chairman</td><td>Salesperson, chair</td><td>Gender-neutral job titles</td></tr>
-              <tr><td>Culture fit</td><td>Shares our values of [values]</td><td>Vague and often used to exclude</td></tr>
-              <tr><td>Must be able to lift 50 lbs</td><td>Only if the job truly needs it, with accommodation wording</td><td>Can exclude people with disabilities</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <div class="ai-callout lp-section">
-        <div class="ai-callout-text">
-          <h3>Want a draft that passes from the start?</h3>
-          <p>The free generator writes a full job description and runs this same check on every draft.</p>
-        </div>
-        <a href="/write/" class="btn-white">Generate free &rarr;</a>
-      </div>
-
-      <section class="template-faqs">
-        <h2 class="section-title">Frequently asked questions</h2>
-        <div class="faqs-grid">
-          <div class="faq-item">
-            <h3 class="faq-question">What is gender-coded language in a job description?</h3>
-            <p class="faq-answer">Words that research links to one gender, such as "dominant" or "competitive" (masculine-coded) and "nurturing" or "collaborative" (feminine-coded). A 2011 study by Gaucher, Friesen and Kay found that job ads heavy in masculine-coded words made the jobs less appealing to women.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-question">Is a gender-coded word always wrong?</h3>
-            <p class="faq-answer">No. A single word like "active" or "support" is fine. This checker only flags gender wording when one side clearly dominates: 3 or more coded words and at least twice as many as the other side. Use it as a prompt to review, not a verdict.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-question">Is my job description stored or sent anywhere?</h3>
-            <p class="faq-answer">No. The check runs entirely in your browser with plain word lists. The text you paste is not sent to a server or an AI.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-question">What is age-coded language?</h3>
-            <p class="faq-answer">Phrases that signal a preferred age, such as "digital native", "recent graduate" or "young and dynamic". Studies of ageist language in job ads found such wording discourages older applicants, and it can raise age discrimination risk.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-question">Does this replace a legal review?</h3>
-            <p class="faq-answer">No. It is a screening aid for wording. Laws on job ads and pay transparency differ by place and change often. Check with HR or legal counsel for compliance.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="lp-section">
-        <h2 class="section-title">Related</h2>
-        <div class="related-grid">
-          <a href="/how-to-write-a-job-description/" class="related-card">
-            <span class="related-badge">Guide</span>
-            <h3 class="related-title">How to Write a Job Description</h3>
-            <p class="related-desc">A step-by-step guide with a checklist and a full example.</p>
-            <span class="related-link">Read the guide &rarr;</span>
-          </a>
-          <a href="/job-description-writer/" class="related-card">
-            <span class="related-badge">Free tool</span>
-            <h3 class="related-title">AI Job Description Writer</h3>
-            <p class="related-desc">Turn short role notes into a full, checked job description.</p>
-            <span class="related-link">Try the writer &rarr;</span>
-          </a>
-          <a href="/templates/" class="related-card">
-            <span class="related-badge">Templates</span>
-            <h3 class="related-title">Job Description Templates</h3>
-            <p class="related-desc">Copy-ready job descriptions for engineering, data, product, sales and more.</p>
-            <span class="related-link">Browse templates &rarr;</span>
-          </a>
-        </div>
-      </section>
-
-      <footer class="template-footer">
-        <div>&copy; 2026 LinkedInGenAI. Not affiliated with LinkedIn Corporation. Not legal advice.</div>
-        <div class="footer-links">
-          <a href="/write/">Job Description Generator</a>
-          <a href="/job-description-writer/">Job Description Writer</a>
-          <a href="/templates/">Templates</a>
-          <a href="/#how">How it works</a>
-        </div>
-      </footer>
-    </div>
-
-    <script>
+</article><aside><div class="promo"><b>Start with your role</b><p>Answer a few questions. Get a full job post, checked for wording and missing details.</p><a class="btn btn-white" href="/write/">Write a job post</a></div><div class="box"><b>Keep going</b><a href="/tools/">All free tools <span class="arr">→</span></a><a href="/templates/">Job description templates <span class="arr">→</span></a><a href="/how-to-write-a-job-description/">Writing guide <span class="arr">→</span></a></div></aside></div></section></main>
+<footer class="site"><div class="wrap">
+  <div class="cta">
+    <div><p class="ck2">Free to write</p><h2>Your next hire <em>starts here.</em></h2><ul><li>A full draft, not a preview</li><li>No account needed</li><li>Copy or export to Word</li></ul></div>
+    <form class="cr" action="/write/" method="get" data-role-form><label for="ctaRole">Which role are you hiring for?</label><div class="cin"><input id="ctaRole" name="role" placeholder="e.g. Senior Data Analyst" autocomplete="off"><button class="btn btn-white">Start the draft <span class="arr">→</span></button></div><div class="cchips"><button type="button">Software Engineer</button><button type="button">Product Manager</button><button type="button">UI/UX Designer</button><button type="button">DevOps Engineer</button></div><p class="cnote">Then answer a few questions about the work. Guests have a daily limit.</p></form>
+  </div>
+  <div class="cols"><div class="brand"><a class="logo" href="/"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a><p>Write LinkedIn job descriptions that say what the work is, then check them before you post.</p><p class="made">Made by <a href="/#authors">Phong Nguyen and Huy Phan</a></p></div><nav aria-label="Product"><b>Product</b><a href="/write/">Generator</a><a href="/job-description-writer/">Job description writer</a><a href="/free-job-description-generator/">Free job description generator</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Model evaluation</a></nav><nav aria-label="Free tools"><b>Free tools</b><a href="/tools/">All tools</a><a href="/job-description-bias-checker/">Bias checker</a><a href="/pay-transparency-checker/">Pay transparency checker</a><a href="/interview-kit/">Interview kit</a><a href="/resume-builder/">Resume builder</a><a href="/resume-job-match/">Resume job match</a><a href="/headline-about-writer/">Headline and About writer</a><a href="/linkedin-post-writer/">LinkedIn post writer</a></nav><nav aria-label="Templates"><b>Templates</b><a href="/templates/software-engineer/">Software Engineer</a><a href="/templates/product-manager/">Product Manager</a><a href="/templates/data-scientist/">Data Scientist</a><a href="/templates/data-analyst/">Data Analyst</a><a href="/templates/marketing-manager/">Marketing Manager</a><a href="/templates/">All templates</a></nav><nav aria-label="Resources"><b>Resources</b><a href="/how-to-write-a-job-description/">How to write a job description</a><a href="/vs/chatgpt/">ChatGPT comparison</a><a href="/#faq">Questions</a><a href="/#authors">Authors</a></nav></div>
+  <div class="legal"><p>© 2026 LinkedInGenAI</p><p>Not affiliated with LinkedIn Corporation.</p><a href="#hd">Back to top ↑</a></div>
+</div></footer>
+<script src="/site.js" defer></script>
+<script>
       // Keep these lists in sync with src/quality/wordlists.py.
       const MASCULINE_CODED = [
         "active", "adventurous", "aggress*", "ambitio*", "assert*", "athlet*",
@@ -386,5 +370,4 @@
         render();
       });
     </script>
-  </body>
-</html>
+</body></html>
