@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock-up - LinkedInGenAI landing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f9fc;--card:#fff;--ink:#0b1a2e;--body:#4b5d75;--line:#e0e7f0;--blue:#0a66c2;--deep:#073f7a;--cyan:#13bfd5;--night:#0a1a31;--soft:#eaf5fd;--green:#087852;--amber:#8a5a0a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Geist,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+em{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;color:var(--blue);letter-spacing:-.01em}
+h1{font-size:clamp(38px,5.2vw,60px);line-height:1.08;letter-spacing:-.045em;font-weight:600}
+h2{font-size:clamp(30px,3.6vw,42px);line-height:1.08;letter-spacing:-.04em;font-weight:600}
+h3{font-size:18px;letter-spacing:-.03em;font-weight:600}
+h1 em,h2 em{font-size:1.1em}
+.eyebrow{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:14px}
+.sub{color:var(--body);max-width:56ch;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;font:600 14px Geist,sans-serif;letter-spacing:-.01em;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn-main{color:#fff;border-color:#0757a8;background:linear-gradient(135deg,#0a66c2 20%,#0e9fd0);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.2),0 1px 2px rgba(11,26,46,.2),0 8px 16px -8px rgba(10,102,194,.6)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:#f7f9fcf2;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;height:62px}
+.logo{font:600 19px Fraunces,serif;color:var(--blue)}
+header nav{display:flex;gap:22px;margin:0 auto;color:var(--body);font-size:14px}
+header .btn{min-height:38px;padding:0 16px}
+.signin{color:var(--body);font-size:14px}
+/* grid backdrop */
+.gridbg{position:relative;isolation:isolate}
+.gridbg::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,102,194,.075) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(rgba(10,102,194,.075) 1px,transparent 1px) 0 0/56px 56px;-webkit-mask-image:radial-gradient(70% 65% at 50% 30%,#000 30%,transparent 78%);mask-image:radial-gradient(70% 65% at 50% 30%,#000 30%,transparent 78%)}
+.gridbg::after{content:"";position:absolute;z-index:-2;left:50%;top:0;width:min(900px,100%);height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(19,191,213,.13),transparent)}
+.hero{text-align:center;padding:68px 0 84px}
+.kicker{display:block;font-size:13px;font-weight:600;color:var(--blue);letter-spacing:0;margin-bottom:18px}
+.hero h1 .j{position:relative;display:inline-block;isolation:isolate;font-family:Fraunces,serif;font-size:1.22em;line-height:.8;margin-right:.01em;background:radial-gradient(ellipse at 30% 15%,rgba(255,255,255,.4) 0 5%,rgba(113,239,255,.25) 8% 14%,transparent 24%),linear-gradient(135deg,#1118e8,#293bff 24%,#075ff0 45%,#079ff5 70%,#24f1df);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 -2px 0 #f6ffff) drop-shadow(0 2px 0 rgba(10,16,118,.95)) drop-shadow(0 8px 10px rgba(10,60,190,.3))}
+.hero h1 .j::after{content:"J";position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.4px rgba(230,254,255,.85);transform:translate(-.018em,-.024em)}
+.hero>.wrap>.sub{margin:18px auto 0}
+.start{max-width:696px;margin:40px auto 0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;text-align:left;box-shadow:0 30px 60px -30px rgba(10,44,77,.25)}
+.q{display:flex;align-items:center;gap:10px;font-weight:500;margin-bottom:12px}
+.n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--deep);color:#8ef0fb;font-size:11px;font-weight:700;flex:none}
+input{width:100%;min-height:46px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 20px;font:15px Geist,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 22px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;color:var(--body)}
+.go{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px 18px;flex-wrap:wrap}
+.go a:first-child{color:var(--blue);font-weight:600;font-size:13px}
+.fine{margin-top:20px;font-size:13px;color:var(--body)}
+.fine a{color:var(--blue);font-weight:600;margin-left:6px}
+section.block{padding:88px 0;border-top:1px solid var(--line)}
+.white{background:#fff}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.feat{border:1px solid var(--line);border-radius:22px;background:var(--bg);padding:22px;display:flex;flex-direction:column}
+.shot{background:#fff;border:1px solid var(--line);border-radius:16px;height:150px;padding:16px;margin-bottom:22px;font-size:12.5px;box-shadow:0 14px 28px -22px rgba(10,44,77,.4)}
+.feat p{color:var(--body);font-size:14px;margin:8px 0 18px}
+.feat a{margin-top:auto;font-size:13px;font-weight:600;color:var(--blue)}
+.score{display:flex;gap:16px;align-items:center;height:100%}
+.ring{width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--blue) 0 69%,var(--line) 0);display:grid;place-items:center;flex:none}
+.ring b{width:68px;height:68px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;background:var(--soft);color:var(--deep)}
+.tag.w{background:#fbefd9;color:var(--amber)}.tag.g{background:#e6f5ee;color:var(--green)}
+.ba{border-radius:10px;padding:8px 11px;margin-bottom:8px;border:1px solid var(--line)}
+.ba small{display:block;font-weight:700;font-size:12px;color:var(--body)}
+.ba.new{border-color:#bfe6d6;background:#f2fbf7}.ba.new small{color:var(--green)}
+.flags{display:flex;flex-wrap:wrap;gap:7px;align-content:center;height:100%}
+/* dark band */
+.dark{background:var(--night);color:#fff;border:0!important}
+.dark em,.dark .eyebrow{color:#5fe0f0}
+.dark h2{max-width:19ch}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:56px}
+.step{border-top:1px solid #ffffff2b;padding-top:24px;position:relative}
+.step .n{position:absolute;top:-12px;left:0;background:#fff;color:var(--deep)}
+.step:first-child .n{background:#5fe0f0}
+.step p{color:#b3c4da;font-size:14px;margin-top:10px}
+.promise{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:26px;align-items:center;margin-top:52px;border:1px solid #ffffff24;border-radius:20px;padding:22px 26px;font-size:13px;color:#cbd9ea}
+.promise .btn{background:#5fe0f0;border-color:#5fe0f0;color:var(--night)}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;background:#fff;margin-top:36px}
+.nums div{padding:22px 24px;border-left:1px solid var(--line)}.nums div:first-child{border:0}
+.nums b{display:block;font-size:32px;letter-spacing:-.04em}.nums span{font-size:13px;color:var(--body)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0}
+.tools a{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px}
+.tools b{display:block;font-size:14px}.tools span{font-size:13px;color:var(--body)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 30px 60px -30px rgba(10,44,77,.3)}
+.panel header,.row{display:flex;justify-content:space-between;align-items:center}
+.panel .ph{display:flex;justify-content:space-between;font-size:12.5px;color:var(--body);padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.row{font-size:13.5px;margin-top:12px}
+.bar{height:5px;border-radius:9px;background:var(--line);margin-top:6px}.bar i{display:block;height:100%;border-radius:9px;background:var(--blue)}
+/* pricing */
+.center{text-align:center}.center .sub{margin:14px auto 0}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:22px;padding:26px;background:#fff;display:flex;flex-direction:column}
+.plan .price{font-size:40px;font-weight:600;letter-spacing:-.04em}.plan .price small{font-size:13px;color:var(--body);letter-spacing:0;font-weight:400}
+.plan ul{list-style:none;margin:16px 0 24px;font-size:13.5px}
+.plan li{padding:10px 0;border-top:1px solid var(--line)}
+.plan .btn{margin-top:auto}
+.plan.hot{background:var(--deep);color:#fff;border-color:var(--deep)}
+.plan.hot li{border-color:#ffffff26}.plan.hot .price small,.plan.hot p{color:#c3d8f0}
+.plan.hot .btn{background:#5fe0f0;border-color:#5fe0f0;color:var(--night)}
+table{width:100%;border-collapse:collapse;margin-top:36px;background:#fff;border:1px solid var(--line);font-size:13.5px}
+td,th{text-align:left;padding:16px 18px;border-top:1px solid var(--line);vertical-align:top;color:var(--body)}
+th{color:var(--ink);font-size:13px}td:first-child{color:var(--ink);font-weight:600;width:24%}td:last-child{background:var(--soft);color:var(--ink)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:500;font-size:16px;cursor:pointer}
+summary::after{content:"+";color:var(--blue)}details[open] summary::after{content:"-"}
+details p{color:var(--body);padding:0 0 20px;max-width:68ch}
+.narrow{max-width:760px}
+.list a{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list a::after{content:"→";color:var(--blue)}
+.cta{background:var(--deep);color:#fff;border-radius:24px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta em{color:#5fe0f0}.cta .btn{background:#fff;border-color:#fff;color:var(--deep)}
+footer{padding:56px 0;color:var(--body);font-size:13.5px}
+.cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;margin-top:44px}
+.cols a{display:block;padding:5px 0}.cols b{color:var(--ink);display:block;margin-bottom:6px}
+/* scrolling panel */
+.rail{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:10;background:#fff;border:1px solid #bfe9f1;border-radius:14px;padding:8px;display:grid;gap:6px;box-shadow:0 16px 34px -20px rgba(10,44,77,.35);transition:opacity .2s,transform .2s}
+.rail a{display:flex;align-items:center;gap:10px;height:34px;min-width:34px;padding:0 9px;border-radius:9px;border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--deep)}
+.rail a span{display:none;font-weight:500;white-space:nowrap}
+.rail:hover a span,.rail a:focus-visible span{display:inline}
+.rail a.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,#0a66c2,#13bfd5)}
+@media(max-width:1180px){.rail{display:none}}
+@media(max-width:860px){header nav{display:none}header .signin{margin-left:auto}.three,.steps,.plans,.two,.cols{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.nums div:nth-child(3){border-left:0}.promise{grid-template-columns:1fr}.tools{grid-template-columns:1fr}table{font-size:12.5px}td,th{padding:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#">LinkedInGenAI</a>
+  <nav><a href="#get">Product</a><a href="#tools">Tools</a><a href="#">Templates</a><a href="#price">Pricing</a><a href="#">How it works</a><a href="#">Evaluation</a></nav>
+  <a class="signin" href="#">Sign in</a><a class="btn btn-main" href="#">Write a job post →</a>
+</div></header>
+
+<nav class="rail" aria-label="Page sections">
+  <a href="#top" class="on">01 <span>Start</span></a><a href="#get">02 <span>What you get</span></a><a href="#how">03 <span>How it works</span></a><a href="#tools">04 <span>Tools</span></a><a href="#price">05 <span>Pricing</span></a><a href="#faq">06 <span>Questions</span></a><a href="#authors">07 <span>Authors</span></a>
+</nav>
+
+<section class="gridbg hero" id="top"><div class="wrap">
+  <h1><span class="kicker">LinkedIn job description generator</span><span class="j">J</span>ob posts, written <em>in minutes.</em></h1>
+  <p class="sub">Answer a few questions, get a LinkedIn-ready draft, then see exactly what to fix before you post.</p>
+  <form class="start" onsubmit="return false">
+    <p class="q"><span class="n">1</span>What role are you hiring for?</p>
+    <input placeholder="e.g. Senior Data Analyst" aria-label="Role title">
+    <div class="chips"><span>Data Analyst</span><span>Software Engineer</span><span>Product Manager</span><span>Marketing Manager</span></div>
+    <p class="q"><span class="n">2</span>Answer a few questions about the work</p>
+    <div class="go"><a href="#">Have an old job description? Upload it</a><button class="btn btn-main">Write my job post</button></div>
+  </form>
+  <p class="fine">Free to write · No sign-up · Copy or export to Word <a href="#get">See an example</a></p>
+</div></section>
+
+<section class="block white" id="get"><div class="wrap">
+  <p class="eyebrow">What you get, free</p>
+  <h2>A full draft, <em>then the fixes.</em></h2>
+  <div class="three">
+    <div class="feat"><div class="shot"><div class="score"><div class="ring"><b>69</b></div><div><span class="tag w">3 to look at</span><p style="margin:6px 0 0;font-size:12.5px">Example draft score</p></div></div></div><h3>Your quality score</h3><p>Plain rules, same result every time.</p><a href="#">Write a draft →</a></div>
+    <div class="feat"><div class="shot"><div class="ba"><small>Now</small>"We need a rockstar to dominate."</div><div class="ba new"><small>Change to</small>"We need a skilled analyst."</div></div><h3>Wording fixes, with reasons</h3><p>Hype and gender-coded words, flagged and explained.</p><a href="#">Try the bias checker →</a></div>
+    <div class="feat"><div class="shot"><div class="flags"><span class="tag g">Duties listed</span><span class="tag g">Skills listed</span><span class="tag w">No pay range</span><span class="tag w">No "Why join us"</span><span class="tag">EEO statement</span></div></div><h3>What is still missing</h3><p>Kept in view until you deal with it.</p><a href="#">See the checks →</a></div>
+  </div>
+</div></section>
+
+<section class="block dark" id="how"><div class="wrap">
+  <p class="eyebrow">How it works</p>
+  <h2>A rushed post costs you applicants. <em>Often you never learn why.</em></h2>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><h3>Brief the role</h3><p>Answer focused questions, or upload an old job description to fill them in.</p></div>
+    <div class="step"><span class="n">2</span><h3>Get the draft</h3><p>Watch it arrive section by section. Pay is printed from the numbers you type.</p></div>
+    <div class="step"><span class="n">3</span><h3>Fix, copy, export</h3><p>Refine in your own words, then copy to LinkedIn or download as Word.</p></div>
+  </div>
+  <div class="promise"><a class="btn" href="#">Write a job post</a><span>The AI is told to use only what you provide.</span><span>Requirements not in your answers get a verify mark.</span><span>It never writes pay numbers.</span></div>
+</div></section>
+
+<section class="block gridbg"><div class="wrap">
+  <p class="eyebrow">Measured, not claimed</p>
+  <h2>Tested on real prompts, <em>numbers shown.</em></h2>
+  <div class="nums"><div><b>18</b><span>models tried</span></div><div><b>2.0 s</b><span>median time per call, main model</span></div><div><b>$0.31</b><span>per thousand calls, list price</span></div><div><b>19 / 24</b><span>drafts with every core section</span></div></div>
+  <p class="fine"><a href="#" style="margin:0">See the whole test →</a></p>
+</div></section>
+
+<section class="block white" id="tools"><div class="wrap two">
+  <div>
+    <p class="eyebrow">Free tools</p>
+    <h2>Check the post <em>before you publish.</em></h2>
+    <div class="tools">
+      <a href="#"><b>Bias checker</b><span>Runs in your browser</span></a><a href="#"><b>Pay transparency</b><span>Rules by location</span></a>
+      <a href="#"><b>Interview kit</b><span>Questions and scoring sheet</span></a><a href="#"><b>Resume job match</b><span>Your text is not saved</span></a>
+    </div>
+    <a class="btn btn-main" href="#">See all tools</a>
+  </div>
+  <div class="panel">
+    <div class="ph"><span>Quality report</span><span class="tag">Example</span></div>
+    <div class="score"><div class="ring"><b>69</b></div><div><span class="tag w">3 to look at</span><h3 style="margin-top:6px">Senior Data Analyst</h3></div></div>
+    <div class="row"><span>Inclusive wording</span><b>2 flags</b></div><div class="bar"><i style="width:60%"></i></div>
+    <div class="row"><span>Core sections</span><b>5 of 6</b></div><div class="bar"><i style="width:83%"></i></div>
+    <div class="row"><span>Reading level</span><b>Good</b></div><div class="bar"><i style="width:90%"></i></div>
+    <div class="row"><span>Pay range</span><b>Missing</b></div><div class="bar"><i style="width:4%"></i></div>
+  </div>
+</div></section>
+
+<section class="block" id="price"><div class="wrap">
+  <div class="center"><h2>Free to write. <em>Pay only to refine.</em></h2><p class="sub">No subscription. One refine uses one credit.</p></div>
+  <div class="plans">
+    <div class="plan"><h3>No account</h3><p class="price">$0</p><ul><li>Full job description</li><li>Upload your old one</li><li>Copy and Word export</li><li>Daily limit for guests</li></ul><a class="btn" href="#">Start writing</a></div>
+    <div class="plan"><h3>Free account</h3><p class="price">$0</p><ul><li>Everything without an account</li><li>20 free refine credits</li><li>Type your own change requests</li><li>A failed refine returns the credit</li></ul><a class="btn" href="#">Sign up</a></div>
+    <div class="plan hot"><h3>More credits</h3><p class="price">$5 <small>one time, 20 refines</small></p><ul><li>$10 gives 40 refines</li><li>$20 gives 80 refines</li><li>No subscription</li><li>A failed refine returns the credit</li></ul><a class="btn" href="#">Sign in to buy</a></div>
+  </div>
+</div></section>
+
+<section class="block white"><div class="wrap">
+  <p class="eyebrow">Why not just a chatbot?</p>
+  <h2>Chatbots write well. <em>Hiring needs checks.</em></h2>
+  <table><tr><th></th><th>A general chatbot</th><th>LinkedInGenAI</th></tr>
+  <tr><td>Starting out</td><td>You write the prompt</td><td>Focused questions, or upload a file</td></tr>
+  <tr><td>Pay range</td><td>Comes from the model's text</td><td>Printed from the numbers you type</td></tr>
+  <tr><td>Wording</td><td>Checked if you ask</td><td>Same rule check on every draft</td></tr>
+  <tr><td>Handover</td><td>Copy and format yourself</td><td>Copy to LinkedIn or download Word</td></tr></table>
+</div></section>
+
+<section class="block" id="faq"><div class="wrap narrow">
+  <h2 style="margin-bottom:24px">Questions, <em>answered.</em></h2>
+  <details open><summary>What is the LinkedIn Job Description Generator &amp; JD Writer?</summary><p>An AI writer for recruiters, hiring managers and founders. It turns short notes into a clean, LinkedIn-ready job description.</p></details>
+  <details><summary>How do you keep the draft accurate?</summary><p>The AI is told to use only what you provide.</p></details>
+  <details><summary>Can I export to Word or Google Docs?</summary><p>Yes, as a .docx file.</p></details>
+  <details><summary>Can I refine the generated draft?</summary><p>Yes, with your own instructions.</p></details>
+</div></section>
+
+<section class="block white"><div class="wrap two" style="align-items:start">
+  <div class="list"><h3>Templates</h3><a href="#">Software Engineer JD</a><a href="#">Product Manager JD</a><a href="#">Data Scientist JD</a><a href="#">Marketing Manager JD</a></div>
+  <div class="list"><h3>Guides</h3><a href="#">How to write a job description</a><a href="#">ChatGPT vs job description generator</a><a href="#">How it works</a><a href="#">Model evaluation</a></div>
+</div></section>
+
+<section class="block" id="authors"><div class="wrap"><h2>Authors</h2><p class="sub" style="margin-top:12px">The two author cards from the current site go here, with photos and donation codes.</p></div></section>
+
+<footer class="white"><div class="wrap">
+  <div class="cta"><h2>Your next hire <em>starts here.</em></h2><a class="btn" href="#">Write a job post free</a></div>
+  <div class="cols"><div><a class="logo" href="#">LinkedInGenAI</a><p>Not affiliated with LinkedIn Corporation.</p></div><div><b>Product</b><a>Generator</a><a>Templates</a><a>All tools</a></div><div><b>Resources</b><a>How it works</a><a>Evaluation</a><a>Authors</a></div></div>
+</div></footer>
+
+<script>
+const links=[...document.querySelectorAll('.rail a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.hash);s&&io.observe(s)});
+</script>
+</body>
+</html>
