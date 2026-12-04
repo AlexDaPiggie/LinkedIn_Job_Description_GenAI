@@ -2,7 +2,7 @@
 
 Date: 2026-12-03
 Status: waiting for approval
-Mock-ups in `2026-12-03-blue-landing/`: `landing.html` (approved) and `p-tools`, `p-tool`, `p-eval`, `p-how`, `p-templates`, `p-template` (new, waiting). Inner mock-ups are built by `build_pages.py` from the real page content and scripts; landing sample text and scores are made up. Ninth version. Owner feedback applied: motion and detail added; number panel kept to the generator only; original glass J restored; calmer hero wash; hero tag removed; muted deep blue; solid logo tile; live example rebuilt; logo, authors and closing area filled out.
+Mock-ups in `2026-12-03-blue-landing/`: `landing.html` (now holds How it works and Evaluation, with `show.css` and `show.js`) and `p-tools`, `p-tool`, `p-templates`, `p-template`. Run `build_pages.py` first; it copies the player files and test numbers into `_src/`. Sample draft text and scores are made up; the test numbers are real. Tenth version.
 
 ## 1. Intent
 
@@ -10,7 +10,8 @@ Mock-ups in `2026-12-03-blue-landing/`: `landing.html` (approved) and `p-tools`,
 - Add a landing page that uses the design language of linkedinrank.com: calm background with a grid, large tight headlines, pill buttons, small product pictures and diagrams.
 - Why: the owner likes how that site does background, buttons, type, images and diagrams.
 - Keep the trademarks: blue theme, the original glass "J", and the scrolling number panel on the generator.
-- Bring the other pages up to the same level, referencing linkedinrank.com/tools and its tool, pricing, method and guide pages. Keep the animated players on Evaluation and How it works.
+- Bring the other pages up to the same level, referencing linkedinrank.com/tools and its tool, pricing and guide pages.
+- How it works and Evaluation move onto the landing page. Show, don't tell: pictures and diagrams instead of text blocks. Keep both animated players, the five-step line, the stat cards and the speed chart.
 
 ## 2. Goals, non-goals, anti-goals
 
@@ -18,11 +19,11 @@ Goals
 - New landing page at `/`. Generator moves to `/write/` and works as it does today.
 - Name stays LinkedInGenAI.
 - Every other page gets the new look (section 8). Tools keep working as they do today.
-- Both animated players stay, with the same story, chapters and length.
+- Both animated players stay on the landing page, with the same story, chapters and length.
 - The three tools never launched (pay transparency checker, headline and About writer, interview kit) ship too.
 
 Non-goals
-- Rewriting page copy, tool logic or player scripts.
+- Rewriting tool logic or the player story. Copy changes only on the parts moved to the landing page.
 - New features, server changes, framework, build step, dark mode.
 
 Anti-goals
@@ -83,6 +84,8 @@ Window bar with address and status, "Example" tags, score rings with rounded end
 
 | Where | What moves |
 |---|---|
+| How it works | line fills step by step, each picture appears as its number lights |
+| Limits and evaluation | pay marker travels around the AI, rings draw, stat graphics grow, chart dots pop in |
 | Hero | staged entrance, role name types itself, two small cards float beside the form (wide screens) |
 | Live example | loops Brief, Draft, Check, Fix, Publish: a pointer types the brief, the draft writes in, a scan line flags words, fix pop-ups are applied, the score climbs 48 to 96 with bars and a small burst, then a Word file and a "copied" note; step buttons jump; pauses off screen; narrow screens show the draft and score only |
 | What you get | rings draw, "before" line is struck out, chips pop in |
@@ -96,21 +99,24 @@ With reduced motion on, everything shows its final state and nothing moves. With
 
 ## 6. Landing page
 
-1. Header: wordmark, Tools, Templates, Pricing, How it works, Evaluation, Sign in, "Write a job post"
+1. Header: wordmark, Tools, Templates, Pricing, How it works (`#how`), Evaluation (`#eval`), Sign in, "Write a job post"
 2. Hero: headline "**J**ob posts for *[role]* hires." with hidden "LinkedIn job description generator" text in the `h1` and the same words visible in the line below; role box with example roles; switch between "Answer questions" and "Upload old one"
 3. What you get: three cards with pictures
-4. Live example: a draft in a browser window gets checked and fixed
-5. Night band: how it works in three steps, then three promises
-6. Test numbers
-7. Free tools with an example panel per tool
-8. Pricing: no account, free account (20 credits), paid ($5 = 20, $10 = 40, $20 = 80)
-9. Comparison with a general chatbot
-10. Questions and answers
-11. Guide: the current home page search text, sliding template cards and guide links
-12. Authors (`/#authors`): photo, role, skills, links, donation code and caption for each
-13. Closing box with a role field and example roles, then a footer with logo and four link columns
+4. Live example: a draft in a browser window gets checked and fixed. Its timeline is a quiet row of pills, so the numbered line belongs to How it works
+5. How it works: five-step line (answers, AI draft, complete check, wording check, edit and export) with a picture of each step, then the "How the generator works" player
+6. Night band, "Three things it will not do", each drawn: pay goes around the AI; two identical scores; a price list with one paid line
+7. Evaluation: headline and run count; model in use with four stat cards, each with a small graphic; the "How we picked the AI model" player; quality against speed chart (hover or focus a dot for numbers, dashed line for the best quality at each speed, shaded fast-and-good corner); test method as four pictures; full table behind a toggle; one line on limits
+8. Free tools with an example panel per tool
+9. Pricing: no account, free account (20 credits), paid ($5 = 20, $10 = 40, $20 = 80)
+10. Comparison with a general chatbot
+11. Questions and answers
+12. Guide: the current home page search text, sliding template cards and guide links
+13. Authors (`/#authors`): photo, role, skills, links, donation code and caption for each
+14. Closing box with a role field and example roles, then a footer with logo and four link columns
 
 No number panel on this page.
+
+Dropped from the old How it works page: the five-step text list, technical steps, design choices, money and safety, stack. The player covers the system and credits. The old three-step band and four test numbers on the landing mock are replaced by 5 to 7.
 
 Behaviour
 - Role boxes (hero and closing) and example roles lead to `/write/?role=...`. Empty box opens `/write/`.
@@ -119,6 +125,8 @@ Behaviour
 - Every claim is checked against the code before release; a false one is changed or removed. Verified text from the Xavier landing page is the source where possible.
 - All headings, search text and FAQ data now on `/` stay on `/`. FAQ wording is the current full wording.
 - The authors cards, including photos and donation codes, load from `data/authors.json`.
+- Test numbers, chart and table load from `/api/eval-summary`, as the Evaluation page does today. If it fails, the section says so; the players still work.
+- Two players on one page: each player script takes its own element, not a shared id.
 
 ## 7. Generator page `/write/`
 
@@ -138,20 +146,20 @@ From the reference: breadcrumb, headline with italic accent, search and category
 | Tools hub | `/tools/` | search, filter chips, three groups with counts, picture cards, five-step "blank page to interview" strip | `p-tools` |
 | Tool | bias checker, pay checker, headline writer, interview kit, resume match, post writer | pills (free, where it runs, account), working form in a raised card, privacy line, "free here / in the generator" box, reading column with side column, questions | `p-tool` (bias checker) |
 | Resume builder | `/resume-builder/` | same head, then today's two panes (form, live preview) in the new cards. No mock-up | - |
-| Evaluation | `eval.html` | numbers for the model in use, animated player, chart, method rows, full table, closing button | `p-eval` |
-| How it works | `architecture.html` | three promises, five-step line, animated player, all current sections, closing button | `p-how` |
 | Templates hub | `/templates/` | search, category chips, role cards with a pay-range bar | `p-templates` |
 | Template | nine role pages | document card with copy button, side column with facts, skills and "customise" | `p-template` |
 | Reading | guide, comparison, writer and free-generator pages | the tool page's lower part: breadcrumb, head, reading column, side column. No mock-up | - |
 
-- Glass J: stays on headlines that start with J. The glass "H" on Evaluation and How it works is dropped; it reads as a blur at this style. (My call.)
-- Players: same engine and scripts; recoloured to the new blue.
+- Glass J: stays on headlines that start with J.
+- Players: same engine and story; recoloured, with a title bar and a chapter strip.
 - Pay-range bars are drawn from the pay text already on each template.
 
 ## 9. Old links
 
 | Old link | Result |
 |---|---|
+| `/eval.html` | forwards to `/#eval` |
+| `/architecture.html` | forwards to `/#how` |
 | `/?role=X` | forwards to `/write/?role=X` |
 | `/?session_id=X` | forwards to `/write/?session_id=X` |
 | `/?signin=1`, `/#generator` | forwards to `/write/`, sign-in opens for the first |
@@ -164,6 +172,7 @@ Links inside the site that mean "generate" point to `/write/`. New payments retu
 - Text contrast 4.5:1 or better, text 12px or larger, tap targets 44px, visible keyboard focus, motion off for reduced motion, no sideways scroll at 375px.
 - Existing tests pass: `node --test tests/js/*.test.js`, `python -m pytest -q`.
 - New tests: old links forward, local links resolve, `/write/` has every element the scripts ask for, home headings and structured data still on `/`.
+- `eval.html` and `architecture.html` leave the sitemap.
 - By hand: generate, refine, copy, Word export, upload, sign in, test payment, each free tool once, both players start and jump between chapters.
 - Screenshots at 375, 768 and 1280px.
 
@@ -175,7 +184,8 @@ Links inside the site that mean "generate" point to `/write/`. New payments retu
 
 ## 12. Risks
 
-- Search ranking may dip for some weeks because the generator leaves `/`.
+- Search ranking may dip for some weeks because the generator leaves `/`, and two pages fold into it.
+- The landing page gets long and heavier; players and test numbers load only when near the screen.
 - Restyling about 25 pages at once: old and new style names can clash (it happened in the mock-ups). Pages are checked one by one.
 - The players keep their own fonts and layout; only their colours change. On phones their drawing is small, as today; full screen is the way to read it.
 

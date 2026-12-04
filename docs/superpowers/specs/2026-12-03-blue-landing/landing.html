@@ -421,6 +421,8 @@ footer{padding:72px 0 36px;color:var(--body);font-size:13.5px;border-top:1px sol
 @media(max-width:560px){.tools{grid-template-columns:1fr}.signin{display:none}header.top .btn{margin-left:auto}header.top .btn .arr{display:none}.tbl{overflow-x:auto}table{min-width:560px}.url{display:none}.doc,.side{padding:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv .up1,.js .rv .flags .chipo,.js .ln,.js .log li{clip-path:none!important;opacity:1!important;transform:none!important;scale:1!important}.cell{display:none}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_src/explainer.css"><link rel="stylesheet" href="show.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -432,7 +434,7 @@ footer{padding:72px 0 36px;color:var(--body);font-size:13.5px;border-top:1px sol
 
 <header class="top" id="hd"><div class="wrap">
   <a class="logo" href="#top"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a>
-  <nav aria-label="Main"><a href="p-tools.html">Tools</a><a href="p-templates.html">Templates</a><a href="#price">Pricing</a><a href="p-how.html">How it works</a><a href="p-eval.html">Evaluation</a></nav>
+  <nav aria-label="Main"><a href="p-tools.html">Tools</a><a href="p-templates.html">Templates</a><a href="#price">Pricing</a><a href="#how">How it works</a><a href="#eval">Evaluation</a></nav>
   <a class="signin" href="#">Sign in</a><a class="btn btn-main" href="#top">Write a job post <span class="arr">→</span></a>
 </div></header>
 
@@ -466,7 +468,7 @@ footer{padding:72px 0 36px;color:var(--body);font-size:13.5px;border-top:1px sol
     <div class="feat up1" style="--d:.2s"><div class="shot"><div class="ba"><div class="old"><small>Now</small><span>We need a rockstar to dominate our backlog.</span></div><div class="new"><small>Change to</small>We need a skilled analyst to clear our backlog.</div></div></div><h3>Wording fixes, with reasons</h3><p>Hype and gender-coded words, flagged and explained.</p><a class="link" href="#">Try the bias checker <span class="arr">→</span></a></div>
     <div class="feat up1" style="--d:.3s"><div class="shot top"><div class="flags"><span class="chipo miss" style="--d:.5s">Pay range</span><span class="chipo miss" style="--d:.6s">Why join us</span><span class="chipo miss" style="--d:.7s">Benefits</span><span class="chipo have" style="--d:.8s"><svg width="11" height="11"><use href="#ck"/></svg>About the role</span><span class="chipo have" style="--d:.9s"><svg width="11" height="11"><use href="#ck"/></svg>Duties</span><span class="chipo have" style="--d:1s"><svg width="11" height="11"><use href="#ck"/></svg>Skills</span><span class="chipo have" style="--d:1.1s"><svg width="11" height="11"><use href="#ck"/></svg>EEO statement</span></div></div><h3>The sections you are missing</h3><p>What a full post has, and what yours already covers.</p><a class="link" href="#">See the checks <span class="arr">→</span></a></div>
   </div>
-  <p class="under-note up1" style="--d:.4s">Writing a draft costs nothing. <a href="#">How the checks work</a>.</p>
+  <p class="under-note up1" style="--d:.4s">Writing a draft costs nothing. <a href="#how">How the checks work</a>.</p>
 </div></section>
 
 <section class="block gridbg rv" id="demo"><div class="wrap center">
@@ -522,28 +524,120 @@ footer{padding:72px 0 36px;color:var(--body);font-size:13.5px;border-top:1px sol
   </div>
 </div></section>
 
-<section class="block dark rv" id="how"><div class="wrap">
-  <p class="eyebrow up1">How it works</p>
-  <h2 class="up1" style="--d:.05s">A rushed post costs you applicants.<br><em>You rarely find out why.</em></h2>
-  <div class="steps">
-    <div class="rule"><i></i></div>
-    <div class="step up1" style="--d:.2s"><span class="n" style="--d:.3s">1</span><h3>Brief the role</h3><p>Answer focused questions, or upload an old job description to fill them in.</p><div class="gl"><div class="inp">Role title: Data Analyst<svg width="13" height="13"><use href="#ck"/></svg></div><div class="inp">Responsibilities<svg width="13" height="13"><use href="#ck"/></svg></div><div class="inp">Requirements<svg width="13" height="13"><use href="#ck"/></svg></div><div class="inp" style="opacity:.55;margin:0">Benefits (optional)<svg width="13" height="13"><use href="#pl"/></svg></div></div></div>
-    <div class="step up1" style="--d:.35s"><span class="n" style="--d:.9s">2</span><h3>Get the draft</h3><p>It arrives section by section. Pay is printed from the numbers you type.</p><div class="gl stream"><b>About the role</b><i style="--w:96%;--d:0s"></i><i style="--w:84%;--d:.25s"></i><i style="--w:90%;--d:.5s"></i><i style="--w:62%;--d:.75s"></i><i style="--w:78%;--d:1s"></i><b style="display:block;margin-top:16px">Responsibilities</b><i style="--w:88%;--d:1.25s"></i><i style="--w:70%;--d:1.5s"></i></div></div>
-    <div class="step up1" style="--d:.5s"><span class="n" style="--d:1.6s">3</span><h3>Fix, copy, export</h3><p>Refine in your own words, then copy to LinkedIn or download as Word.</p><div class="gl"><div class="file"><span class="ico"><svg width="16" height="16"><use href="#fl"/></svg></span><div><b>job-post.docx</b><small>Opens in Word or Docs</small></div></div><div class="file"><span class="ico"><svg width="16" height="16"><use href="#ck"/></svg></span><div><b>Copy text</b><small>Paste into LinkedIn</small></div></div><div class="inp" style="margin:0">"Make it friendlier"<span class="tag">1 credit</span></div></div></div>
-  </div>
-  <div class="promise up1" style="--d:.6s"><a class="btn btn-aqua" href="#top">Write a job post <span class="arr">→</span></a><span><svg width="14" height="14"><use href="#ck"/></svg>The AI is told to use only what you provide.</span><span><svg width="14" height="14"><use href="#ck"/></svg>Requirements not in your answers get a verify mark.</span><span><svg width="14" height="14"><use href="#ck"/></svg>It never writes pay numbers.</span></div>
+<section class="block white" id="how"><div class="wrap">
+  <div class="center rv"><p class="eyebrow up1">How it works</p><h2 class="up1" style="--d:.05s">There is AI inside, <em>but the steps are simple.</em></h2><p class="sub up1" style="--d:.1s">One job as the example: a Data Analyst at Acme.</p></div>
+  <ol class="flow5 rv"><li style="--i:0"><span class="fn">1</span><h3>Your answers</h3><small>you</small><div class="fp" aria-hidden="true"><div class="p-in"><span>Acme</span><span>Data Analyst</span><span>$80,000 - $100,000</span></div></div></li><li style="--i:1" class="ai"><span class="fn">2</span><h3>AI draft</h3><small>the only AI step</small><div class="fp" aria-hidden="true"><div class="p-draft"><b>About the role</b><i style="--w:94%"></i><i style="--w:80%"></i><i style="--w:88%"></i><b>Requirements</b><i style="--w:72%"></i><i style="--w:58%"></i></div></div></li><li style="--i:2"><span class="fn">3</span><h3>Complete check</h3><small>code</small><div class="fp" aria-hidden="true"><ul class="p-list"><li>Summary<em><svg width="11" height="11"><use href="#ck"/></svg></em></li><li>Duties<em><svg width="11" height="11"><use href="#ck"/></svg></em></li><li class="retry">Requirements<em>retry</em></li></ul></div></li><li style="--i:3"><span class="fn">4</span><h3>Wording check</h3><small>plain rules</small><div class="fp" aria-hidden="true"><div class="p-words"><span><s>rockstar</s><small>hype</small></span><span><s>ninja</s><small>hype</small></span><span><s>digital native</s><small>age-coded</small></span></div></div></li><li style="--i:4"><span class="fn">5</span><h3>Edit and export</h3><small>you</small><div class="fp" aria-hidden="true"><div class="p-out"><span class="ghost">"More casual"</span><span>Copy for LinkedIn</span><span>Download Word</span></div></div></li></ol>
+  <div class="rv"><div class="up1"><figure class="explainer" aria-label="Animated explainer: how the generator works"><div class="vbar"><i></i><i></i><i></i><b>How the generator works</b><span class="tag plain">3:19, animated</span></div>
+          <div class="ex-stage">
+            <svg id="exSvgHow" viewBox="0 0 1280 720" role="img" aria-label="Animated diagram of the system: browser, FastAPI server, OpenRouter models, checks, Supabase database and Stripe payments"></svg>
+            <button type="button" class="ex-big-play" aria-label="Play the animated tour">
+              <span class="ex-big-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+              <span class="ex-big-label">Watch the 3 minute tour</span>
+            </button>
+          </div>
+          <p class="ex-caption">Press play to watch one job go through the system.</p>
+          <div class="ex-controls">
+            <button type="button" class="ex-btn ex-play" aria-label="Play">
+              <svg class="ex-icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              <svg class="ex-icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+            </button>
+            <div class="ex-track">
+              <input type="range" class="ex-seek" min="0" max="1990" step="1" value="0" aria-label="Seek" />
+              <div class="ex-ticks" aria-hidden="true"></div>
+            </div>
+            <span class="ex-time">0:00 / 3:19</span>
+            <button type="button" class="ex-btn ex-speed" aria-label="Playback speed">1x</button>
+            <button type="button" class="ex-btn ex-fs" aria-label="Full screen">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+          <ol class="ex-chapters" aria-label="Chapters"></ol>
+        </figure></div></div>
 </div></section>
 
-<section class="block gridbg rv" id="proof"><div class="wrap">
-  <p class="eyebrow up1">Measured, not claimed</p>
-  <h2 class="up1" style="--d:.05s">Tested on real prompts, <em>numbers shown.</em></h2>
-  <div class="nums up1" style="--d:.12s">
-    <div class="num"><b data-count="18">18</b><span>models tried on the real prompts</span><div class="units" data-n="18" data-hi="18"></div><p class="axis"><span>One square per model</span></p></div>
-    <div class="num"><b><i data-count="2.0" data-dec="1">2.0</i> s</b><span>median time per call, main model</span><div class="meter"><i style="--w:40%"></i></div><p class="axis"><span>0 s</span><span>5 s</span></p></div>
-    <div class="num"><b>$<i data-count="0.31" data-dec="2">0.31</i></b><span>per thousand calls, at list price</span><div class="sum"><p><span>1 call</span><b>$0.00031</b></p><p><span>1,000 calls</span><b>$0.31</b></p></div></div>
-    <div class="num"><b><i data-count="19">19</i> / 24</b><span>drafts with every core section</span><div class="units wide" data-n="24" data-hi="19"></div><p class="axis"><span>19 complete</span><span>5 not</span></p></div>
+<section class="block dark rv" id="limits"><div class="wrap">
+  <div class="center"><h2 class="up1">Three things it <em>will not do.</em></h2></div>
+  <div class="limits">
+    <article class="lim up1" style="--d:.1s"><div class="pic"><svg viewBox="0 0 320 168" role="img" aria-label="Your pay range skips the AI and is added to the post by code">
+<rect class="bx" x="6" y="22" width="84" height="46" rx="12"/><text x="48" y="50">You type</text>
+<rect class="bx ai" x="119" y="22" width="82" height="46" rx="12"/><text x="160" y="50">AI draft</text>
+<rect class="bx" x="230" y="22" width="84" height="118" rx="12"/><text x="272" y="44">Your post</text>
+<path class="ln" d="M90 45H116M201 45H227"/><path class="ln" d="M113 41l5 4-5 4M224 41l5 4-5 4"/>
+<rect class="sk" x="242" y="58" width="60" height="5" rx="2.5"/><rect class="sk" x="242" y="71" width="46" height="5" rx="2.5"/><rect class="sk" x="242" y="84" width="54" height="5" rx="2.5"/>
+<path class="pay" id="payPath" d="M48 68V108Q48 120 62 120H227"/><path class="pay" d="M222 115l7 5-7 5"/>
+<circle class="coin" r="5"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#payPath"/></animateMotion></circle>
+<rect class="chip" x="6" y="136" width="110" height="26" rx="13"/><text class="w" x="61" y="153">$80k - $100k</text>
+<rect class="chip" x="236" y="100" width="72" height="30" rx="9"/><text class="w" x="272" y="119">$80k-100k</text>
+<text class="note" x="152" y="108">added by code</text></svg></div><h3>Write your pay numbers</h3><p>Your range goes around the AI.</p></article>
+    <article class="lim up1" style="--d:.2s"><div class="pic twin"><figure><div class="ring" style="--s:92px;--c:#35b584" data-v="96"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>96</b></div><figcaption>Run 1</figcaption></figure><span class="eq">=</span><figure><div class="ring" style="--s:92px;--c:#35b584" data-v="96"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>96</b></div><figcaption>Run 2</figcaption></figure></div><h3>Ask a second AI to grade</h3><p>Plain word lists. Same draft, same score.</p></article>
+    <article class="lim up1" style="--d:.3s"><div class="pic"><ul class="ledger"><li><span>Generate a draft</span><b>0</b></li><li><span>Upload an old post</span><b>0</b></li><li><span>Quality check</span><b>0</b></li><li><span>Quick edits and undo</span><b>0</b></li><li class="paid"><span>A change you type</span><b>1 credit</b></li></ul></div><h3>Charge you for the basics</h3><p>If the AI call fails, the credit comes back.</p></article>
   </div>
-  <p class="under-note up1" style="--d:.2s"><a href="#">See the whole test <span class="arr">→</span></a></p>
+  <div class="center up1" style="--d:.4s"><a class="btn btn-aqua" href="#top">Write a job post <span class="arr">→</span></a></div>
+</div></section>
+
+<section class="block gridbg" id="eval"><div class="wrap">
+  <div class="center rv"><h2 class="up1">How we <em>test the AI.</em></h2><p class="sub up1" style="--d:.05s">Same four hiring cases for every model. One pick.</p><p class="runs up1" style="--d:.1s" id="metaLine">18 models - 4 scenarios - 421 runs</p></div>
+  <div class="rv"><div class="inuse up1"><p>In use today</p><h3 id="modelName">The chosen model</h3></div>
+  <dl class="stats" id="stats"></dl>
+  <div class="up1" style="--d:.15s"><figure class="explainer" aria-label="Animated explainer: how the AI model was chosen"><div class="vbar"><i></i><i></i><i></i><b>How we picked the AI model</b><span class="tag plain">4:18, animated</span></div>
+          <div class="ex-stage">
+            <svg id="exSvgEval" viewBox="0 0 1280 720" role="img" aria-label="Animated charts of the model benchmark: cost per call, tokens used, latency and judge score for 18 models"></svg>
+            <button type="button" class="ex-big-play" aria-label="Play the animated tour">
+              <span class="ex-big-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+              <span class="ex-big-label">Watch how we picked the model</span>
+            </button>
+          </div>
+          <p class="ex-caption">Press play to watch 18 models take the same tests.</p>
+          <div class="ex-controls">
+            <button type="button" class="ex-btn ex-play" aria-label="Play">
+              <svg class="ex-icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              <svg class="ex-icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+            </button>
+            <div class="ex-track">
+              <input type="range" class="ex-seek" min="0" max="1990" step="1" value="0" aria-label="Seek" />
+              <div class="ex-ticks" aria-hidden="true"></div>
+            </div>
+            <span class="ex-time">0:00</span>
+            <button type="button" class="ex-btn ex-speed" aria-label="Playback speed">1x</button>
+            <button type="button" class="ex-btn ex-fs" aria-label="Full screen">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+          <ol class="ex-chapters" aria-label="Chapters"></ol>
+        </figure></div></div>
+  <div class="rv"><h3 class="part up1">Quality against speed</h3>
+  <figure class="chart up1" style="--d:.05s">
+    <div class="legend"><span><i class="k use"></i>In use</span><span><i class="k"></i>Other models</span><span><i class="k line"></i>Best quality at each speed</span></div>
+    <div class="plot"><div id="chartHost"></div><div class="tipbox" id="tipbox" hidden></div></div>
+    <figcaption>Higher is better quality. Further left is faster. Point at a dot for its numbers.</figcaption>
+  </figure></div>
+  <h3 class="part">How the test works</h3>
+  <ol class="method rv">
+    <li class="up1"><div class="mp"><div class="p-docs"><span><i></i><i></i><i></i>Required only</span><span><i></i><i></i><i></i>Every field</span><span><i></i><i></i><i></i>Mixed</span><span><i></i><i></i><i></i>Edge case</span></div></div><h3>4 hiring cases</h3><p>Each with a change request.</p></li>
+    <li class="up1" style="--d:.1s"><div class="mp"><ul class="p-checks"><li><em><svg width="11" height="11"><use href="#ck"/></svg></em>Valid JSON</li><li><em><svg width="11" height="11"><use href="#ck"/></svg></em>Right structure</li><li><em><svg width="11" height="11"><use href="#ck"/></svg></em>Given facts kept</li><li><em><svg width="11" height="11"><use href="#ck"/></svg></em>Nothing made up</li></ul></div><h3>Rule checks</h3><p>Is the output usable?</p></li>
+    <li class="up1" style="--d:.2s"><div class="mp"><div class="p-judge" id="judge"></div></div><h3>A second AI scores it</h3><p>1 to 5, from a model family we did not test.</p></li>
+    <li class="up1" style="--d:.3s"><div class="mp"><div class="p-meas" id="meas"></div></div><h3>Speed and cost</h3><p>Measured on every call.</p></li>
+  </ol>
+  <details class="full-table">
+          <summary>Show the full table</summary>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th class="num">Quality (1-5)</th>
+                  <th class="num">Faithful</th>
+                  <th class="num">Valid structure</th>
+                  <th class="num">Latency</th>
+                  <th class="num">Cost / call</th>
+                  <th class="num">Runs</th>
+                </tr>
+              </thead>
+              <tbody id="modelRows"></tbody>
+            </table>
+          </div>
+        </details>
+  <p class="limitnote">A small test, scored by an AI judge. Treat quality gaps under about 0.3 as ties.</p>
 </div></section>
 
 <section class="block white rv" id="tools"><div class="wrap two">
@@ -568,7 +662,7 @@ footer{padding:72px 0 36px;color:var(--body);font-size:13.5px;border-top:1px sol
   </div>
 </div></section>
 
-<section class="block white rv"><div class="wrap">
+<section class="block white rv" id="compare"><div class="wrap">
   <p class="eyebrow up1">Why not just a chatbot?</p>
   <h2 class="up1" style="--d:.05s">Chatbots write well. <em>Hiring needs checks.</em></h2>
   <div class="tbl up1" style="--d:.12s"><table><thead><tr><th></th><th>A general chatbot</th><th>LinkedInGenAI</th></tr></thead><tbody id="cmp"></tbody></table></div>
@@ -616,7 +710,7 @@ footer{padding:72px 0 36px;color:var(--body);font-size:13.5px;border-top:1px sol
     <div><p class="ck2">Free to write</p><h2>Your next hire <em>starts here.</em></h2><ul><li>A full draft, not a preview</li><li>No account needed</li><li>Copy or export to Word</li></ul></div>
     <form class="cr" onsubmit="return false"><label for="ctaRole">Which role are you hiring for?</label><div class="cin"><input id="ctaRole" placeholder="e.g. Senior Data Analyst"><button class="btn btn-white">Start the draft <span class="arr">→</span></button></div><div class="cchips" id="cchips"><button type="button">Software Engineer</button><button type="button">Product Manager</button><button type="button">UI/UX Designer</button><button type="button">DevOps Engineer</button></div><p class="cnote">Then answer a few questions about the work. Guests have a daily limit.</p></form>
   </div>
-  <div class="cols"><div class="brand"><a class="logo" href="#top"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a><p>Write LinkedIn job descriptions that say what the work is, then check them before you post.</p><p class="made">Made by <a href="#authors">Phong Nguyen and Huy Phan</a></p></div><nav aria-label="Product"><b>Product</b><a href="#">Generator</a><a href="#">Job description writer</a><a href="#">Free job description generator</a><a href="#">Pricing</a><a href="#">How it works</a><a href="#">Model evaluation</a></nav><nav aria-label="Free tools"><b>Free tools</b><a href="#">Bias checker</a><a href="#">Pay transparency checker</a><a href="#">Interview kit</a><a href="#">Resume builder</a><a href="#">Resume job match</a><a href="#">Headline and About writer</a><a href="#">LinkedIn post writer</a></nav><nav aria-label="Templates"><b>Templates</b><a href="#">Software Engineer</a><a href="#">Product Manager</a><a href="#">Data Scientist</a><a href="#">Data Analyst</a><a href="#">Marketing Manager</a><a href="#">All templates</a></nav><nav aria-label="Resources"><b>Resources</b><a href="#">How to write a job description</a><a href="#">ChatGPT comparison</a><a href="#">Questions</a><a href="#">Authors</a></nav></div>
+  <div class="cols"><div class="brand"><a class="logo" href="#top"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a><p>Write LinkedIn job descriptions that say what the work is, then check them before you post.</p><p class="made">Made by <a href="#authors">Phong Nguyen and Huy Phan</a></p></div><nav aria-label="Product"><b>Product</b><a href="#">Generator</a><a href="#">Job description writer</a><a href="#">Free job description generator</a><a href="#">Pricing</a><a href="#how">How it works</a><a href="#eval">Model evaluation</a></nav><nav aria-label="Free tools"><b>Free tools</b><a href="#">Bias checker</a><a href="#">Pay transparency checker</a><a href="#">Interview kit</a><a href="#">Resume builder</a><a href="#">Resume job match</a><a href="#">Headline and About writer</a><a href="#">LinkedIn post writer</a></nav><nav aria-label="Templates"><b>Templates</b><a href="#">Software Engineer</a><a href="#">Product Manager</a><a href="#">Data Scientist</a><a href="#">Data Analyst</a><a href="#">Marketing Manager</a><a href="#">All templates</a></nav><nav aria-label="Resources"><b>Resources</b><a href="#">How to write a job description</a><a href="#">ChatGPT comparison</a><a href="#">Questions</a><a href="#">Authors</a></nav></div>
   <div class="legal"><p>© 2026 LinkedInGenAI</p><p>Not affiliated with LinkedIn Corporation.</p><a href="#top">Back to top ↑</a></div>
 </div></footer>
 
@@ -720,5 +814,7 @@ $$('#packs button').forEach(b=>b.onclick=()=>{$$('#packs button').forEach(x=>x.c
 const onScroll=()=>$('#hd').classList.toggle('stuck',scrollY>8);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 </script>
+<script src="show.js"></script>
+<script src="_src/explainer-engine.js"></script><script src="_src/explainer.js"></script><script src="_src/eval-explainer.js"></script>
 </body>
 </html>

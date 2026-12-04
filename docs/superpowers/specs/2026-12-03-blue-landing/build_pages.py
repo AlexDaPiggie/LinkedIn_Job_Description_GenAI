@@ -35,16 +35,16 @@ ROUTES = {
     "/#authors": "landing.html#authors",
     "/tools/": "p-tools.html",
     "/job-description-bias-checker/": "p-tool.html",
-    "/eval.html": "p-eval.html",
-    "/architecture.html": "p-how.html",
+    "/eval.html": "landing.html#eval",
+    "/architecture.html": "landing.html#how",
     "/templates/": "p-templates.html",
     "/templates/data-analyst/": "p-template.html",
 }
 BY_LABEL = {
     "Generator": "landing.html", "All tools": "p-tools.html", "Tools": "p-tools.html", "Bias checker": "p-tool.html",
     "Templates": "p-templates.html", "All templates": "p-templates.html", "Data Analyst": "p-template.html",
-    "Model evaluation": "p-eval.html", "How it works": "p-how.html", "Pricing": "landing.html#price",
-    "Questions": "landing.html#faq", "Authors": "landing.html#authors", "ChatGPT comparison": "landing.html#proof",
+    "Model evaluation": "landing.html#eval", "How it works": "landing.html#how", "Pricing": "landing.html#price",
+    "Questions": "landing.html#faq", "Authors": "landing.html#authors", "ChatGPT comparison": "landing.html#compare",
 }
 
 
@@ -59,7 +59,7 @@ def footer():
 
 def header(active):
     items = [("p-tools.html", "Tools"), ("p-templates.html", "Templates"), ("landing.html#price", "Pricing"),
-             ("p-how.html", "How it works"), ("p-eval.html", "Evaluation")]
+             ("landing.html#how", "How it works"), ("landing.html#eval", "Evaluation")]
     nav = "".join(f'<a href="{u}"{" class=\"on\" aria-current=\"page\"" if t == active else ""}>{t}</a>' for u, t in items)
     logo = LOGO.replace('href="#top"', 'href="landing.html"')
     return (f'<header class="top" id="hd"><div class="wrap">{logo}<nav aria-label="Main">{nav}</nav>'
@@ -132,6 +132,9 @@ if not summary.exists():
     with urllib.request.urlopen(urllib.request.Request("https://www.linkedingenai.com/api/eval-summary", headers={"User-Agent": "mockup"}), timeout=30) as r:
         summary.write_bytes(r.read())
 PLAYER_HEAD = '<link rel="stylesheet" href="_src/explainer.css">'
+
+for name, svg_id in (("explainer.js", "exSvgHow"), ("eval-explainer.js", "exSvgEval")):
+    write(SRC / name, read(SRC / name).replace('getElementById("exSvg")', f'getElementById("{svg_id}")'))
 
 # ---------- 1. tools hub ----------
 def card(group, href, name, text, badge, art, size=""):
@@ -235,32 +238,6 @@ tool_body = f"""<div class="pgtop gridbg"><div class="wrap slim">{crumbs(("Tools
 tool_js = "".join(f"<script>{s}</script>" for s in scripts_of("job-description-bias-checker/index.html"))
 page("p-tool.html", "Bias checker", "Tools", tool_body, tool_js)
 
-# ---------- 3. evaluation: same content and player ----------
-ev = main_of("eval.html")
-ev_sections = ev[ev.index('<section aria-labelledby="inUseHeading">') :]
-ev_sections = ev_sections.replace('<p class="kicker">In use today</p>', '<p class="eyebrow">In use today</p>')
-ev_body = f"""<div class="pgtop gridbg center"><div class="wrap slim">{crumbs(("Evaluation", None))}
-<h1>How we <em>test the AI</em></h1>
-<p class="sub">Every model is run on the same four hiring scenarios. We check that the output is valid, then score how specific and faithful the writing is, and measure speed and cost on every call.</p>
-<p class="meta" id="metaLine">Loading results...</p></div></div>
-<main class="wrap idoc eval">{ev_sections}
-<div class="endcta"><h3>Try the model we picked</h3><p>Write a job post free, no account needed.</p><a class="btn btn-main" href="landing.html">Write a job post <span class="arr">→</span></a></div></main>"""
-ev_js = scripts_of("eval.html")[-1].replace("`${base}/api/eval-summary`", "'_src/eval-summary.json'")
-page("p-eval.html", "Model evaluation", "Evaluation", ev_body,
-     f'<script>{ev_js}</script><script src="_src/explainer-engine.js"></script><script src="_src/eval-explainer.js"></script>', PLAYER_HEAD, "player")
-
-# ---------- 4. how it works: same content and player ----------
-how = main_of("architecture.html")
-how_sections = how[how.index('<section aria-labelledby="promiseHeading">') :]
-how_body = f"""<div class="pgtop gridbg center"><div class="wrap slim">{crumbs(("How it works", None))}
-<h1>How it <em>works</em></h1>
-<p class="sub">You answer a few questions. The AI writes a draft. Plain rules check it. You edit it and take it.</p>
-<p class="meta">1 AI call per draft, 0 extra AI calls for the quality check</p></div></div>
-<main class="wrap idoc how">{route(how_sections)}
-<div class="endcta"><h3>See it on your own role</h3><p>The first draft is free, no account needed.</p><a class="btn btn-main" href="landing.html">Write a job post <span class="arr">→</span></a></div></main>"""
-page("p-how.html", "How it works", "How it works", how_body,
-     '<script src="_src/explainer-engine.js"></script><script src="_src/explainer.js"></script>', PLAYER_HEAD, "player")
-
 # ---------- 5. templates hub ----------
 hub = read(FRONT / "templates/index.html")
 found = re.findall(r'<span class="hub-category">(.*?)</span>\s*<h2 class="hub-title">(.*?)</h2>\s*<p class="hub-desc">(.*?)</p>\s*<div class="hub-meta">(.*?)</div>\s*<div class="hub-actions">\s*<a href="(.*?)"', hub, re.S)
@@ -306,7 +283,6 @@ page("p-template.html", "Data Analyst template", "Templates", one_body, one_js)
 
 # ---------- point the landing mock-up at these pages ----------
 linked = landing.replace('<a href="#tools">Tools</a><a href="#templates">Templates</a>', '<a href="p-tools.html">Tools</a><a href="p-templates.html">Templates</a>')
-linked = linked.replace('<a href="#how">How it works</a><a href="#proof">Evaluation</a></nav>', '<a href="p-how.html">How it works</a><a href="p-eval.html">Evaluation</a></nav>')
 if linked != landing:
     write(HERE / "landing.html", linked)
 print("built", sorted(p.name for p in HERE.glob("p-*.html")), "cards", len(found), "faqs", len(faqs), "checks", len(checks))
