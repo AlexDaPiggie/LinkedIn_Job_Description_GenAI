@@ -5,9 +5,9 @@
 
   // The parts of /api/eval-summary the section needs, or null if it cannot be shown.
   function summaryView(data) {
-    if (!data || !Array.isArray(data.models)) return null;
+    if (!data || !Array.isArray(data.models) || typeof data.chosen_model !== "string" || !data.chosen_model.trim()) return null;
     const models = data.models
-      .filter((m) => m && isNumber(m.overall_quality_score) && isNumber(m.mean_latency_seconds))
+      .filter((m) => m && typeof m.model_id === "string" && m.model_id.trim() && isNumber(m.overall_quality_score) && isNumber(m.mean_latency_seconds))
       .sort((a, b) => b.overall_quality_score - a.overall_quality_score);
     const chosen = models.find((m) => m.model_id === data.chosen_model);
     return chosen ? { chosen, models, runs: data.runs, scenarios: data.scenarios } : null;
@@ -125,7 +125,8 @@
     const small = isSmall();
     const W = small ? 380 : 960;
     const H = small ? 400 : 430;
-    const pad = { l: small ? 40 : 52, r: small ? 10 : 20, t: 34, b: 50 };
+    const pad = { l: small ? 54 : 52, r: small ? 10 : 20, t: 34, b: 50 };
+    host.style.setProperty("--chart-font-size", `${Math.max(12, (12 * W) / host.clientWidth)}px`);
     const times = models.map((m) => m.mean_latency_seconds);
     const scores = models.map((m) => m.overall_quality_score);
     const x0 = Math.max(0.05, Math.min(1.6, Math.min(...times) * 0.8));
@@ -216,12 +217,7 @@
     table(view);
     chart(view);
 
-    let small = isSmall();
-    window.addEventListener("resize", () => {
-      if (isSmall() === small) return;
-      small = !small;
-      chart(view);
-    });
+    window.addEventListener("resize", () => chart(view));
   }
 
   // The numbers change the height of the page; keep a visitor who followed a

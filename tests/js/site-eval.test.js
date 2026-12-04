@@ -16,6 +16,14 @@ test("unusable summaries are refused", () => {
   }
 });
 
+test("a summary must identify the chosen model", () => {
+  for (const chosen_model of [undefined, null, "", " "]) {
+    assert.equal(summaryView({ chosen_model, models: [{ overall_quality_score: 4, mean_latency_seconds: 2 }] }), null);
+  }
+  const view = summaryView({ chosen_model: "a", models: [m("a", 4, 2), m(undefined, 5, 1)] });
+  assert.deepEqual(view.models.map(model => model.model_id), ["a"]);
+});
+
 test("a usable summary is sorted and cleaned", () => {
   const v = summaryView({ chosen_model: "a", runs: 3, scenarios: 4, models: [m("a", 3, 1), { model_id: "broken" }, null, m("b", 4, 2)] });
   assert.deepEqual(v.models.map((x) => x.model_id), ["b", "a"]);

@@ -17,7 +17,7 @@
 .cv-add { width: 100%; padding: 10px; border: 1px dashed var(--line-strong); border-radius: 6px; background: transparent; color: var(--blue); font: 600 13px var(--body-font); cursor: pointer; }
 .cv-add:hover { border-color: var(--blue); }
 
-.cv-side { position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; min-width: 0; }
+.cv-side { position: sticky; top: 80px; max-height: calc(100vh - 96px); display: flex; flex-direction: column; min-width: 0; }
 .cv-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
 .cv-toolbar label { display: flex; align-items: center; gap: 8px; margin-right: auto; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
 .cv-toolbar select { width: auto; }

@@ -61,6 +61,17 @@ AUDIT = r"""() => {
     if(el.closest('[hidden]')) continue;
     if(el.getClientRects().length && getComputedStyle(el).opacity==='0') report('hidden',el,'opacity 0 after scrolling');
   }
+  // Benchmark labels are normal reading content. Player drawings keep their
+  // approved typography and are deliberately outside this separate SVG check.
+  for(const el of document.querySelectorAll('#chartHost svg text')) {
+    if(!el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}) || !el.getClientRects().length) continue;
+    const css=getComputedStyle(el), matrix=el.getScreenCTM();
+    const size=parseFloat(css.fontSize)*Math.hypot(matrix.a,matrix.b);
+    if(size<11.99) report('small-text',el,`${size.toFixed(2)}px rendered`);
+    const bg=background(el),fg=over(rgb(css.fill),bg),a=lum(fg),b=lum(bg);
+    const ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+    if(ratio<4.5-.01) report('contrast',el,`${ratio.toFixed(2)}:1 (${css.fill})`);
+  }
   return findings;
 }"""
 

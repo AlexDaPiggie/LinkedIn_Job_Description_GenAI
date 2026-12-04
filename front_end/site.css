@@ -160,8 +160,7 @@ footer.site .legal{margin-top:48px;padding-top:22px}
 footer.site .cta{padding:44px}footer.site .cols nav a{padding:7px 0}
 footer.site .cin input{padding:0 20px}footer.site .cchips button{padding:6px 13px}
 /* narrower screens: header links fold into a menu */
-@media(min-width:901px) and (max-width:1060px){header.top .wrap{gap:12px}header.top nav{gap:0}header.top nav a{padding:7px;font-size:13px}header.top .signin{display:none}header.top .signin+.btn{margin-left:0}}
-@media(max-width:900px){
+@media(max-width:1060px){
 header.top .wrap{flex-wrap:wrap;gap:12px;padding-top:0;padding-bottom:0}
 header.top .logo{height:64px;margin-right:auto}
 header.top .menu{display:none;order:3}
@@ -175,6 +174,8 @@ html:not(.menu-ready) header.top{position:static}
 header.top nav a{padding:11px 12px;font-size:15px;min-height:44px;box-sizing:border-box}
 header.top.open{background:#f8fafc;border-color:var(--line);box-shadow:0 20px 30px -22px rgba(11,52,102,.45)}
 header.top.open nav{display:flex}
+}
+@media(max-width:900px){
 footer.site .cta{padding:32px 22px;grid-template-columns:1fr;gap:28px}
 footer.site .cols{grid-template-columns:1fr 1fr}.brand{grid-column:1/-1}
 footer.site .cols nav a{padding:12px 0}footer.site .cchips button{min-height:44px}footer.site .legal a{display:inline-flex;align-items:center;min-height:44px}
@@ -182,7 +183,7 @@ footer.site .cols nav a{padding:12px 0}footer.site .cchips button{min-height:44p
 @media(max-width:560px){
 header.top .wrap{padding-left:16px;padding-right:16px;gap:8px}
 header.top .logo{font-size:16px;gap:8px}header.top .lbox{width:34px;height:34px}header.top .lbox svg{width:34px;height:34px}
-header.top .signin{display:none}header.top.open .signin{display:flex;order:5;width:100%;box-sizing:border-box;padding:0 12px 14px}
+.menu-ready header.top .signin{display:none}.menu-ready header.top.open .signin,html:not(.menu-ready) header.top .signin{display:flex;order:5;width:100%;box-sizing:border-box;padding:0 12px 14px}
 header.top .signin+.btn{padding:0 12px;font-size:13px}header.top .signin+.btn .arr{display:none}
 footer.site .cols{gap:20px 16px}
 }

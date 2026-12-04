@@ -119,6 +119,8 @@ The landing page is at `/`. The generator is at `/write/`; old role, sign-in and
 
 With the local server running, `python scripts/check_pages.py` checks every sitemap page at 375, 768 and 1280px. It reports console errors, overflow, small text and tap targets, contrast, and hidden sections under reduced motion. Screenshots and the JSON report go to `output/screens/`. Shared styles and navigation live in `front_end/site.css` and `site.js`; inner pages also use `pages.css`.
 
+`python scripts/check_site_flows.py` checks checkout-return balance updates with local auth/payment fixtures, navigation across screen widths and with scripts off, skill search, chart text size and the resume toolbar. It creates no account or payment.
+
 ## Limitations
 
 - The benchmark uses 4 synthetic scenarios. It shows relative differences between models, not real-world quality.

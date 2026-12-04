@@ -239,3 +239,4 @@ h3.part{font-size:30px;letter-spacing:-.035em;margin:68px 0 20px;text-align:cent
 
 .p-list em{font-family:Geist,sans-serif;font-weight:600;color:var(--green)}.p-list .retry em{color:#8a5a00}
 #limits h2{max-width:none;margin-inline:auto}
+#chartHost svg text{font-size:var(--chart-font-size,12px)}

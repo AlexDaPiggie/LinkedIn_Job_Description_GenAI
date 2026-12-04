@@ -1993,8 +1993,9 @@ if (elements.docUploadBox && elements.docFileInput) {
 checkApi();
 renderRailPin();
 loadConfig();
-loadSession().then(() => configPromise).then(handleCheckoutReturn);
-loadSession().then(openSignInFromLink);
+const startupSession = loadSession();
+startupSession.then(() => configPromise).then(handleCheckoutReturn);
+startupSession.then(openSignInFromLink);
 loadQuestions();
 
 window.addEventListener("resize", adjustRailPosition);

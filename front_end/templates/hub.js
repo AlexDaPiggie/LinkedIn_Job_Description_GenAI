@@ -22,7 +22,7 @@
   }
   function filter() {
     const query = input.value.trim().toLowerCase();
-    for (const card of cards) card.hidden = !(category === 'All' || card.dataset.category === category) || !card.textContent.toLowerCase().includes(query);
+    for (const card of cards) card.hidden = !(category === 'All' || card.dataset.category === category) || !(card.textContent + ' ' + (card.dataset.skills || '')).toLowerCase().includes(query);
     document.getElementById('templateEmpty').hidden = cards.some(card => !card.hidden);
   }
   input.addEventListener('input', filter);
