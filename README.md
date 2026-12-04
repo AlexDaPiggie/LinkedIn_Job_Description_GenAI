@@ -47,9 +47,9 @@ flowchart LR
     ST -->|signed webhook| API
 ```
 
-[![Animated tour: the system map draws itself](docs/images/explainer_how.gif)](https://www.linkedingenai.com/architecture.html)
+[![Animated tour: the system map draws itself](docs/images/explainer_how.gif)](https://www.linkedingenai.com/#how)
 
-*Watch the full 3-minute animated tour, including file upload parsing and the credit ledger, on the [How it works](https://www.linkedingenai.com/architecture.html) page.*
+*Watch the full 3-minute animated tour, including file upload parsing and the credit ledger, on the [How it works](https://www.linkedingenai.com/#how) page.*
 
 - **FastAPI** serves the API and the static front end from one container.
 - **OpenRouter** gives one client for many models; the app tries the primary model, then an ordered fallback list.
@@ -62,9 +62,9 @@ Details, request lifecycle and code map: [docs/ARCHITECTURE.md](docs/ARCHITECTUR
 
 We benchmarked 18 models on the real generate and refine prompts before picking one. Setup: 4 job scenarios x (generate + refine) x 3 runs = 421 calls on 2026-11-18, fallbacks off, costs from OpenRouter list prices on 2026-11-17, quality scored by `anthropic/claude-haiku-4.5` (not a candidate) at temperature 0.
 
-[![Animated walkthrough of the cost and token chart](docs/images/explainer_eval.gif)](https://www.linkedingenai.com/eval.html)
+[![Animated walkthrough of the cost and token chart](docs/images/explainer_eval.gif)](https://www.linkedingenai.com/#eval)
 
-*Watch the full 4-minute walkthrough, including how each call is scored, on the [Evaluation](https://www.linkedingenai.com/eval.html) page.*
+*Watch the full 4-minute walkthrough, including how each call is scored, on the [Evaluation](https://www.linkedingenai.com/#eval) page.*
 
 ![Cost per call vs tokens used](docs/images/eval_cost_and_tokens.png)
 
