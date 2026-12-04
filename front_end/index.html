@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script src="/forward.js"></script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-N9XPSF6SR2"></script>
     <script>
@@ -114,950 +115,184 @@
         ]
       }
     </script>
-    <link rel="icon" type="image/png" href="images/favicon.png?v=1" />
-    <link rel="shortcut icon" href="favicon.ico?v=1" />
-    <link rel="apple-touch-icon" href="images/favicon.png?v=1" />
+    <link rel="icon" type="image/png" href="/images/favicon.png?v=1" />
+    <link rel="shortcut icon" href="/favicon.ico?v=1" />
+    <link rel="apple-touch-icon" href="/images/favicon.png?v=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;450;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
-      rel="stylesheet"
-    />
-    <script src="config.js"></script>
-    <link rel="stylesheet" href="styles.css?v=pro-v15" />
-    <style>
-      body.authors-active .question-rail {
-        opacity: 0 !important;
-        pointer-events: none !important;
-        transform: translateX(-18px) !important;
-      }
-
-      /* --- Simple Page Card Layout --- */
-      .simple-page-card {
-        border: 1px solid rgba(255, 255, 255, 0.86) !important;
-        border-radius: 10px !important;
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.9),
-          rgba(249, 253, 255, 0.84)
-        ) !important;
-        box-shadow: var(--shadow-panel) !important;
-        backdrop-filter: blur(22px) !important;
-        padding: 28px 32px 34px !important;
-        max-width: 980px !important;
-        margin: 56px auto 0 !important;
-        box-sizing: border-box !important;
-        animation: authorsPanelIn 460ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
-      }
-
-      .simple-page-card h2 {
-        color: #101f31 !important;
-        font-size: 26px !important;
-        font-weight: 600 !important;
-        margin: 0 0 18px !important;
-      }
-
-      .authors-grid {
-        display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-        gap: 20px !important;
-        margin-top: 16px !important;
-      }
-
-      @media (max-width: 600px) {
-        .authors-grid {
-          grid-template-columns: 1fr !important;
-        }
-      }
-
-      .author-card {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        text-align: center !important;
-        padding: 24px 24px 22px !important;
-        border: 1px solid rgba(10, 102, 194, 0.11) !important;
-        border-radius: 8px !important;
-        background:
-          linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(248, 252, 255, 0.56)),
-          rgba(255, 255, 255, 0.5) !important;
-        box-sizing: border-box !important;
-        box-shadow: 0 16px 42px rgba(10, 44, 77, 0.06) !important;
-        animation: authorCardIn 540ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
-        transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease !important;
-      }
-
-      .author-card:nth-child(2) {
-        animation-delay: 90ms !important;
-      }
-
-      .author-card:hover {
-        transform: translateY(-4px) !important;
-        border-color: rgba(19, 191, 213, 0.34) !important;
-        box-shadow: 0 22px 54px rgba(10, 44, 77, 0.1) !important;
-      }
-
-      .author-photo-wrapper {
-        width: 104px !important;
-        height: 104px !important;
-        border-radius: 50% !important;
-        overflow: hidden !important;
-        margin-bottom: 14px !important;
-        border: 2px solid rgba(10, 102, 194, 0.16) !important;
-        background: #f1f8fc !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        position: relative !important;
-        box-shadow: 0 12px 26px rgba(10, 44, 77, 0.1) !important;
-      }
-
-      .author-photo {
-        position: absolute !important;
-        top: 0 !important;
-        left: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
-        z-index: 2 !important;
-      }
-
-      .author-photo-fallback {
-        position: absolute !important;
-        top: 0 !important;
-        left: 0 !important;
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        justify-content: center !important;
-        width: 100% !important;
-        height: 100% !important;
-        color: #4a5d6e !important;
-        font-size: 11px !important;
-        font-weight: 500 !important;
-        text-align: center !important;
-        padding: 6px !important;
-        box-sizing: border-box !important;
-        z-index: 1 !important;
-      }
-
-      .author-card h3 {
-        margin: 0 0 2px !important;
-        font-size: 16px !important;
-        color: #101f31 !important;
-      }
-
-      .author-role {
-        font-size: 11.5px !important;
-        font-weight: 600 !important;
-        color: #0a66c2 !important;
-        margin: 0 0 10px !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.5px !important;
-      }
-
-      .author-desc {
-        font-size: 12px !important;
-        line-height: 1.4 !important;
-        color: #4a5d6e !important;
-        margin: 0 0 14px !important;
-        flex-grow: 1 !important;
-      }
-
-      .author-contacts {
-        display: flex !important;
-        gap: 10px !important;
-        flex-wrap: wrap !important;
-        justify-content: center !important;
-      }
-
-      .contact-link {
-        font-size: 11.5px !important;
-        font-weight: 600 !important;
-        color: #4a5d6e !important;
-        text-decoration: none !important;
-        border: 1px solid rgba(19, 54, 89, 0.15) !important;
-        padding: 4px 12px !important;
-        border-radius: 20px !important;
-        background: #ffffff !important;
-        transition: all 150ms ease !important;
-        box-shadow: none !important;
-      }
-
-      .contact-link:hover {
-        color: #0a66c2 !important;
-        border-color: #0a66c2 !important;
-        background: rgba(10, 102, 194, 0.04) !important;
-      }
-
-      .authors-title-gradient {
-        font-family: var(--heading-font) !important;
-        font-size: 26px !important;
-        font-weight: 600 !important;
-        color: #101f31 !important;
-        letter-spacing: 0 !important;
-        text-align: center !important;
-        margin: 0 0 16px 0 !important;
-      }
-
-      .author-donation {
-        margin-top: 16px !important;
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        gap: 8px !important;
-        width: 100% !important;
-      }
-
-      .donation-caption {
-        font-size: 11.5px !important;
-        color: #64748b !important;
-        font-style: italic !important;
-        line-height: 1.35 !important;
-        margin: 0 !important;
-        max-width: 280px !important;
-      }
-
-      .donation-qr {
-        width: 88px !important;
-        height: 88px !important;
-        display: block !important;
-        border-radius: 6px !important;
-      }
-
-      /* --- Password Toggle Styling --- */
-      .password-wrapper {
-        position: relative !important;
-        width: 100% !important;
-      }
-
-      .password-wrapper input {
-        width: 100% !important;
-        padding-right: 44px !important;
-        box-sizing: border-box !important;
-      }
-
-      .toggle-password-btn {
-        position: absolute !important;
-        right: 12px !important;
-        top: 50% !important;
-        transform: translateY(-50%) !important;
-        background: none !important;
-        border: none !important;
-        cursor: pointer !important;
-        color: #64748b !important;
-        padding: 4px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        box-shadow: none !important;
-        transition: color 150ms ease !important;
-      }
-
-      .toggle-password-btn:hover {
-        color: #0a66c2 !important;
-      }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+    <script>document.documentElement.classList.add('js');addEventListener('load',function(){if(!window.site)document.documentElement.classList.remove('js')})</script>
+    <script src="/config.js"></script>
+    <link rel="stylesheet" href="/site.css?v=blue-1">
+    <link rel="stylesheet" href="/home.css?v=blue-1">
   </head>
-  <body>
-    <nav class="nav-bar">
-      <a href="/" class="nav-brand">LinkedInGenAI</a>
-      <button class="nav-link active" data-target="homeView">Home</button>
-      <a href="/tools/" class="nav-link nav-link-anchor">Tools</a>
-      <a href="/templates/" class="nav-link nav-link-anchor">Templates</a>
-      <a href="/architecture.html" class="nav-link nav-link-anchor">How it works</a>
-      <a href="/eval.html" class="nav-link nav-link-anchor">Evaluation</a>
-      <button class="nav-link" data-target="authorsView">Authors</button>
-    </nav>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ck" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="mn" viewBox="0 0 16 16"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="pl" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="fl" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zm0 0v6h6M12 18v-6m-3 3h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="top" id="hd"><div class="wrap">
+  <a class="logo" href="/"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a>
+  <nav aria-label="Main" id="mainNav"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Evaluation</a><a href="/#authors">Authors</a></nav>
+  <a class="signin" href="/write/?signin=1">Sign in</a><a class="btn btn-main" href="/write/">Write a job post <span class="arr">→</span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><i></i></button>
+</div></header>
+<main>
+<section class="gridbg hero" id="top"><div class="wrap">
+  <h1>
+    <span class="sr">LinkedIn job description generator. </span>
+    <span class="line in"><span class="J">J</span>ob posts for <span class="type"><em id="role">Data Analyst</em><i class="caret"></i></span> hires.</span>
+  </h1>
+  <p class="sub in" style="--d:.16s">Free LinkedIn job description generator. Answer a few questions, get a draft, then see what to fix before you post.</p>
+  <div class="stage in" style="--d:.38s">
+    <div class="float l rv" aria-hidden="true"><span class="tag w"><i class="dot"></i>Gender-coded</span><div style="margin-top:10px"><s>"dominate our backlog"</s><strong>"clear our backlog"</strong></div></div>
+    <div class="float r rv" aria-hidden="true"><div class="mini"><div class="ring" style="--s:62px;--c:var(--green)" data-v="96"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>96</b></div><div><span class="tag g">Ready</span><div style="color:var(--body);margin-top:5px">Example score</div></div></div></div>
+    <form class="start" action="/write/" method="get" data-role-form>
+      <p class="q"><span class="n">1</span>What role are you hiring for?</p>
+      <input class="field" id="roleIn" name="role" autocomplete="off" placeholder="e.g. Senior Data Analyst" aria-label="Role title">
+      <div class="chips"><button type="button">Data Analyst</button><button type="button">Software Engineer</button><button type="button">Product Manager</button><button type="button">Marketing Manager</button></div>
+      <div class="qrow"><p class="q"><span class="n">2</span>How do you want to start?</p><div class="seg" id="seg"><button type="button" class="on" aria-pressed="true">Answer questions</button><button type="button" aria-pressed="false">Upload old one</button></div></div>
+      <div class="go mode"><span class="up"><span class="ico"><svg width="19" height="19"><use href="#ck"/></svg></span><span><b>The work, the skills, the pay</b>Required answers are marked on the next screen</span></span><button class="btn btn-main">Write my job post <span class="arr">→</span></button></div>
+      <div class="go mode drop" hidden><span class="up"><span class="ico"><svg width="19" height="19"><use href="#fl"/></svg></span><span><b>PDF, Word or text file</b>It fills in the answers for you</span></span><a class="btn btn-main" href="/write/">Upload on the next screen <span class="arr">→</span></a></div>
+    </form>
+  </div>
+  <p class="fine in" style="--d:.5s"><span><svg width="14" height="14"><use href="#ck"/></svg>Free to write</span><span><svg width="14" height="14"><use href="#ck"/></svg>No sign-up</span><span><svg width="14" height="14"><use href="#ck"/></svg>Copy or export to Word</span><a href="#demo">Watch an example <span class="arr">↓</span></a></p>
+</div></section>
 
-    <nav class="question-rail" aria-label="Question navigation">
-      <div class="rail-hint" aria-hidden="true">
-        <span class="rail-hint-hover">Hover</span>
-        <span>Question</span>
-      </div>
-      <button
-        id="railToggle"
-        class="rail-icon-toggle"
-        type="button"
-        aria-label="Toggle navigation pin"
-        title="Unpin / Auto-hide"
-      >
-        <svg class="icon-pin" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="12" y1="17" x2="12" y2="22"></line>
-          <path d="M5 17h14v-2l-2-2V5a1 1 0 0 0-1-1h-8a1 1 0 0 0-1 1v8l-2 2v2z"></path>
-        </svg>
-        <svg class="icon-pin-off" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="2" y1="2" x2="22" y2="22"></line>
-          <line x1="12" y1="17" x2="12" y2="22"></line>
-          <path d="M9 9v3l-2 2v2h8m2-2l-2-2V5a1 1 0 0 0-1-1H9"></path>
-        </svg>
-      </button>
-      <div id="questionRail" class="rail-list"></div>
-    </nav>
+<section class="block white rv" id="features"><div class="wrap">
+  <p class="eyebrow up1">What you get, free</p>
+  <h2 class="up1" style="--d:.05s">A full draft, <em>then the fixes.</em></h2>
+  <div class="three">
+    <div class="feat up1" style="--d:.1s"><div class="shot"><div class="verdict"><div class="ring thin" style="--s:84px;--c:var(--abar)" data-v="69"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>69</b></div><div><span class="tag w"><i class="dot"></i>3 to look at</span><p>The post lists no pay range.</p></div></div></div><h3>Your score and what drags it down</h3><p>Plain rules, so the same draft gets the same result.</p><a class="link" href="/write/">Write a draft <span class="arr">→</span></a></div>
+    <div class="feat up1" style="--d:.2s"><div class="shot"><div class="ba"><div class="old"><small>Now</small><span>We need a rockstar to dominate our backlog.</span></div><div class="new"><small>Change to</small>We need a skilled analyst to clear our backlog.</div></div></div><h3>Wording fixes, with reasons</h3><p>Hype and gender-coded words, flagged and explained.</p><a class="link" href="/job-description-bias-checker/">Try the bias checker <span class="arr">→</span></a></div>
+    <div class="feat up1" style="--d:.3s"><div class="shot top"><div class="flags"><span class="chipo miss" style="--d:.5s">Pay range</span><span class="chipo miss" style="--d:.6s">Why join us</span><span class="chipo miss" style="--d:.7s">Benefits</span><span class="chipo have" style="--d:.8s"><svg width="11" height="11"><use href="#ck"/></svg>About the role</span><span class="chipo have" style="--d:.9s"><svg width="11" height="11"><use href="#ck"/></svg>Duties</span><span class="chipo have" style="--d:1s"><svg width="11" height="11"><use href="#ck"/></svg>Skills</span><span class="chipo have" style="--d:1.1s"><svg width="11" height="11"><use href="#ck"/></svg>EEO statement</span></div></div><h3>The sections you are missing</h3><p>What a full post has, and what yours already covers.</p><a class="link" href="#how">See the checks <span class="arr">→</span></a></div>
+  </div>
+  <p class="under-note up1" style="--d:.4s">Writing a draft costs nothing. <a href="#how">How the checks work</a>.</p>
+</div></section>
 
-    <main class="app-shell">
-      <header class="topbar">
-        <div class="topbar-row">
-          <div>
-            <h1>
-              <span class="gradient-letter">J</span>ob Description <span class="h1-soft">Generator</span>
-            </h1>
-            <p class="hero-subtitle">
-              Answer a few questions and get a LinkedIn-ready job description in minutes. Generating is free with no account. Refine it with AI and export to Word.
-            </p>
-          </div>
-          <div class="header-auth" id="headerAuth">
-            <button id="signInBtn" class="primary-button" type="button">
-              Sign In
-            </button>
-            <div id="userProfile" class="user-profile hidden">
-              <span id="userUsername" class="user-username"></span>
-              <button id="signOutBtn" class="secondary-button" type="button">
-                Sign Out
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <!-- Home View -->
-      <div id="homeView" class="page-view">
-        <div class="workspace-prebar">
-          <div class="workspace-prebar-left">
-            <div id="creditsContainer" class="credits-container hidden">
-              <span id="workspaceCredits" class="credit-badge" title="Credits are used only for refine requests you type. Generating is free.">20 refine credits</span>
-              <button id="buyCreditsBtn" class="primary-button" type="button">
-                Buy more credits
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <section class="workspace-grid">
-          <section class="builder">
-            <div class="section-head">
-              <div>
-                <h2>Answer the questions</h2>
-              </div>
-              <!--
-              <button id="sampleButton" class="secondary-button" type="button">
-                Fill sample
-              </button>
-              -->
-              <button id="clearButton" class="secondary-button" type="button">
-                Clear answers & draft
-              </button>
-            </div>
-
-            <div class="doc-upload-row">
-              <span class="doc-upload-prompt">Have an existing Job Description?</span>
-              <div class="doc-upload-inline" id="docUploadBox" role="button" tabindex="0">
-                <input type="file" id="docFileInput" accept=".pdf,.docx,.doc,.txt,.md" class="hidden-input" />
-                <div class="doc-upload-content" id="docUploadContent">
-                  <svg class="doc-upload-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="12" y1="18" x2="12" y2="12"></line>
-                    <line x1="9" y1="15" x2="15" y2="15"></line>
-                  </svg>
-                  <span class="doc-upload-text-link">Upload file & Auto-fill</span>
-                </div>
-                <div class="doc-upload-status hidden" id="docUploadStatus">
-                  <span class="doc-spinner"></span>
-                  <span id="docUploadStatusText">Extracting with Gemini...</span>
-                </div>
-                <div class="doc-upload-tooltip" role="tooltip">
-                  AI model reads your Job Description file and answers the questions below automatically
-                </div>
-              </div>
-            </div>
-
-            <div
-              id="questionList"
-              class="question-list"
-              aria-live="polite"
-            ></div>
-
-            <section class="pay-card" aria-labelledby="payHeading">
-              <div class="pay-head">
-                <h3 id="payHeading">Pay range</h3>
-                <span class="pay-tag">Optional</span>
-              </div>
-              <div class="pay-grid">
-                <label class="pay-field">
-                  <span>Minimum</span>
-                  <input id="payMin" type="number" min="0" step="any" inputmode="decimal" placeholder="90000" />
-                </label>
-                <label class="pay-field">
-                  <span>Maximum</span>
-                  <input id="payMax" type="number" min="0" step="any" inputmode="decimal" placeholder="120000" />
-                </label>
-                <label class="pay-field">
-                  <span>Currency</span>
-                  <select id="payCurrency">
-                    <option value="USD">USD</option>
-                    <option value="CAD">CAD</option>
-                    <option value="EUR">EUR</option>
-                    <option value="GBP">GBP</option>
-                  </select>
-                </label>
-                <label class="pay-field">
-                  <span>Per</span>
-                  <select id="payPeriod">
-                    <option value="year">Year</option>
-                    <option value="month">Month</option>
-                    <option value="hour">Hour</option>
-                  </select>
-                </label>
-              </div>
-              <p id="payNotice" class="pay-notice">Leave it empty to skip. If you add it, it appears exactly as you type it. The AI never writes pay numbers.</p>
-            </section>
-          </section>
-
-          <div class="result-column">
-            <section class="result-section">
-              <div class="section-head result-heading">
-                <div>
-                  <h2>Generate the job description</h2>
-                </div>
-                <div class="draft-button-group">
-                  <button id="copyButton" class="secondary-button" type="button">Copy</button>
-                  <button id="exportDocxButton" class="secondary-button" type="button">Word</button>
-                  <!--
-                  <button
-                    id="sampleOutputButton"
-                    class="secondary-button sample-output-button"
-                    type="button"
-                  >
-                    Sample output
-                  </button>
-                  -->
-                  <button
-                    id="generateButton"
-                    class="primary-button generate-button"
-                    type="button"
-                  >
-                    Generate
-                  </button>
-                </div>
-              </div>
-
-              <div class="preferences-bar" title="Starting settings for the first draft. After it is written, use 'Change this draft' below it.">
-                <span class="pref-group-label">Start with</span>
-                <div class="pref-item">
-                  <label for="settingTone" class="pref-label">Tone</label>
-                  <select id="settingTone" class="pref-select">
-                    <option value="Professional & Authoritative" selected>Professional & Authoritative</option>
-                    <option value="Conversational & Warm">Conversational & Warm</option>
-                    <option value="Fast-Paced & Startup-like">Fast-Paced & Startup-like</option>
-                    <option value="Bold, Modern & Visionary">Bold, Modern & Visionary</option>
-                  </select>
-                </div>
-
-                <div class="pref-item">
-                  <span class="pref-label">Length</span>
-                  <div class="segmented-control" id="lengthControl">
-                    <button type="button" class="segment-btn" data-value="short">Short</button>
-                    <button type="button" class="segment-btn active" data-value="medium">Medium</button>
-                    <button type="button" class="segment-btn" data-value="long">Long</button>
-                  </div>
-                </div>
-
-                <div class="pref-item">
-                  <span class="pref-label">EEO</span>
-                  <div class="eeo-tooltip-wrapper">
-                    <button
-                      type="button"
-                      class="eeo-info-badge"
-                      id="eeoInfoBtn"
-                      aria-label="What is EEO?"
-                    >
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="12" y1="16" x2="12" y2="12"></line>
-                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                      </svg>
-                    </button>
-                    <div class="eeo-tooltip-card" id="eeoTooltip" role="tooltip">
-                      <strong>Equal Employment Opportunity (EEO)</strong>
-                      <p>A statement declaring that hiring is free from discrimination based on race, gender, age, disability, or background.</p>
-                    </div>
-                  </div>
-                  <div class="segmented-control" id="eeoControl">
-                    <button type="button" class="segment-btn active" data-value="yes">Yes</button>
-                    <button type="button" class="segment-btn" data-value="no">No</button>
-                  </div>
-                </div>
-              </div>
-
-              <div id="draftWarning" class="notice hidden">
-                Answers changed after generation. Regenerate before refining
-                again.
-              </div>
-              <div id="messageBox" class="message-box hidden"></div>
-              <div id="versionBar" class="version-bar hidden">
-                <button id="undoBtn" class="vbtn" type="button" aria-label="Undo last change">&lsaquo; Undo</button>
-                <button id="redoBtn" class="vbtn" type="button" aria-label="Redo change">Redo &rsaquo;</button>
-                <span id="versionLabel" class="version-label"></span>
-              </div>
-              <div id="changeNote" class="change-note hidden">
-                <span id="changeNoteText"></span>
-                <label class="highlight-toggle">
-                  <input id="highlightToggle" type="checkbox" checked /> Highlight changes
-                </label>
-              </div>
-              <article id="markdownPreview" class="markdown-preview empty">
-                Generate a draft to preview the job description.
-              </article>
-
-              <div id="diffPanel" class="diff-panel hidden"></div>
-              <div id="toast" class="toast hidden" role="status"></div>
-              <div id="qualityPanel" class="quality-panel hidden"></div>
-
-              <div id="adjustBlock" class="adjust hidden">
-                <div class="adjust-head">
-                  <h3>Change this draft</h3>
-                  <span class="adjust-free">free</span>
-                  <span class="adjust-info" tabindex="0" title="One-click edits on the draft you already have, no account needed. Hover a section title to rewrite just that part. The Tone, Length and EEO settings at the top are for the first draft.">?</span>
-                </div>
-                <div id="chipRow" class="adjust-rows">
-                  <div class="adjust-row"><span class="adjust-label">Length</span>
-                    <div class="seg"><button type="button" class="seg-btn" data-action="shorter">Shorter</button><button type="button" class="seg-btn" data-action="cut_bullets">Fewer bullets</button></div></div>
-                  <div class="adjust-row"><span class="adjust-label">Tone</span>
-                    <div class="seg"><button type="button" class="seg-btn" data-action="more_casual">More casual</button><button type="button" class="seg-btn" data-action="more_formal">More formal</button></div></div>
-                  <div class="adjust-row"><span class="adjust-label">Wording</span>
-                    <div class="seg"><button type="button" class="seg-btn" data-action="more_inclusive">More inclusive</button><button type="button" class="seg-btn" data-action="simplify">Simpler words</button></div></div>
-                  <button type="button" class="adjust-link seg-link" data-action="nice_to_have">Move extras to nice-to-have</button>
-                </div>
-              </div>
-
-              <div class="refine-panel">
-                <label for="refineInput">Refine with your own words</label>
-                <textarea
-                  id="refineInput"
-                  rows="4"
-                  placeholder="Example: Mention that the team is fully remote and add a line about mentoring."
-                ></textarea>
-                <button id="refineButton" class="primary-button" type="button">
-                  Refine <span class="btn-cost">1 credit</span>
-                </button>
-              </div>
-
-              
-            </section>
-          </div>
-        </section>
-
-        <!-- SEO Content & FAQ Section -->
-        <section class="pricing-strip" aria-label="Pricing">
-          <h2 class="pricing-title">Free to write. Pay only to refine.</h2>
-          <div class="pricing-grid">
-            <div class="pricing-card">
-              <p class="pricing-label">No account</p>
-              <p class="pricing-price">Free</p>
-              <ul class="pricing-features">
-                <li>Full job description, not a preview</li>
-                <li>Upload your old JD to auto-fill</li>
-                <li>Copy to LinkedIn and Word export</li>
-              </ul>
-            </div>
-            <div class="pricing-card pricing-card-featured">
-              <p class="pricing-label">Free account</p>
-              <p class="pricing-price"><span data-free-credits>20</span> <span class="pricing-unit">free refine credits</span></p>
-              <ul class="pricing-features">
-                <li>Type your own change request, 1 credit each</li>
-                <li>A failed refine returns the credit</li>
-              </ul>
-            </div>
-            <div class="pricing-card">
-              <p class="pricing-label">Need more?</p>
-              <p class="pricing-price">$5 <span class="pricing-unit">= 20 refines</span></p>
-              <ul class="pricing-features">
-                <li>$10 = 40 refines, $20 = 80 refines</li>
-                <li>One-time payment, no subscription</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section class="seo-guide-section" aria-label="About the LinkedIn Job Description Generator">
-          <div class="seo-guide-container">
-            <div class="seo-header">
-              <h2>How Our LinkedIn Job Description Generator & JD Writer Works</h2>
-              <p class="seo-lead">
-                A good LinkedIn job post needs specific duties, a real pay range, and wording that does not put people off.
-                This tool asks for those facts, writes the draft, then checks it against a fixed list of rules.
-              </p>
-            </div>
-
-            <div class="seo-steps-grid">
-              <div class="seo-step-card">
-                <div class="seo-step-num">01</div>
-                <h3>Guided Role Intake</h3>
-                <p>Answer focused questions about role objectives, responsibilities, required qualifications, and company perks. No blank-page syndrome.</p>
-              </div>
-
-              <div class="seo-step-card">
-                <div class="seo-step-num">02</div>
-                <h3>Real-Time AI Generation</h3>
-                <p>Watch your LinkedIn job post stream live with customizable tone settings (e.g. startup, professional, energetic) and requirements that are not in your answers are marked so you can check them.</p>
-              </div>
-
-              <div class="seo-step-card">
-                <div class="seo-step-num">03</div>
-                <h3>Refine, Copy & Export</h3>
-                <p>Use conversational refinement to tweak sections, copy plain text directly for LinkedIn, or export a styled Word (.docx) document.</p>
-              </div>
-            </div>
-
-            <div class="seo-faq-block">
-              <h2>Everything You Need to Know</h2>
-
-              <div class="seo-faq-list">
-                <details class="seo-faq-item" open>
-                  <summary><strong>What is the LinkedIn Job Description Generator & JD Writer?</strong></summary>
-                  <p>It is an AI LinkedIn JD writer and generator built specifically for recruiters, hiring managers, and startup founders. It turns brief intake notes into publication-ready LinkedIn job descriptions formatted with clean sections, bullet points, and equal-opportunity statements.</p>
-                </details>
-
-                <details class="seo-faq-item">
-                  <summary><strong>How do you keep the draft accurate?</strong></summary>
-                  <p>The AI is told to use only what you provide, and its output must match a fixed structure. Requirements that do not match your answers get a verify mark. No AI is perfect, so read the draft before you post it.</p>
-                </details>
-
-                <details class="seo-faq-item">
-                  <summary><strong>Can I export my job description to Microsoft Word or Google Docs?</strong></summary>
-                  <p>Yes. With one click on the "Export Word" button, you can download a formatted <code>.docx</code> file that opens perfectly in Microsoft Word, Apple Pages, or Google Docs.</p>
-                </details>
-
-                <details class="seo-faq-item">
-                  <summary><strong>Can I refine the generated draft?</strong></summary>
-                  <p>Yes. Enter instructions like "add 5+ years of experience requirement" or "make the tone more energetic" into the refinement box to update the draft iteratively without starting over.</p>
-                </details>
-              </div>
-            </div>
-
-            <!-- Free Templates Library Block -->
-            <div class="seo-templates-block">
-              <h2 class="seo-templates-title">Free LinkedIn Job Description Templates</h2>
-              <p class="seo-templates-intro">
-                Looking for pre-written job templates? Browse our library of copy-ready job descriptions optimized for LinkedIn hiring posts. Copy directly or customize with our AI generator in seconds:
-              </p>
-              <div class="seo-templates-chips">
-                <a href="/templates/software-engineer/" class="seo-template-pill">Software Engineer JD</a>
-                <a href="/templates/product-manager/" class="seo-template-pill">Product Manager JD</a>
-                <a href="/templates/data-scientist/" class="seo-template-pill">Data Scientist JD</a>
-                <a href="/templates/data-analyst/" class="seo-template-pill">Data Analyst JD</a>
-                <a href="/templates/devops-engineer/" class="seo-template-pill">DevOps Engineer JD</a>
-                <a href="/templates/marketing-manager/" class="seo-template-pill">Marketing Manager JD</a>
-                <a href="/templates/sales-development-representative/" class="seo-template-pill">SDR Job Description</a>
-                <a href="/templates/ui-ux-designer/" class="seo-template-pill">UI/UX Designer JD</a>
-                <a href="/templates/customer-success-manager/" class="seo-template-pill">Customer Success Manager JD</a>
-              </div>
-              <div>
-                <a href="/templates/" class="seo-templates-all-link">&rarr; Browse All Job Description Templates Directory</a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Site Footer -->
-        <footer class="app-footer">
-          <div class="footer-grid">
-            <div class="footer-brand">
-              <p class="footer-brand-name">LinkedInGenAI</p>
-              <p class="footer-blurb">Built for hiring teams, recruiters, and founders who want better LinkedIn job descriptions, faster.</p>
-            </div>
-            <nav class="footer-column" aria-label="Product">
-              <p class="footer-heading">Product</p>
-              <a href="/" class="footer-link">Generator</a>
-              <a href="/job-description-writer/" class="footer-link">Job description writer</a>
-              <a href="/free-job-description-generator/" class="footer-link">Free job description generator</a>
-              <a href="/templates/" class="footer-link">Templates</a>
-              <a href="/tools/" class="footer-link">All tools</a>
-              <a href="/architecture.html" class="footer-link">How it works</a>
-              <a href="/eval.html" class="footer-link">Model evaluation</a>
-              <button type="button" class="footer-link footer-link-button" data-footer-target="authorsView">Authors</button>
-            </nav>
-            <nav class="footer-column" aria-label="Resources">
-              <p class="footer-heading">Resources</p>
-              <a href="/linkedin-post-writer/" class="footer-link">LinkedIn post writer</a>
-              <a href="/resume-builder/" class="footer-link">Free resume builder</a>
-              <a href="/resume-job-match/" class="footer-link">Resume job match checker</a>
-              <a href="/job-description-bias-checker/" class="footer-link">Job description bias checker</a>
-              <a href="/how-to-write-a-job-description/" class="footer-link">How to write a job description</a>
-              <a href="/vs/chatgpt/" class="footer-link">ChatGPT vs job description generator</a>
-            </nav>
-          </div>
-          <p class="footer-copy">&copy; 2026 LinkedIn GenAI</p>
-        </footer>
-      </div>
-
-      <!-- Authors View -->
-      <div id="authorsView" class="page-view hidden">
-        <section class="simple-page-card simple-page-card-wide">
-          <h2 class="authors-title-gradient">Authors</h2>
-          <div id="authorsGrid" class="authors-grid">
-            <!-- Dynamically populated from data/authors.json -->
-          </div>
-        </section>
-      </div>
-    </main>
-
-    <!-- Auth Modal Overlay -->
-    <div id="authModal" class="modal-overlay hidden">
-      <div class="modal-content">
-        <button
-          id="closeModalBtn"
-          class="close-modal"
-          type="button"
-          aria-label="Close modal"
-        >
-          &times;
-        </button>
-
-        <!-- Login / Signup View -->
-        <div id="authView">
-          <h2 id="modalTitle">Sign In</h2>
-          <p id="modalSubtitle">Access the features and credits.</p>
-          <form id="modalAuthForm" class="modal-form">
-            <input
-              id="modalUsername"
-              type="text"
-              placeholder="Username"
-              autocomplete="username"
-              class="hidden"
-            />
-            <input
-              id="modalEmail"
-              type="email"
-              placeholder="Email"
-              autocomplete="email"
-              required
-            />
-            <div class="password-wrapper">
-              <input
-                id="modalPassword"
-                type="password"
-                placeholder="Password"
-                autocomplete="current-password"
-                required
-              />
-              <button
-                type="button"
-                class="toggle-password-btn"
-                aria-label="Toggle password visibility"
-              >
-                <svg
-                  class="eye-icon"
-                  viewBox="0 0 24 24"
-                  width="18"
-                  height="18"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    class="eye-open"
-                    d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
-                  />
-                  <circle cx="12" cy="12" r="3" />
-                  <line
-                    class="eye-slash hidden"
-                    x1="1"
-                    y1="1"
-                    x2="23"
-                    y2="23"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  />
-                </svg>
-              </button>
-            </div>
-            <button
-              id="modalForgotPasswordBtn"
-              class="link-button forgot-password-link"
-              type="button"
-            >
-              Forgot password?
-            </button>
-            <button id="modalSubmitBtn" class="primary-button" type="submit">
-              Sign In
-            </button>
-            <button id="modalToggleModeBtn" class="link-button" type="button">
-              Create account
-            </button>
-          </form>
-        </div>
-
-        <!-- OTP Verification View -->
-        <div id="otpView" class="hidden">
-          <h2>Verify Email</h2>
-          <p>Enter the 6-digit verification code sent to your email.</p>
-          <p class="modal-hint">Didn't receive it? Please check your <strong>spam</strong> or junk folder.</p>
-          <form id="modalOtpForm" class="modal-form">
-            <input
-              id="modalOtp"
-              type="text"
-              placeholder="Verification code"
-              required
-            />
-            <button id="modalOtpSubmitBtn" class="primary-button" type="submit">
-              Verify Code
-            </button>
-            <div class="otp-actions-row">
-              <button id="modalResendOtpBtn" class="link-button link-button-small" type="button">
-                Resend code
-              </button>
-              <button id="modalCancelOtpBtn" class="link-button link-button-small" type="button">
-                Back to Sign Up
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Reset Password View -->
-        <div id="resetPasswordView" class="hidden">
-          <h2>Reset Password</h2>
-          <p>
-            Enter the verification code sent to your email and your new
-            password.
-          </p>
-          <p class="modal-hint">Didn't receive it? Please check your <strong>spam</strong> or junk folder.</p>
-          <form
-            id="modalResetPasswordForm"
-            class="modal-form"
-            autocomplete="off"
-          >
-            <input
-              id="resetOtp"
-              type="text"
-              placeholder="Verification code"
-              required
-              autocomplete="one-time-code"
-            />
-            <div class="password-wrapper">
-              <input
-                id="resetNewPassword"
-                type="password"
-                placeholder="New Password"
-                required
-                minlength="6"
-                autocomplete="new-password"
-              />
-              <button
-                type="button"
-                class="toggle-password-btn"
-                aria-label="Toggle password visibility"
-              >
-                <svg
-                  class="eye-icon"
-                  viewBox="0 0 24 24"
-                  width="18"
-                  height="18"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    class="eye-open"
-                    d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
-                  />
-                  <circle cx="12" cy="12" r="3" />
-                  <line
-                    class="eye-slash hidden"
-                    x1="1"
-                    y1="1"
-                    x2="23"
-                    y2="23"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  />
-                </svg>
-              </button>
-            </div>
-            <button
-              id="modalResetPasswordSubmitBtn"
-              class="primary-button"
-              type="submit"
-            >
-              Reset Password
-            </button>
-            <button id="modalCancelResetBtn" class="link-button" type="button">
-              Back to Sign In
-            </button>
-          </form>
-        </div>
-
-        <div id="modalMessageBox" class="message-box hidden"></div>
-      </div>
+<section class="block gridbg rv" id="demo"><div class="wrap center">
+  <p class="eyebrow up1">Watch one draft get fixed</p>
+  <h2 class="up1" style="--d:.05s">From <em>"rockstar wanted"</em> to ready to post.</h2>
+  <p class="sub up1" style="--d:.1s">A brief goes in. A draft is checked, fixed and saved.</p>
+  <div class="demo-shell up1" style="--d:.18s">
+    <div class="stepper" id="stepper">
+      <button type="button"><span class="si">1</span>Brief<i></i></button><button type="button"><span class="si">2</span>Draft<i></i></button><button type="button"><span class="si">3</span>Check<i></i></button><button type="button"><span class="si">4</span>Fix<i></i></button><button type="button"><span class="si">5</span>Publish<i></i></button>
     </div>
-    <!-- Billing Modal Overlay -->
-    <div id="billingModal" class="modal-overlay hidden">
-      <div class="modal-content billing-modal" role="dialog" aria-modal="true" aria-labelledby="billingTitle">
-        <button
-          id="closeBillingModalBtn"
-          class="close-modal"
-          type="button"
-          aria-label="Close modal"
-        >
-          &times;
-        </button>
-
-        <div id="billingView">
-          <h2 id="billingTitle">Buy refine credits</h2>
-          <p class="modal-sub">
-            Generating is always free. Credits only pay for the refine requests you type yourself.
-          </p>
-          <div id="packList" class="pack-list"></div>
-          <ul class="billing-facts">
-            <li>1 credit = 1 refine. A failed refine is refunded automatically.</li>
-            <li>One-time payment, no subscription. Checkout is handled by Stripe.</li>
+    <div class="win" id="win">
+      <div class="chrome"><i></i><i></i><i></i><span class="url"><svg width="12" height="12" style="color:var(--green)"><use href="#ck"/></svg>linkedingenai.com/write</span><span class="tag plain" id="status"><i class="dot"></i><b>Ready</b></span><span class="tag plain ex">Example</span></div>
+      <div class="app">
+        <div class="brief">
+          <p class="ph2">Your brief</p>
+          <label>Role title</label><div class="f" id="fRole"><span></span></div>
+          <label>Must-have skills</label><div class="f tall" id="fSkill"><span></span></div>
+          <label>Tone</label><div class="tones"><b>Professional</b><span>Casual</span></div>
+          <label>Pay range</label><div class="f" id="fPay"><span></span></div>
+          <div class="gen" id="gen">Generate draft</div>
+        </div>
+        <div class="doc" id="doc">
+          <div class="dochead"><div><h4>Senior Data Analyst</h4><p class="meta">Remote, United States</p></div><div class="acts"><span class="mbtn" id="bCopy">Copy</span><span class="mbtn" id="bWord">Word</span></div></div>
+          <div class="empty" id="empty"><span class="ico"><svg width="20" height="20"><use href="#fl"/></svg></span>Your draft appears here</div>
+          <div class="body">
+            <div class="ln"><p class="sec">About the role</p><p>We need a <span class="w1" id="w1">rockstar</span> analyst to turn sales data into weekly reports.</p></div>
+            <div class="ln"><p class="sec">Responsibilities</p><ul><li>Build dashboards in Tableau</li><li><span class="w1" id="w2">Dominate</span> our data backlog</li><li>Report to the Head of Data</li></ul></div>
+            <div class="ln"><p class="sec">Requirements</p><ul><li>Strong SQL and one scripting language</li><li>Clear written updates</li></ul></div>
+            <div class="ln"><p class="sec">Pay range</p><p><span class="w1" id="w3">Not listed</span></p></div>
+          </div>
+          <div class="scan" id="scan"></div>
+        </div>
+        <aside class="side">
+          <div class="mini scorebox"><div class="ring" id="dRing" style="--s:82px;--c:var(--abar)"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b id="dNum">0</b></div><div><span class="tag plain" id="dTag"><i class="dot"></i>Waiting</span><p>Quality score</p></div><span class="gain" id="gain"></span></div>
+          <div class="meters">
+            <div class="mt"><p>Wording<b id="m1v"></b></p><div class="bar"><i id="m1"></i></div></div>
+            <div class="mt"><p>Sections<b id="m2v"></b></p><div class="bar"><i id="m2"></i></div></div>
+            <div class="mt"><p>Pay<b id="m3v"></b></p><div class="bar"><i id="m3"></i></div></div>
+          </div>
+          <ul class="log">
+            <li id="l1"><i class="st">!</i><div><b>"Rockstar"</b><span>Hype word</span></div></li>
+            <li id="l2"><i class="st">!</i><div><b>"Dominate"</b><span>Reads as gender-coded</span></div></li>
+            <li id="l3"><i class="st">!</i><div><b>No pay range</b><span>Add what you can share</span></div></li>
           </ul>
-        </div>
-
-        <div id="billingMessageBox" class="message-box hidden"></div>
+        </aside>
       </div>
+      <div class="pop" id="pop"><span class="tag w" id="popTag">Hype word</span><p><s id="popOld">rockstar</s><span>→</span><b id="popNew">skilled</b></p><div class="apply" id="apply">Apply fix</div></div>
+      <div class="dl" id="dl"><span class="ico"><svg width="18" height="18"><use href="#fl"/></svg></span><div><b>job-post.docx</b><small id="dlt">Preparing file</small><div class="bar"><i></i></div></div></div>
+      <div class="toast" id="toast"><svg width="14" height="14"><use href="#ck"/></svg>Copied. Paste it into LinkedIn.</div>
+      <div class="burst" id="burst"></div>
+      <div class="cursor" id="cur" aria-hidden="true"><span></span><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2l17 9.2-7.6 1.7-3.9 7z" fill="#0b1a2e" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
     </div>
+  </div>
+</div></section>
 
-    <!-- Username Edit Modal Overlay -->
-    <div id="usernameModal" class="modal-overlay hidden">
-      <div class="modal-content">
-        <button
-          id="closeUsernameModalBtn"
-          class="close-modal"
-          type="button"
-          aria-label="Close modal"
-        >
-          &times;
-        </button>
+<section class="block white" id="how"></section>
+<section class="block" id="limits"></section>
+<section class="block gridbg" id="eval"></section>
 
-        <div>
-          <h2>Change Username</h2>
-          <p class="modal-sub">Update your display name.</p>
-          <form id="modalUsernameForm" class="modal-form" autocomplete="off">
-            <input
-              id="newUsernameInput"
-              type="text"
-              placeholder="New Username"
-              required
-            />
-            <button id="saveUsernameBtn" class="primary-button" type="submit">
-              Save
-            </button>
-          </form>
-        </div>
-
-        <div id="usernameMessageBox" class="message-box hidden"></div>
-      </div>
+<section class="block white rv" id="tools"><div class="wrap two">
+  <div>
+    <p class="eyebrow up1">Free tools</p>
+    <h2 class="up1" style="--d:.05s">Check the post <em>before you publish.</em></h2>
+    <div class="tools up1" style="--d:.12s" id="picker">
+      <button class="tool on" type="button"><b>Bias checker</b><span>Runs in your browser</span></button><button class="tool" type="button"><b>Pay transparency</b><span>Rules by location</span></button>
+      <button class="tool" type="button"><b>Interview kit</b><span>Questions and scoring sheet</span></button><button class="tool" type="button"><b>Resume job match</b><span>Your text is not saved</span></button>
     </div>
+    <div class="row-btns up1" style="--d:.18s"><a class="btn btn-main" href="/tools/">See all tools <span class="arr">→</span></a><a class="btn" href="#price">See pricing</a></div>
+  </div>
+  <div class="panel up1" style="--d:.2s"><div class="ph"><span id="pTitle">Bias checker</span><span class="tag plain">Example</span></div><div class="pb" id="pBody" aria-live="polite"></div></div>
+</div></section>
 
-    <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
-    <div id="turnstileBox" style="position:fixed;right:16px;bottom:16px;z-index:60"></div>
-    <script src="app.js?v=blue-v1"></script>
-    <script src="features.js?v=tools-v2"></script>
-  </body>
+<section class="block rv" id="price"><div class="wrap">
+  <div class="center"><h2 class="up1">Free to write. <em>Pay only to refine.</em></h2><p class="sub up1" style="--d:.06s">No subscription. One refine uses one credit.</p></div>
+  <div class="plans">
+    <div class="plan up1" style="--d:.1s"><div class="top2"><h3>No account</h3></div><p class="price">$0</p><p class="d">Write and export right away.</p><ul><li><svg width="14" height="14"><use href="#ck"/></svg>Full job description</li><li><svg width="14" height="14"><use href="#ck"/></svg>Upload your old one</li><li><svg width="14" height="14"><use href="#ck"/></svg>Copy and Word export</li><li class="no"><svg width="14" height="14"><use href="#mn"/></svg>Typed change requests</li></ul><a class="btn" href="/write/">Start writing</a></div>
+    <div class="plan up1" style="--d:.2s"><div class="top2"><h3>Free account</h3><span class="tag">20 credits</span></div><p class="price">$0</p><p class="d">Ask for changes in your own words.</p><ul><li><svg width="14" height="14"><use href="#ck"/></svg>Everything without an account</li><li><svg width="14" height="14"><use href="#ck"/></svg>20 free refine credits</li><li><svg width="14" height="14"><use href="#ck"/></svg>Typed change requests</li><li><svg width="14" height="14"><use href="#ck"/></svg>A failed refine returns the credit</li></ul><a class="btn" href="/write/?signin=1">Sign up free</a></div>
+    <div class="plan hot up1" style="--d:.3s"><div class="top2"><h3>More credits</h3><span class="tag">One time</span></div><p class="price"><span id="amt">$5</span><small id="yld">20 refines</small></p><div class="packs" id="packs"><button type="button" class="on" data-a="$5" data-y="20 refines">20</button><button type="button" data-a="$10" data-y="40 refines">40</button><button type="button" data-a="$20" data-y="80 refines">80</button></div><ul><li><svg width="14" height="14"><use href="#ck"/></svg>Pick a pack above</li><li><svg width="14" height="14"><use href="#ck"/></svg>No subscription</li><li><svg width="14" height="14"><use href="#ck"/></svg>A failed refine returns the credit</li></ul><a class="btn btn-aqua" href="/write/?signin=1">Sign in to buy</a></div>
+  </div>
+</div></section>
+
+<section class="block white rv" id="compare"><div class="wrap">
+  <p class="eyebrow up1">Why not just a chatbot?</p>
+  <h2 class="up1" style="--d:.05s">Chatbots write well. <em>Hiring needs checks.</em></h2>
+  <div class="tbl up1" style="--d:.12s"><table><thead><tr><th></th><th>A general chatbot</th><th>LinkedInGenAI</th></tr></thead><tbody><tr><td>Starting out</td><td><div><i class="mk"><svg width="12" height="12"><use href="#mn"/></svg></i>You write the prompt</div></td><td><div><i class="mk"><svg width="12" height="12"><use href="#ck"/></svg></i>Focused questions, or upload a file</div></td></tr><tr><td>Pay range</td><td><div><i class="mk"><svg width="12" height="12"><use href="#mn"/></svg></i>Comes from the model's text</div></td><td><div><i class="mk"><svg width="12" height="12"><use href="#ck"/></svg></i>Printed from the numbers you type</div></td></tr><tr><td>Wording</td><td><div><i class="mk"><svg width="12" height="12"><use href="#mn"/></svg></i>Checked if you ask</div></td><td><div><i class="mk"><svg width="12" height="12"><use href="#ck"/></svg></i>Same rule check on every draft</div></td></tr><tr><td>Unsupported claims</td><td><div><i class="mk"><svg width="12" height="12"><use href="#mn"/></svg></i>You spot them yourself</div></td><td><div><i class="mk"><svg width="12" height="12"><use href="#ck"/></svg></i>Requirements get a verify mark</div></td></tr><tr><td>Handover</td><td><div><i class="mk"><svg width="12" height="12"><use href="#mn"/></svg></i>Copy and format yourself</div></td><td><div><i class="mk"><svg width="12" height="12"><use href="#ck"/></svg></i>Copy to LinkedIn or download Word</div></td></tr></tbody></table></div>
+</div></section>
+
+<section class="block gridbg rv" id="faq"><div class="wrap narrow">
+  <h2 class="up1 center" style="margin-bottom:26px">Everything You <em>Need to Know</em></h2>
+  <div class="up1" style="--d:.08s">
+  <details open><summary>What is the LinkedIn Job Description Generator & JD Writer?<span class="pm"><svg width="13" height="13"><use href="#pl"/></svg></span></summary><p>It is an AI LinkedIn JD writer and generator built specifically for recruiters, hiring managers, and startup founders. It turns brief intake notes into publication-ready LinkedIn job descriptions formatted with clean sections, bullet points, and equal-opportunity statements.</p></details>
+  <details><summary>How do you keep the draft accurate?<span class="pm"><svg width="13" height="13"><use href="#pl"/></svg></span></summary><p>The AI is told to use only what you provide, and its output must match a fixed structure. Requirements that do not match your answers get a verify mark. No AI is perfect, so read the draft before you post it.</p></details>
+  <details><summary>Can I export my job description to Microsoft Word or Google Docs?<span class="pm"><svg width="13" height="13"><use href="#pl"/></svg></span></summary><p>Yes. With one click on the "Export Word" button, you can download a formatted <code>.docx</code> file that opens perfectly in Microsoft Word, Apple Pages, or Google Docs.</p></details>
+  <details><summary>Can I refine the generated draft?<span class="pm"><svg width="13" height="13"><use href="#pl"/></svg></span></summary><p>Yes. Enter instructions like "add 5+ years of experience requirement" or "make the tone more energetic" into the refinement box to update the draft iteratively without starting over.</p></details>
+  </div>
+</div></section>
+
+<section class="block white rv" id="templates">
+  <div class="wrap">
+    <h2 class="up1">How Our LinkedIn Job Description Generator & JD Writer Works</h2>
+    <p class="lead up1" style="--d:.06s">A good LinkedIn job post needs specific duties, a real pay range, and wording that does not put people off. This tool asks for those facts, writes the draft, then checks it against a fixed list of rules.</p>
+    <ol class="guide"><li class="up1" style="--d:0.12s"><span>1</span><h3>Guided Role Intake</h3><p>Answer focused questions about role objectives, responsibilities, required qualifications, and company perks. No blank-page syndrome.</p></li><li class="up1" style="--d:0.20s"><span>2</span><h3>Real-Time AI Generation</h3><p>Watch your LinkedIn job post stream live with customizable tone settings (e.g. startup, professional, energetic) and requirements that are not in your answers are marked so you can check them.</p></li><li class="up1" style="--d:0.28s"><span>3</span><h3>Refine, Copy & Export</h3><p>Use conversational refinement to tweak sections, copy plain text directly for LinkedIn, or export a styled Word (.docx) document.</p></li></ol>
+    <div class="tpl-head up1"><h3>Free LinkedIn Job Description Templates</h3><p class="lead">Looking for pre-written job templates? Browse our library of copy-ready job descriptions optimized for LinkedIn hiring posts. Copy directly or customize with our AI generator in seconds:</p></div>
+  </div>
+  <div class="marq"><div class="track" id="track"><a class="tpl" href="/templates/software-engineer/"><b>Software Engineer JD</b><span class="kw"><span class="tag">Backend</span><span class="tag">APIs</span><span class="tag">Testing</span></span><span class="link">Use template <span class="arr">→</span></span></a><a class="tpl" href="/templates/product-manager/"><b>Product Manager JD</b><span class="kw"><span class="tag">Roadmap</span><span class="tag">Research</span><span class="tag">Metrics</span></span><span class="link">Use template <span class="arr">→</span></span></a><a class="tpl" href="/templates/data-scientist/"><b>Data Scientist JD</b><span class="kw"><span class="tag">Python</span><span class="tag">Modelling</span><span class="tag">SQL</span></span><span class="link">Use template <span class="arr">→</span></span></a><a class="tpl" href="/templates/data-analyst/"><b>Data Analyst JD</b><span class="kw"><span class="tag">SQL</span><span class="tag">Dashboards</span><span class="tag">Excel</span></span><span class="link">Use template <span class="arr">→</span></span></a><a class="tpl" href="/templates/devops-engineer/"><b>DevOps Engineer JD</b><span class="kw"><span class="tag">CI/CD</span><span class="tag">Cloud</span><span class="tag">On-call</span></span><span class="link">Use template <span class="arr">→</span></span></a><a class="tpl" href="/templates/marketing-manager/"><b>Marketing Manager JD</b><span class="kw"><span class="tag">Campaigns</span><span class="tag">Content</span><span class="tag">Budget</span></span><span class="link">Use template <span class="arr">→</span></span></a><a class="tpl" href="/templates/sales-development-representative/"><b>SDR Job Description</b><span class="kw"><span class="tag">Outreach</span><span class="tag">CRM</span><span class="tag">Pipeline</span></span><span class="link">Use template <span class="arr">→</span></span></a><a class="tpl" href="/templates/ui-ux-designer/"><b>UI/UX Designer JD</b><span class="kw"><span class="tag">Figma</span><span class="tag">Prototypes</span><span class="tag">Research</span></span><span class="link">Use template <span class="arr">→</span></span></a><a class="tpl" href="/templates/customer-success-manager/"><b>Customer Success Manager JD</b><span class="kw"><span class="tag">Onboarding</span><span class="tag">Renewals</span><span class="tag">Support</span></span><span class="link">Use template <span class="arr">→</span></span></a></div></div>
+  <div class="wrap"><div class="list up1"><a href="/templates/">Browse All Job Description Templates Directory <span class="arr">→</span></a><a href="/how-to-write-a-job-description/">How to write a job description <span class="arr">→</span></a><a href="/vs/chatgpt/">ChatGPT vs job description generator <span class="arr">→</span></a><a href="/job-description-writer/">Job description writer <span class="arr">→</span></a><a href="/free-job-description-generator/">Free job description generator <span class="arr">→</span></a><a href="#how">How it works <span class="arr">→</span></a></div></div>
+</section>
+
+<section class="block gridbg rv" id="authors"><div class="wrap">
+  <div class="ahead"><div><p class="eyebrow up1">Authors</p><h2 class="up1" style="--d:.05s">Built by two people, <em>not a big team.</em></h2></div>
+  <p class="sub up1" style="--d:.1s">One tests the models and runs the backend. One shapes the screens and the data.</p></div>
+  <div class="people" id="people"><p class="fail">Loading authors...</p></div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="cta">
+    <div><p class="ck2">Free to write</p><h2>Your next hire <em>starts here.</em></h2><ul><li>A full draft, not a preview</li><li>No account needed</li><li>Copy or export to Word</li></ul></div>
+    <form class="cr" action="/write/" method="get" data-role-form><label for="ctaRole">Which role are you hiring for?</label><div class="cin"><input id="ctaRole" name="role" placeholder="e.g. Senior Data Analyst" autocomplete="off"><button class="btn btn-white">Start the draft <span class="arr">→</span></button></div><div class="cchips"><button type="button">Software Engineer</button><button type="button">Product Manager</button><button type="button">UI/UX Designer</button><button type="button">DevOps Engineer</button></div><p class="cnote">Then answer a few questions about the work. Guests have a daily limit.</p></form>
+  </div>
+  <div class="cols"><div class="brand"><a class="logo" href="/"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a><p>Write LinkedIn job descriptions that say what the work is, then check them before you post.</p><p class="made">Made by <a href="/#authors">Phong Nguyen and Huy Phan</a></p></div><nav aria-label="Product"><b>Product</b><a href="/write/">Generator</a><a href="/job-description-writer/">Job description writer</a><a href="/free-job-description-generator/">Free job description generator</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Model evaluation</a></nav><nav aria-label="Free tools"><b>Free tools</b><a href="/tools/">All tools</a><a href="/job-description-bias-checker/">Bias checker</a><a href="/pay-transparency-checker/">Pay transparency checker</a><a href="/interview-kit/">Interview kit</a><a href="/resume-builder/">Resume builder</a><a href="/resume-job-match/">Resume job match</a><a href="/headline-about-writer/">Headline and About writer</a><a href="/linkedin-post-writer/">LinkedIn post writer</a></nav><nav aria-label="Templates"><b>Templates</b><a href="/templates/software-engineer/">Software Engineer</a><a href="/templates/product-manager/">Product Manager</a><a href="/templates/data-scientist/">Data Scientist</a><a href="/templates/data-analyst/">Data Analyst</a><a href="/templates/marketing-manager/">Marketing Manager</a><a href="/templates/">All templates</a></nav><nav aria-label="Resources"><b>Resources</b><a href="/how-to-write-a-job-description/">How to write a job description</a><a href="/vs/chatgpt/">ChatGPT comparison</a><a href="/#faq">Questions</a><a href="/#authors">Authors</a></nav></div>
+  <div class="legal"><p>© 2026 LinkedInGenAI</p><p>Not affiliated with LinkedIn Corporation.</p><a href="#hd">Back to top ↑</a></div>
+</div></footer>
+<script src="/site.js?v=blue-1"></script>
+<script src="/home.js?v=blue-1"></script>
+</body>
 </html>

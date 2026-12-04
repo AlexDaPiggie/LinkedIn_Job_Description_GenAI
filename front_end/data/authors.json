@@ -3,6 +3,7 @@
     "name": "Phong Nguyen",
     "role": "Backend & AI Engineering",
     "desc": "Builds the backend, APIs and database.\nTests and picks the AI models, keeps their answers accurate, and shapes the UI/UX with AI agents.",
+    "skills": ["Backend", "APIs", "Database", "Model testing"],
     "image": "images/phong.jpg",
     "contacts": [
       { "label": "Github", "url": "https://github.com/AlexDaPiggie" },
@@ -17,6 +18,7 @@
     "name": "Huy Phan",
     "role": "Web Developing & Database",
     "desc": "Developing the Web's UI & UX, Designing the original structure of databases",
+    "skills": ["Interface", "User experience", "Database design"],
     "image": "images/huy.jpg",
     "contacts": [
       { "label": "Github", "url": "https://github.com/hertzy-da-poet" },

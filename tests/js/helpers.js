@@ -10,9 +10,9 @@ const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m
 
 // Outer HTML of the first <tag> carrying the class, nested tags of the same name included.
 function block(html, tag, className) {
-  const open = new RegExp(`<${tag}\b[^>]*class="(?:[^"]* )?${className}(?: [^"]*)?"[^>]*>`).exec(html);
+  const open = new RegExp(`<${tag}\\b[^>]*class="(?:[^"]* )?${className}(?: [^"]*)?"[^>]*>`).exec(html);
   if (!open) throw new Error(`no <${tag} class="${className}">`);
-  const tags = new RegExp(`<${tag}\b|</${tag}>`, "g");
+  const tags = new RegExp(`<${tag}\\b|</${tag}>`, "g");
   tags.lastIndex = open.index;
   let depth = 0;
   for (let m = tags.exec(html); m; m = tags.exec(html)) {

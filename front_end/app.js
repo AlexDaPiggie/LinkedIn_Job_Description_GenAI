@@ -1867,35 +1867,6 @@ document.querySelectorAll(".toggle-password-btn").forEach(btn => {
   });
 });
 
-// SPA routing logic
-const navLinks = document.querySelectorAll(".nav-link");
-const pageViews = document.querySelectorAll(".page-view");
-
-navLinks.forEach(link => {
-  link.addEventListener("click", () => {
-    const target = link.dataset.target;
-    navLinks.forEach(l => l.classList.toggle("active", l === link));
-    pageViews.forEach(view => view.classList.toggle("hidden", view.id !== target));
-    document.body.classList.toggle("authors-active", target === "authorsView");
-
-    requestAnimationFrame(() => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  });
-});
-
-// Footer links that switch views reuse the header navigation buttons
-document.querySelectorAll("[data-footer-target]").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelector(`.nav-link[data-target="${button.dataset.footerTarget}"]`)?.click();
-  });
-});
-
-// Deep link from other pages: /#authors opens the Authors view
-if (window.location.hash === "#authors") {
-  document.querySelector('.nav-link[data-target="authorsView"]')?.click();
-}
-
 // Scroll event for glassmorphism nav bar
 window.addEventListener("scroll", () => {
   const navBar = document.querySelector(".nav-bar");
@@ -2019,60 +1990,12 @@ if (elements.docUploadBox && elements.docFileInput) {
 }
 
 
-// Load and render authors from JSON
-async function loadAuthors() {
-  const grid = document.getElementById("authorsGrid");
-  if (!grid) return;
-  
-  try {
-    const response = await fetch("data/authors.json");
-    if (!response.ok) throw new Error("Failed to load authors data");
-    const authors = await response.json();
-    
-    const parseEmojis = (text) => {
-      if (!text) return "";
-      return text
-        .replace(/:cursed_tears:/g, `<img src="images/cursed_tears.png" class="inline-emoji" alt="cursed tears" />`)
-        .replace(/:skull-cry:/g, `<img src="images/skull-cry.png" class="inline-emoji" alt="skull-cry" />`);
-    };
-    
-    grid.innerHTML = authors.map(author => `
-      <div class="author-card">
-        <div class="author-photo-wrapper">
-          <img class="author-photo" src="${author.image}" alt="${author.name}" onerror="this.style.display='none';" />
-          <div class="author-photo-fallback">${author.name.split(' ')[0]}'s Photo<br><span style="font-size: 11px; opacity: 0.7;">${author.image}</span></div>
-        </div>
-        <h3>${author.name}</h3>
-        <p class="author-role">${author.role}</p>
-        <p class="author-desc">${author.desc}</p>
-        <div class="author-contacts">
-          ${author.contacts.map(c => `
-            <a href="${c.url}" ${c.url.startsWith('http') ? 'target="_blank"' : ''} class="contact-link">${c.label}</a>
-          `).join('')}
-        </div>
-        ${author.donation_qr ? `
-          <div class="author-donation">
-            <p class="donation-caption">"${parseEmojis(author.donation_caption)}"</p>
-            <a href="${author.donation_url}" target="_blank" class="qr-link" title="Click or scan to support">
-              <img src="${author.donation_qr}" alt="Donate QR" class="donation-qr" />
-            </a>
-          </div>
-        ` : ""}
-      </div>
-    `).join("");
-  } catch (error) {
-    console.error("Error loading authors:", error);
-    grid.innerHTML = `<p style="grid-column: span 2; text-align: center; color: var(--ink-soft);">Failed to load authors.</p>`;
-  }
-}
-
 checkApi();
 renderRailPin();
 loadConfig();
 loadSession().then(() => configPromise).then(handleCheckoutReturn);
 loadSession().then(openSignInFromLink);
 loadQuestions();
-loadAuthors();
 
 window.addEventListener("resize", adjustRailPosition);
 window.addEventListener("scroll", adjustRailPosition, { passive: true });
