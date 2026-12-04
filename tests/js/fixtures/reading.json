@@ -1,0 +1,382 @@
+[
+  {
+    "page": "front_end/how-to-write-a-job-description/index.html",
+    "title": "How to Write a Job Description (Step-by-Step + Example) | LinkedInGenAI",
+    "canonical": "https://www.linkedingenai.com/how-to-write-a-job-description/",
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.linkedingenai.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "How to Write a Job Description",
+                "item": "https://www.linkedingenai.com/how-to-write-a-job-description/"
+              }
+            ]
+          },
+          {
+            "@type": "Article",
+            "headline": "How to Write a Job Description (Step-by-Step + Example)",
+            "datePublished": "2026-11-25",
+            "dateModified": "2026-11-25",
+            "author": {
+              "@type": "Organization",
+              "name": "LinkedIn GenAI",
+              "url": "https://www.linkedingenai.com/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "LinkedIn GenAI",
+              "url": "https://www.linkedingenai.com/"
+            },
+            "mainEntityOfPage": "https://www.linkedingenai.com/how-to-write-a-job-description/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How long should a job description be?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For most roles, about 300 to 700 words. Long enough to cover duties, requirements, pay and benefits, short enough to read on a phone. Keep each list to 8 bullets or fewer."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the difference between a job description and a job posting?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A job description is the internal record of what a role does and needs. A job posting is the public ad written to attract candidates. In practice, most companies post a job description written in a candidate-friendly way."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should I include salary in a job description?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, where you can. Posts with pay tend to get more applicants, and a growing list of places require a pay range, including California, Colorado, Washington, New York, and parts of Canada and the EU. Rules have size thresholds and exceptions, so check your location."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How many requirements should a job description have?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Three to six real must-haves, plus a few nice-to-haves in a separate list. Long requirement lists put off qualified people who do not tick every box."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can AI write a job description?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. AI is good at turning notes into a clean draft. Give it real facts, tell it not to invent pay or requirements, and review the result. A dedicated generator does this for you and checks the wording."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "text": "Guide How to Write a Job Description A good job description does two jobs: it tells the right people \"this is for you\" and tells everyone else to keep looking. This guide covers what to include, a full example, a checklist and the wording to avoid. Contents Before you write The 8 sections to include Full example Wording to avoid Pay transparency Checklist before you post FAQ 1. Before you write: get the facts Most weak job descriptions are weak because the facts were never agreed. Spend 15 minutes with the hiring manager and answer these first: Why does this role exist? New team, backfill, growth? What problem should be solved in 6-12 months? What will they actually do each week? 3-6 concrete activities, not a list of traits. What is truly required on day one? If you would interview someone without it, it is a nice-to-have. Team and reporting line. Team size, who they report to, who they work with most. Pay range and benefits. Approved numbers, not \"competitive\". Location and schedule. Remote, hybrid (how many days), on-site, time zones. With these answers, the writing is the easy part. 2. The 8 sections to include Job title Use the title people search for. \"Customer Support Lead\" beats \"Customer Happiness Hero\". Add seniority (Junior, Senior, Lead) and keep internal level codes out. About the company Two or three sentences: what you do, for whom, and one specific fact (size, stage, customers). Skip the history. About the role Why the role exists and what success looks like. This is the most read paragraph, so be specific: \"You will own onboarding for our 200 new B2B customers a month\" says more than \"drive customer success\". Responsibilities 4-8 bullets. Start each with a verb, describe outcomes or real tasks, and put the most important first. Requirements 3-6 true must-haves. Name skills and tools, not personality types. If you ask for a degree, add \"or equivalent experience\" unless it is legally required. Do not ask for 3+ years on an entry-level title. Nice to have Keep these separate. Many qualified people skip a post if they miss one listed requirement, so moving extras here widens your pool. Pay and benefits A real pay range and the benefits people care about: time off, health cover, remote setup, learning budget, parental leave. Be concrete: \"25 days paid leave\" beats \"generous PTO\". Equal opportunity statement A short statement that you hire without regard to protected characteristics, and how to ask for accommodations during the process. 3. Full example Customer Support Lead (Remote, US) About us [Company] makes scheduling software for 3,000 dental clinics across the US. We are a team of 60, fully remote. About the role Our support team has grown to six agents and needs a lead. You will run the day-to-day queue, coach the team and turn what customers tell us into fixes with product. In your first year, success means a first-response time under 2 hours and a help center customers actually use. What you will do Run the daily support queue and keep response times on target. Coach agents through weekly 1:1s and ticket reviews. Own the help center: write, update and retire articles based on ticket trends. Report CSAT and ticket trends every week and agree fixes with product. Handle escalations from our largest clinic groups. What you bring 3+ years in customer support, including 1+ year leading or coaching people. Hands-on experience with Zendesk or a similar help desk. Clear, friendly written English. Nice to have Basic SQL for pulling your own reports. Experience supporting healthcare or B2B SaaS customers. Pay and benefits $70,000 - $85,000 per year. Health, dental and vision cover. 4-day weeks in August. $1,000 yearly learning budget. Equal opportunity [Company] is an equal opportunity employer. If you need an accommodation during the process, tell us and we will make it work. About 300 words, every bullet specific, pay stated, and nothing a reader has to guess. Need one for a different role? See the job description templates or generate one from your notes . 4. Wording to avoid Some words quietly shrink your applicant pool: Hype: rockstar, ninja, guru, self-starter, work hard play hard, fast-paced environment. They say nothing concrete. Strongly masculine-coded words: dominant, aggressive, fearless, competitive. Research by Gaucher, Friesen and Kay (2011) found ads heavy in these words were less appealing to women. Age-coded phrases: digital native, recent graduate, young team, high energy. Exclusionary terms: native English speaker (use \"fluent in English\"), culture fit, salesman, chairman, guys. Not sure about your draft? Paste it into the free job description bias checker . It runs in your browser and flags all of these. 5. Pay transparency A growing number of places require a pay range in the job ad. As of late 2026 these include California, Colorado, Washington, New York State and New York City, with Virginia from July 2026, British Columbia and Ontario in Canada, and the EU under the Pay Transparency Directive (2023/970), where national rules are still rolling out. Most have employer-size thresholds and exceptions. Even where it is not required, a real range saves time on both sides and tends to bring more applicants. Ranges that are very wide (like $50,000 - $150,000) look like a dodge, so keep them honest. This is a summary, not legal advice. Laws change often. Check the rules for where the job is based and where you hire from. 6. Checklist before you post Title is the term people search for, with seniority. First paragraph says why the role exists and what success looks like. 4-8 responsibilities, each starting with a verb. 3-6 real must-haves. Extras moved to nice-to-have. Degree asks say \"or equivalent experience\". Years asked for match the seniority of the title. Pay range included and realistic. Location, remote policy and schedule are clear. No hype, age-coded or exclusionary wording. Equal opportunity and accommodation statement at the end. Under about 700 words and easy to scan on a phone. Let the generator do the checklist for you Answer a few questions and get a draft that follows this guide, with every item checked. Free, no account. Write my job description Frequently asked questions How long should a job description be? For most roles, about 300 to 700 words. Long enough to cover duties, requirements, pay and benefits, short enough to read on a phone. Keep each list to 8 bullets or fewer. What is the difference between a job description and a job posting? A job description is the internal record of what a role does and needs. A job posting is the public ad written to attract candidates. In practice, most companies post a job description written in a candidate-friendly way. Should I include salary in a job description? Yes, where you can. Posts with pay tend to get more applicants, and a growing list of places require a pay range, including California, Colorado, Washington, New York, and parts of Canada and the EU. Rules have size thresholds and exceptions, so check your location. How many requirements should a job description have? Three to six real must-haves, plus a few nice-to-haves in a separate list. Long requirement lists put off qualified people who do not tick every box. Can AI write a job description? Yes. AI is good at turning notes into a clean draft. Give it real facts, tell it not to invent pay or requirements, and review the result. A dedicated generator does this for you and checks the wording. See ChatGPT vs a job description generator . Related Free tool Job Description Bias Checker Paste your draft and check the wording in seconds. Check wording Templates Job Description Templates Copy-ready job descriptions for engineering, data, product, sales and more. Browse templates Comparison ChatGPT vs a Generator When to use ChatGPT, when to use a dedicated tool, and a prompt that works. Compare"
+  },
+  {
+    "page": "front_end/vs/chatgpt/index.html",
+    "title": "ChatGPT vs a Job Description Generator - Which to Use | LinkedInGenAI",
+    "canonical": "https://www.linkedingenai.com/vs/chatgpt/",
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.linkedingenai.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "ChatGPT vs Job Description Generator",
+                "item": "https://www.linkedingenai.com/vs/chatgpt/"
+              }
+            ]
+          },
+          {
+            "@type": "Article",
+            "headline": "ChatGPT vs a Job Description Generator: Which Should You Use?",
+            "datePublished": "2026-11-25",
+            "dateModified": "2026-11-25",
+            "author": {
+              "@type": "Organization",
+              "name": "LinkedIn GenAI",
+              "url": "https://www.linkedingenai.com/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "LinkedIn GenAI",
+              "url": "https://www.linkedingenai.com/"
+            },
+            "mainEntityOfPage": "https://www.linkedingenai.com/vs/chatgpt/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can ChatGPT write a good job description?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, if you give it the facts. With a detailed prompt it can write a solid draft. The common problems are made-up requirements or pay, a different structure each time, and wording that is generic or biased unless you ask it to check."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why use a job description generator instead of ChatGPT?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A dedicated generator asks for the facts a job post needs, keeps the same structure every time, never invents pay, flags requirements you did not give, and runs a fixed bias and wording check. That saves prompt work and review time, especially when you write many job posts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is ChatGPT free for job descriptions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ChatGPT has a free plan with usage limits and paid plans. The LinkedInGenAI generator is free to write, check, copy and export with no account. Only custom refine requests use credits."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use both?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Many people generate a structured draft with a dedicated tool, then use ChatGPT for extra tasks like interview questions or an outreach message. You can also paste a ChatGPT draft into the free bias checker."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "text": "Comparison ChatGPT vs a Job Description Generator ChatGPT can write a job description. So can a dedicated tool. The difference is in what you have to check afterwards. Here is an honest comparison, including when ChatGPT is the better choice. Short answer Use ChatGPT if you write a job post once in a while, enjoy tweaking prompts, and will carefully review every line yourself. Use a job description generator if you write job posts often, want the same format every time, and do not want to double-check for invented requirements, made-up pay or biased wording. Side by side ChatGPT LinkedInGenAI generator Input Free-form prompt. Quality depends on what you remember to include. Guided questions for the facts a job post needs. Or upload an old job description to auto-fill. Structure Changes between chats and prompts. Same sections every time, checked against a fixed schema. Pay May guess a salary if you do not give one. Never writes pay numbers. Your range appears exactly as typed. Added requirements Can add degrees, tools or years you did not ask for, with no warning. Requirements not in your answers get a \"verify\" mark. Bias check Only if you ask, and results vary between runs. Rule-based check on every draft: gender-coded, age-coded, exclusionary, filler, missing pay. Same input, same check result No Yes. Word lists, not a second AI. Editing Ask again in chat. One-click tweaks, rewrite one section, undo. Custom changes use a credit. Export Copy and fix formatting by hand. Copy plain text for LinkedIn, or one-click Word (.docx). Other tasks Can also write interview questions, outreach emails, offer letters. Focused on job descriptions only. Cost Free plan with limits, or paid plan. Free to write with no account. Credits only for custom refines. The 3 problems to watch for with ChatGPT 01 Made-up details Ask for a \"Senior Data Analyst job description\" with no other facts and you get a confident list of tools, years and degrees that may not match your team. Each one narrows your candidate pool. Some can even create legal problems, like a salary you never approved. 02 Inconsistent format Different hiring managers write different prompts, so every job post looks different. Candidates comparing roles at your company notice, and so does your brand. 03 Generic, coded wording Language models lean on the phrases most common in job ads online, such as \"fast-paced environment\", \"self-starter\" and \"rockstar\". Those are the same words that make an ad sound generic and, in some cases, put off women or older applicants. If you use ChatGPT, use a better prompt This prompt fixes most of the problems above. Fill in the brackets. Prompt Write a job description for LinkedIn. Use ONLY the facts below. Do not add tools, degrees, years of experience or pay that are not listed. If something important is missing, list it at the end as a question instead of guessing. Role: [title], [seniority], [remote/hybrid/on-site, location] Team: [team size, who they report to] What they will do: [3-6 concrete duties] Must have: [3-5 real requirements] Nice to have: [1-3 items] Benefits: [list] Pay: [range, or \"do not mention pay\"] Sections: About us, About the role, What you will do, What you bring, Nice to have, Benefits, Pay, Equal opportunity statement. Avoid: rockstar, ninja, fast-paced, self-starter, digital native, recent graduate, native speaker, culture fit. Keep it under 600 words, short bullets. Then paste the result into the free job description bias checker to catch anything that slipped through. Skip the prompt work The generator asks for these facts, follows these rules and checks every draft. Free, no account. Try the generator Frequently asked questions Can ChatGPT write a good job description? Yes, if you give it the facts. With a detailed prompt it can write a solid draft. The common problems are made-up requirements or pay, a different structure each time, and wording that is generic or biased unless you ask it to check. Why use a job description generator instead of ChatGPT? A dedicated generator asks for the facts a job post needs, keeps the same structure every time, never invents pay, flags requirements you did not give, and runs a fixed bias and wording check. That saves prompt work and review time, especially when you write many job posts. Is ChatGPT free for job descriptions? ChatGPT has a free plan with usage limits and paid plans. The LinkedInGenAI generator is free to write, check, copy and export with no account. Only custom refine requests use credits. Can I use both? Yes. Many people generate a structured draft with a dedicated tool, then use ChatGPT for extra tasks like interview questions or an outreach message. You can also paste a ChatGPT draft into the free bias checker. Related Free tool Job Description Bias Checker Paste any job ad, including a ChatGPT draft, and check the wording. Check wording Free tool AI Job Description Writer A worked example and the full list of checks. Read more Research Model Evaluation 18 AI models tested on the same hiring scenarios for quality, speed and cost. See the results"
+  },
+  {
+    "page": "front_end/job-description-writer/index.html",
+    "title": "AI Job Description Writer - Free, No Signup | LinkedInGenAI",
+    "canonical": "https://www.linkedingenai.com/job-description-writer/",
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.linkedingenai.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Job Description Writer",
+                "item": "https://www.linkedingenai.com/job-description-writer/"
+              }
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "AI Job Description Writer",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://www.linkedingenai.com/job-description-writer/",
+            "description": "AI job description writer that turns short role notes into a complete, LinkedIn-ready job description and checks the wording with plain rules.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "description": "Writing a job description is free with no account. Refining with your own instructions uses credits: 20 free on signup, then $5 for 20."
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is an AI job description writer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It is a tool that writes a full job description from a few facts about the role. You give the title, duties, must-have skills and benefits. It returns a structured draft with an intro, responsibilities, qualifications, benefits and an equal opportunity statement."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is this job description writer free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Writing a full job description, the wording check, quick edits, copying to LinkedIn and Word export are free with no account. Only custom refine requests, where you type your own change, use credits. A free account gets 20 credits."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is this different from asking ChatGPT?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ChatGPT writes whatever you prompt. This writer asks for the facts a job post needs, keeps the same section structure every time, never invents pay numbers, marks requirements that were not in your answers, and runs a rule-based check for gender-coded and age-coded wording, filler words and missing pay."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will the AI make up requirements or salary?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The AI never writes pay numbers. If you add a pay range it appears exactly as you typed it. If the draft lists a requirement that shares no words with your answers, it gets a verify mark so you can check or remove it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use it for job boards other than LinkedIn?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The output is plain, well-structured text. It is formatted for LinkedIn, but it works on Indeed, your careers page or any job board. You can also download it as a Word file."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I rewrite an old job description?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Upload your existing job description file and the tool fills in the intake questions from it. Adjust the answers, then write a fresh draft."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "text": "Free AI tool AI Job Description Writer Give it the facts about the role. Get back a complete job description with clear sections, specific duties and wording that does not put good candidates off. Free, no account needed. Write a job description free Browse templates How the writer works 01 Answer short questions about the role Job title, what the person will do, must-have skills, nice-to-haves, benefits and an optional pay range. Already have an old job description? Upload it and the answers fill in for you. 02 The AI writes a full draft It uses only what you gave it and fills a fixed structure: about the company, about the role, responsibilities, qualifications, nice-to-haves, benefits and an equal opportunity statement. Pick a tone, from professional to startup. 03 Plain rules check the wording No second AI. Word lists flag biased or vague wording and missing pay, so the same draft always gets the same result. Requirements that do not match your answers get a verify mark. 04 Edit, copy and post One-click tweaks, rewrite a single section, undo anytime. Copy plain text into LinkedIn or download a Word file. Example: from notes to job description Below is the kind of input the writer needs and a shortened version of what it returns. Your answers Title: Customer Support Lead Team: 6 support agents, B2B SaaS Duties: run the support queue, coach agents, own help center, report CSAT weekly Must have: 3+ yrs support, 1+ yr leading people, Zendesk Nice to have: SQL basics Benefits: remote, 4-day week in August, learning budget Pay: $70,000 - $85,000 / year Draft (shortened) About the role You will lead a team of six support agents and own how our B2B customers get help, from the live queue to the help center. What you will do Run the daily support queue and keep response times on target. Coach agents through weekly 1:1s and ticket reviews. Own and grow the help center so customers can solve issues on their own. Report CSAT every week and turn trends into fixes with product. What you bring 3+ years in customer support, including 1+ year leading people. Hands-on Zendesk experience. Experience with Salesforce verify Pay $70,000 - $85,000 / year The Salesforce line was not in the answers, so it is marked for you to check or delete. The pay range is copied exactly as typed. What the wording check looks for Gender-coded words. Terms like \"dominant\" or \"fearless\" that research links to fewer applicants from some groups. Age-coded words. Phrases like \"digital native\" or \"young and dynamic\". Filler and hype. \"Rockstar\", \"ninja\", \"synergy\" and other words that say little. Missing pay. Posts with a pay range tend to get more applicants, and some places require it. Long bullet lists. More than 8 duties or requirements lowers applications. Keep the real ones. Reading level. Long, dense sentences that are hard to scan on a phone. Unverified requirements. Anything the AI added that is not in your answers. Missing sections. A broken or incomplete draft is caught before you see it. The check is a screening aid for wording and structure, not legal advice. Job description writer vs other ways to write one This writer ChatGPT or similar Writing from scratch Time to first draft A few minutes A few minutes, plus prompt tweaking 30-60 minutes Same structure every time Yes, checked against a fixed schema Varies by prompt Depends on the writer Invents pay numbers Never Sometimes No Flags added requirements Yes, with a verify mark No No Bias and filler check Built in, rule-based Only if you ask, and results vary Manual Word export One click Copy and format by hand Yes Cost Free to write Free or paid plan Your time Tips for a job description people actually apply to Lead with the work, not the company history. Candidates decide in the first few lines. Be specific. \"Own the onboarding flow for 200 new B2B customers a month\" beats \"drive customer success\". Separate must-haves from nice-to-haves. Many qualified people skip a post if they miss one listed requirement. Show the pay range. It saves both sides time and is required by law in a growing number of places. Name the tools and the team. Stack, team size and who they report to answer the questions candidates ask first. Keep it scannable. Short bullets, plain words, under about 700 words for most roles. The writer asks for exactly these facts, so the draft follows these tips by default. Write your job description now Free, no account. Copy it into LinkedIn or download it as a Word file. Start writing Frequently asked questions What is an AI job description writer? It is a tool that writes a full job description from a few facts about the role. You give the title, duties, must-have skills and benefits. It returns a structured draft with an intro, responsibilities, qualifications, benefits and an equal opportunity statement. Is this job description writer free? Yes. Writing a full job description, the wording check, quick edits, copying to LinkedIn and Word export are free with no account. Only custom refine requests, where you type your own change, use credits. A free account gets 20 credits. How is this different from asking ChatGPT? ChatGPT writes whatever you prompt. This writer asks for the facts a job post needs, keeps the same section structure every time, never invents pay numbers, marks requirements that were not in your answers, and runs a rule-based check for gender-coded and age-coded wording, filler words and missing pay. Will the AI make up requirements or salary? The AI never writes pay numbers. If you add a pay range it appears exactly as you typed it. If the draft lists a requirement that shares no words with your answers, it gets a verify mark so you can check or remove it. Can I use it for job boards other than LinkedIn? Yes. The output is plain, well-structured text. It is formatted for LinkedIn, but it works on Indeed, your careers page or any job board. You can also download it as a Word file. Can I rewrite an old job description? Yes. Upload your existing job description file and the tool fills in the intake questions from it. Adjust the answers, then write a fresh draft. Related Free tool Free Job Description Generator What is free, what costs credits, and how to get a full draft with no signup. Read more Templates Job Description Templates Copy-ready job descriptions for engineering, data, product, sales and more. Browse templates Under the hood How It Works The intake, schema check, wording rules and credit system, explained. See how it works"
+  },
+  {
+    "page": "front_end/free-job-description-generator/index.html",
+    "title": "Free Job Description Generator - No Signup, Full Draft | LinkedInGenAI",
+    "canonical": "https://www.linkedingenai.com/free-job-description-generator/",
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.linkedingenai.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Free Job Description Generator",
+                "item": "https://www.linkedingenai.com/free-job-description-generator/"
+              }
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Free Job Description Generator",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://www.linkedingenai.com/free-job-description-generator/",
+            "description": "Free job description generator. Full drafts with no account, copy to LinkedIn, Word export and a rule-based wording check.",
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "No account",
+                "price": "0",
+                "priceCurrency": "USD",
+                "description": "Full job description, wording check, quick edits, copy to LinkedIn and Word export."
+              },
+              {
+                "@type": "Offer",
+                "name": "Refine credits",
+                "price": "5",
+                "priceCurrency": "USD",
+                "description": "20 custom refine requests. One-time payment, no subscription. A free account includes 20 credits."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is the job description generator really free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. You get the full job description, not a preview, with no account. The wording check, one-click edits, section rewrites, undo, copy to LinkedIn and Word export are also free."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What costs money?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Only custom refine requests, where you type your own change such as 'add a remote work section'. Each one uses 1 credit. A free account includes 20 credits. After that, credits are $5 for 20, with no subscription. A failed refine returns the credit."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need to sign up or add a card?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. You can write, check, copy and export a job description without an account or a card. An account is only needed to use refine credits."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is there a limit on free job descriptions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "There is a daily usage limit and a bot check to stop abuse. Normal use, such as writing several job descriptions in a day, fits well inside it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do you keep it free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each draft uses one AI call to a model picked in our evaluation for good quality at low cost. The quality check uses plain rules, not a second AI, so it costs almost nothing. Optional refine credits cover the rest."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I edit the job description after it is generated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Use free one-click tweaks, rewrite a single section or undo. For changes in your own words, use a refine credit. You can also edit freely after you copy it or download the Word file."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "text": "No signup Free Job Description Generator Many \"free\" generators show a preview and then ask for an email or a card. This one gives you the full job description , with copy to LinkedIn and Word export, before you ever make an account. Generate a job description How the writer works Exactly what is free No hidden steps. This is the full price list. No account - free Full job description from your answers. Upload an old job description to auto-fill. Wording check for biased, vague and filler words. One-click edits, single-section rewrites and undo. Copy to LinkedIn. Word (.docx) export. Free account - 20 credits Everything above, plus 20 custom refine requests. Type a change in your own words, like \"make it more senior\" or \"add a section on our hiring process\". 1 credit each, and a failed refine returns the credit. Need more - from $5 $5 for 20 refines, $10 for 40, $20 for 80. One-time payment, no subscription, no auto-renew. Generate a job description in 3 steps 01 Fill in the role Title, duties, must-have and nice-to-have skills, benefits. Pay range is optional and is never made up by the AI. Short notes are enough. 02 Click generate The draft streams in live. It always has the same sections, so every job post on your team looks consistent. 03 Check, copy, post Fix anything the wording check flags, then copy the plain text into LinkedIn, Indeed or your careers page, or download a Word file to share with your hiring manager. Who uses a free generator Startup founders hiring their first few people without an HR team. Hiring managers who need a draft before handing it to recruiting. Recruiters and agencies writing many posts a week who want a consistent format. Small businesses posting on LinkedIn or Indeed for the first time. HR teams refreshing old job descriptions. Upload the old file, regenerate, compare. Anyone who wants a quick check of a draft for biased or vague wording. What every generated job description includes Each draft follows the same structure: about the company, about the role, key responsibilities, required qualifications, nice-to-haves, benefits, pay (if you add it) and an equal opportunity statement. Sections are checked before you see them. If one is missing or broken, the tool retries once and shows a clear error instead of a half-written post. Any requirement that does not match your answers is marked \"verify\", so the AI cannot quietly add a degree or a tool you never asked for. You stay in control of what gets posted. Try it now - no account, no card Most people have a full draft in under 5 minutes. Generate free Frequently asked questions Is the job description generator really free? Yes. You get the full job description, not a preview, with no account. The wording check, one-click edits, section rewrites, undo, copy to LinkedIn and Word export are also free. What costs money? Only custom refine requests, where you type your own change such as \"add a remote work section\". Each one uses 1 credit. A free account includes 20 credits. After that, credits are $5 for 20, with no subscription. A failed refine returns the credit. Do I need to sign up or add a card? No. You can write, check, copy and export a job description without an account or a card. An account is only needed to use refine credits. Is there a limit on free job descriptions? There is a daily usage limit and a bot check to stop abuse. Normal use, such as writing several job descriptions in a day, fits well inside it. How do you keep it free? Each draft uses one AI call to a model picked in our evaluation for good quality at low cost. The quality check uses plain rules, not a second AI, so it costs almost nothing. Optional refine credits cover the rest. Can I edit the job description after it is generated? Yes. Use free one-click tweaks, rewrite a single section or undo. For changes in your own words, use a refine credit. You can also edit freely after you copy it or download the Word file. Related Guide AI Job Description Writer A worked example, the full wording check and how it compares to ChatGPT. Read more Templates Job Description Templates Copy-ready job descriptions for engineering, data, product, sales and more. Browse templates Research Model Evaluation 18 AI models tested on the same hiring scenarios for quality, speed and cost. See the results"
+  }
+]

@@ -4,6 +4,7 @@ const { read, block } = require("./helpers.js");
 
 const PAGES = ["front_end/index.html", "front_end/tools/index.html", ...["job-description-bias-checker", "resume-job-match", "pay-transparency-checker", "headline-about-writer", "interview-kit", "linkedin-post-writer", "resume-builder"].map((d) => `front_end/${d}/index.html`)]; // every migrated page is listed here
 PAGES.push(...require('./fixtures/templates.json').map(p=>p.page));
+PAGES.push(...require('./fixtures/reading.json').map(p=>p.page));
 const norm = (h) => h.replace(/ aria-current="page"/g, "").replace(/\s+/g, " ").trim();
 const header = (p) => norm(block(read(p), "header", "top"));
 
