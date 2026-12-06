@@ -7,6 +7,8 @@ docs/superpowers
 src/API_Key.py
 src/agent/__pycache__
 src/llm/__pycache__
+skills-lock.json
+.agents
 *.docx
 *.pyc
 .pytest_cache
