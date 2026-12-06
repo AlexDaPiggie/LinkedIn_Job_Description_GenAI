@@ -1,6 +1,9 @@
 docs/*.md
 docs/superpowers
 .playwright-mcp/
+/.impeccable/
+/.superpowers/
+/output/
 src/API_Key.py
 src/agent/__pycache__
 src/llm/__pycache__

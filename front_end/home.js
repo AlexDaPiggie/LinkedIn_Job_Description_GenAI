@@ -4,6 +4,31 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const {calm,setRing,count}=window.site;
 
+// Mark the section just below the sticky header, even when the URL hash is stale.
+const sectionLinks=new Map($$('#mainNav > a[href^="/#"]').map(link=>[link.hash.slice(1),link]));
+const sections=$$('main > section[id]');
+let currentSectionLink,navFrame=0;
+function updateSectionNav(){
+  navFrame=0;
+  // Allow for the 80px scroll margin used when jumping to a section.
+  const section=sections.find(section=>{
+    const {top,bottom}=section.getBoundingClientRect();
+    return top<=84&&bottom>84;
+  });
+  const link=sectionLinks.get(section?.id);
+  if(link===currentSectionLink)return;
+  currentSectionLink?.removeAttribute('aria-current');
+  link?.setAttribute('aria-current','location');
+  currentSectionLink=link;
+}
+function scheduleSectionNav(){
+  if(!navFrame)navFrame=requestAnimationFrame(updateSectionNav);
+}
+for(const event of ['scroll','resize','hashchange','pageshow']){
+  window.addEventListener(event,scheduleSectionNav,{passive:true});
+}
+scheduleSectionNav();
+
 /* Play each sitting bear's sequence on load. Save the FAQ wave for its first view. */
 if(!calm){
   window.addEventListener('load',()=>{
@@ -27,7 +52,7 @@ if(!calm){
 }
 
 const use=(id,s=12)=>`<svg width="${s}" height="${s}"><use href="#${id}"/></svg>`;
-const ringHTML=(v,c,s=86)=>`<div class="ring" style="--s:${s}px;--c:${c}" data-v="${v}"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>${v}</b></div>`;
+const ringHTML=(v,c,s=86)=>`<div class="ring score-dial" style="--s:${s}px;--c:${c}" data-v="${v}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>${v}</b><span class="dial-scale">/ 100</span></div>`;
 
 /* template cards: a second copy so the row can loop */
 const track=$('#track');
@@ -35,7 +60,7 @@ if(!calm)[...track.children].forEach(a=>{const c=a.cloneNode(true);c.setAttribut
 
 /* tool panel */
 const bar=(l,v,of,w,c,i)=>`<div class="row"><span>${l}</span><span><b>${v}</b> <small>${of}</small></span></div><div class="bar"><i style="--w:${w}%;--c:${c};--d:${i*.1}s"></i></div>`;
-const head=(v,c,tc,tag,t,s)=>`<div class="mini" style="gap:18px">${ringHTML(v,c)}<div><span class="tag ${tc}"><i class="dot"></i>${tag}</span><h3 style="margin-top:7px">${t}</h3><p style="font-size:13px;color:var(--body)">${s}</p></div></div>`;
+const head=(v,c,tc,tag,t,s)=>`<div class="mini" style="gap:18px">${ringHTML(v,c)}<div><span class="score-status ${tc}">${tag}</span><h3 style="margin-top:7px">${t}</h3><p style="font-size:13px;color:var(--body)">${s}</p></div></div>`;
 const tip=(p,t)=>`<div class="tip"><span class="pts">${p}</span><div>${t}</div></div>`;
 const chip=(c,i,t)=>`<span class="tag ${c}">${use(i,11)}${t}</span>`;
 const G='var(--green)',A='var(--abar)',B='var(--blue)';
@@ -44,7 +69,7 @@ const panels=[
 ['Pay transparency checker',head(40,A,'r','Pay missing','Hiring in 2 places','Not legal advice')+bar('Pay range stated','No','',4,A,1)+bar('Locations named','2','of 2',100,G,2)+bar('Benefits described','Partly','',50,B,3)+'<p class="cap2">What the ad has</p><div style="display:flex;gap:7px;flex-wrap:wrap">'+chip('g','ck','Location')+chip('g','ck','Benefits')+chip('r','pl','Pay range')+'</div>'+tip('Add','<b>Add a range.</b> Some of the places you hire in require one. Check the rule for each.')],
 ['Interview kit',head(75,B,'g','Ready to print','6 questions','Scored 1 to 4')+bar('Question 1: data mistake','4','/ 4',100,G,1)+bar('Question 2: stakeholders','3','/ 4',75,B,2)+bar('Question 3: SQL depth','2','/ 4',50,A,3)+'<p class="cap2">On the sheet</p><div style="display:flex;gap:7px;flex-wrap:wrap">'+chip('g','ck','Questions')+chip('g','ck','Scoring guide')+chip('g','ck','Notes space')+'</div>'+tip('Tip','<b>Strong answers</b> explain how they found the mistake and what changed.')],
 ['Resume job match',head(84,G,'g','Strong fit','Data Analyst','Runs on rules, nothing saved')+bar('Job title','40','/ 40',100,G,1)+bar('Must-have skills','17','/ 30',56,A,2)+bar('Experience level','15','/ 15',100,G,3)+'<p class="cap2">Skills the posting asks for</p><div style="display:flex;gap:7px;flex-wrap:wrap">'+chip('g','ck','SQL')+chip('g','ck','Excel')+chip('r','pl','Power BI')+'</div>'+tip('+6','<b>How to raise it.</b> The posting asks for Power BI. Add it if you have used it.')]];
-function panel(i){const p=$('#pBody'),n=p.cloneNode(false);n.innerHTML=panels[i][1];p.replaceWith(n);$('#pTitle').textContent=panels[i][0];$$('#picker .tool').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)});if(n.closest('.rv').classList.contains('seen')){const bars=n.querySelectorAll('.bar i');bars.forEach(x=>x.style.transform='scaleX(0)');requestAnimationFrame(()=>requestAnimationFrame(()=>{bars.forEach(x=>x.style.transform='');n.querySelectorAll('.ring').forEach(r=>setRing(r,+r.dataset.v))}))}}
+function panel(i){const p=$('#pBody'),n=p.cloneNode(false);n.innerHTML=panels[i][1];p.replaceWith(n);$('#pTitle').textContent=panels[i][0];$$('#picker .tool').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)});if(n.closest('.rv').classList.contains('seen')){const bars=n.querySelectorAll('.bar i');bars.forEach(x=>x.style.transform='scaleX(0)');requestAnimationFrame(()=>requestAnimationFrame(()=>{bars.forEach(x=>x.style.transform='');n.querySelectorAll('.ring').forEach(r=>{setRing(r,+r.dataset.v);count(r.querySelector('b'),+r.dataset.v)})}))}}
 panel(0);
 $$('#picker .tool').forEach((b,i)=>b.onclick=()=>panel(i));
 
@@ -106,14 +131,13 @@ $$('#packs button').forEach(b=>b.onclick=()=>{$$('#packs button').forEach(x=>x.c
 
 /* authors, from data/authors.json */
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const emoji=t=>esc(t).replace(/:(cursed_tears|skull-cry):/g,(_,n)=>`<img class="emo" src="/images/${n}.png" alt="${n.replace(/[_-]/g,' ')}" width="18" height="18">`);
 const root=p=>/^(https?:)?\//.test(p)?p:'/'+p;
 const person=(a,i)=>`<article class="person up1" style="--d:${.15+i*.1}s">
  <div class="phead"><img src="${esc(root(a.image))}" alt="${esc(a.name)}" width="76" height="76" loading="lazy"><div><h3>${esc(a.name)}</h3><span class="prole">${esc(a.role)}</span></div></div>
  <p class="pdesc">${esc(a.desc)}</p>
  <p class="ptags">${(a.skills||[]).map(s=>`<span class="chipo">${esc(s)}</span>`).join('')}</p>
  <p class="plinks">${(a.contacts||[]).map(c=>`<a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)} <span class="arr">↗</span></a>`).join('')}</p>
- ${a.donation_qr?`<div class="tipjar"><a href="${esc(a.donation_url)}" target="_blank" rel="noopener"><img src="${esc(root(a.donation_qr))}" alt="Donation QR code for ${esc(a.name)}" width="92" height="92" loading="lazy"></a><p>"${emoji(a.donation_caption)}"<small>Scan or click to support</small></p></div>`:''}
+ ${a.donation_qr?`<div class="tipjar"><a href="${esc(a.donation_url)}" target="_blank" rel="noopener"><img src="${esc(root(a.donation_qr))}" alt="Donation QR code for ${esc(a.name)}" width="92" height="92" loading="lazy"></a><p>"${esc(a.donation_caption)}"<small>Scan or click to support</small></p></div>`:''}
 </article>`;
 const people=$('#people');
 fetch('/data/authors.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(list=>{people.innerHTML=list.map(person).join('');if(location.hash==='#authors')$('#authors').scrollIntoView()}).catch(e=>{console.warn('Authors failed to load:',e);people.innerHTML='<p class="fail">Failed to load authors.</p>'});

@@ -70,9 +70,35 @@ header.top .user-username{font:600 14px Geist,sans-serif;background:none;-webkit
 .expand-label,.question-card.open .expand-label{color:var(--blue)}
 
 /* question numbers: flat blue while open, flat green once answered */
-.question-number,.rail-button{border-radius:10px;font-family:"IBM Plex Mono",ui-monospace,monospace}
-.question-card.open .question-number,.rail-button.active{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 14px -8px rgba(31,74,120,.7)}
-.question-card.answered:not(.missing):not(.open) .question-number,.rail-button.answered:not(.active){background:var(--gsoft);border-color:#a8dcc6;color:var(--green);box-shadow:none}
+.question-number,
+.rail-button {
+  border-radius: 10px;
+  font-family: var(--body-font);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.rail-button {
+  border-color: var(--line);
+  background: #f8fbfe;
+}
+
+.question-card.open .question-number,
+.rail-button.active {
+  background: #edf3f9;
+  border-color: #748fa8;
+  color: #315779;
+  box-shadow: none;
+  transform: none;
+}
+
+.question-card.answered:not(.missing):not(.open) .question-number,
+.rail-button.answered:not(.missing):not(.active) {
+  background: #eef5f0;
+  border-color: #c6d9cc;
+  color: #35664f;
+  box-shadow: none;
+}
 .question-rail{
   box-sizing:border-box;
   width:44px;
@@ -179,7 +205,6 @@ header.top .user-username{font:600 14px Geist,sans-serif;background:none;-webkit
 .question-rail .rail-list{margin-top:0;visibility:hidden;transform:none}
 .question-rail:is(:hover,:focus-within) .rail-list,.rail-pinned .rail-list{visibility:visible;opacity:1}
 body.rail-away .question-rail{visibility:hidden}
-.rail-button{border-color:var(--line);background:#f8fbfe}
 .question-rail .rail-button:hover:not(.active){background:#e8f0f8;border-color:var(--blue);color:var(--blue-deep);box-shadow:none;transform:none}
 
 /* quality score */
@@ -257,4 +282,26 @@ body.rail-away .question-rail{visibility:hidden}
 @media(prefers-reduced-motion:reduce){
  .app-shell :is(.primary-button,.secondary-button){transition:none}
  .question-body{transition:none;transform:none}
+}
+
+@media screen and (max-width: 720px) {
+  .app-shell :is(input:not([type=file], [type=checkbox], [type=radio]), select, textarea),
+  .modal-form input {
+    font-size: 16px;
+  }
+
+  .app-shell :is(select, .doc-upload-inline, .adjust-row button, .refine-panel button) {
+    min-height: 44px;
+  }
+  .app-shell .result-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-shell .pref-item {
+    max-width: 100%;
+  }
+
+  .app-shell .pref-select {
+    width: 100%;
+  }
 }

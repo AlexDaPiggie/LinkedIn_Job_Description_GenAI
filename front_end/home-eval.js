@@ -62,7 +62,7 @@
   [["exSvgHow", "/explainer.js?v=blue-1"], ["exSvgEval", "/eval-explainer.js?v=blue-1"]].forEach(([id, scenes]) => {
     const figure = document.getElementById(id)?.closest(".explainer");
     whenNear(figure, () => {
-      script("/explainer-engine.js?v=blue-1")
+      script("/explainer-engine.js?v=centered-play")
         .then(() => script(scenes))
         .catch((error) => {
           console.warn("Player failed to load:", error);

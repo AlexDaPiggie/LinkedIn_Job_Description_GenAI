@@ -6,7 +6,7 @@
 .post-step h2 { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); font-family: var(--heading-font); font-size: 1.25rem; font-weight: 500; color: var(--ink); }
 .post-step h2 small { margin-left: 8px; font-family: var(--body-font); font-size: 12px; color: var(--muted); }
 .cv-input select { width: 100%; padding: 9px 11px; border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; color: var(--ink); font: 400 14px var(--body-font); }
-.post-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+.post-options { display: grid; grid-template-columns: minmax(9rem, 1.2fr) repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
 .post-identity { grid-template-columns: 1fr 1.6fr; margin-top: 0; }
 .post-button { border: 0; cursor: pointer; font: 600 14px var(--body-font); }
 .post-button:disabled { opacity: 0.6; cursor: wait; }

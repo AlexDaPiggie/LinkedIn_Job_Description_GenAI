@@ -1,5 +1,12 @@
 .git
 .github
+.agents
+.impeccable
+.playwright-mcp
+.pytest_cache
+.superpowers
+.vscode
+skills-lock.json
 __pycache__
 *.pyc
 .env

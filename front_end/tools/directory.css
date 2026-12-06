@@ -98,3 +98,33 @@
   .directory-guides h2 { margin-bottom: 8px; }
   .directory-guides a + a { border-top: 1px solid var(--line); }
 }
+
+.directory-jump { display: none; }
+
+@media screen and (max-width: 760px) {
+  .directory-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .directory-jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 600;
+  }
+
+  .directory-group {
+    scroll-margin-top: 80px;
+  }
+
+  .directory-row {
+    padding-block: 14px;
+  }
+}

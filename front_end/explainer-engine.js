@@ -357,10 +357,10 @@ window.Explainer = function (svg, build) {
     requestAnimationFrame(frame);
   }
 
-  function play() {
+  function play({ animateCover = false } = {}) {
     if (!started) { started = true; T = 0; }
     if (T >= DUR) T = 0;
-    bigPlay.hidden = true;
+    if (!animateCover) bigPlay.hidden = true;
     playing = true;
     fig.classList.add("is-playing");
     playBtn.setAttribute("aria-label", "Pause");
@@ -376,7 +376,25 @@ window.Explainer = function (svg, build) {
 
   const toggle = () => (playing ? pause() : play());
   playBtn.addEventListener("click", toggle);
-  bigPlay.addEventListener("click", play);
+  bigPlay.addEventListener("click", (event) => {
+    if (playing) return;
+    const animateCover = event.detail > 0 &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.activeElement === bigPlay) playBtn.focus({ preventScroll: true });
+    play({ animateCover });
+    if (!animateCover) return;
+
+    bigPlay.inert = true;
+    const exit = bigPlay.animate([
+      { scale: getComputedStyle(bigPlay).scale, opacity: 1 },
+      { scale: "1.02 .96", opacity: 0.8, offset: 0.3 },
+      { scale: "0.96", opacity: 0 },
+    ], { duration: 160, easing: "ease-out", fill: "forwards" });
+    exit.onfinish = () => {
+      bigPlay.hidden = true;
+      exit.cancel();
+    };
+  });
   svg.addEventListener("click", () => { if (started) toggle(); });
   seek.addEventListener("input", () => {
     if (!started) { started = true; bigPlay.hidden = true; }
