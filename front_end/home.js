@@ -58,6 +58,27 @@ const ringHTML=(v,c,s=86)=>`<div class="ring score-dial" style="--s:${s}px;--c:$
 const track=$('#track');
 if(!calm)[...track.children].forEach(a=>{const c=a.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;track.append(c)});
 
+/* Portraits loop while visible. The second list only fills the seam. */
+const cameoWindow = $('.cameo-window');
+if ('IntersectionObserver' in window) {
+  const cameoTrack = cameoWindow.querySelector('.cameo-track');
+  const duplicate = cameoTrack.firstElementChild.cloneNode(true);
+  duplicate.setAttribute('aria-hidden', 'true');
+  cameoTrack.append(duplicate);
+  cameoWindow.classList.add('is-animated');
+
+  let inView = false;
+  function updateCameoMotion() {
+    cameoWindow.classList.toggle('is-visible', inView && !document.hidden);
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    updateCameoMotion();
+  });
+  observer.observe(cameoWindow);
+  document.addEventListener('visibilitychange', updateCameoMotion);
+}
+
 /* tool panel */
 const bar=(l,v,of,w,c,i)=>`<div class="row"><span>${l}</span><span><b>${v}</b> <small>${of}</small></span></div><div class="bar"><i style="--w:${w}%;--c:${c};--d:${i*.1}s"></i></div>`;
 const head=(v,c,tc,tag,t,s)=>`<div class="mini" style="gap:18px">${ringHTML(v,c)}<div><span class="score-status ${tc}">${tag}</span><h3 style="margin-top:7px">${t}</h3><p style="font-size:13px;color:var(--body)">${s}</p></div></div>`;

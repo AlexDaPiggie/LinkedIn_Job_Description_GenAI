@@ -187,7 +187,7 @@ header.top .tools-menu-heading{display:block;font-size:13px;font-weight:600;colo
 header.top .tools-panel a{display:flex;border-radius:8px;padding:9px 10px;white-space:normal;font-size:14px;min-height:44px}
 header.top .tools-panel a:hover{background:var(--paper-soft);box-shadow:none}
 header.top .tools-panel .tools-all{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);border-radius:0;font-weight:600;color:var(--blue)}
-@media(max-width:1060px){
+@media(max-width:1240px){
  .tools-disclosure{display:block;width:100%}
  header.top .tools-toggle{width:100%;justify-content:space-between;padding:11px 12px;font-size:15px}
  header.top .tools-panel{position:static;width:100%;max-width:none;box-sizing:border-box;box-shadow:none;padding:16px;margin:4px 0 12px;background:var(--paper-soft)}
@@ -212,7 +212,7 @@ header.top .tools-panel a:focus-visible,header.top .tools-toggle:focus-visible{o
  .tools-panel a:hover .tools-link-arrow{transform:translateX(3px);opacity:1}
  .tools-toggle:active{transform:scale(.97)}
 }
-@media(max-width:1060px){header.top .tools-panel{width:100%;max-height:none;overflow:visible}.tools-group-header{background:var(--paper)}}
+@media(max-width:1240px){header.top .tools-panel{width:100%;max-height:none;overflow:visible}.tools-group-header{background:var(--paper)}}
 @media(prefers-reduced-motion:reduce){.tools-toggle svg,.tools-link-arrow{transition:none}.tools-panel a:hover .tools-link-arrow{transform:none}}
 /* Motion polish: feedback first, one arrival per result surface. */
 .inner :is(.btn,.btn-primary-lg,.btn-secondary-lg,.primary-button,.post-button,.cv-tab,.filters button,.chips button,.cchips button,.seg button){

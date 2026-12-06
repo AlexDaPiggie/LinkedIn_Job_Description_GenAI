@@ -6,7 +6,8 @@
   --shadow-small:var(--sh1);--shadow-panel:var(--sh2);--shadow-active:var(--sh2);
   --heading-font:Geist,system-ui,sans-serif;--body-font:Geist,system-ui,sans-serif;
 }
-body{background:var(--canvas);color:var(--ink)}
+/* Clip horizontal overflow without making body a scroll container for the sticky header. */
+body{background:var(--canvas);color:var(--ink);overflow-x:clip}
 /* faint grid behind the title */
 body::before{content:"";display:block;position:absolute;inset:0 0 auto;height:520px;z-index:-1;pointer-events:none;
   background:linear-gradient(90deg,rgba(11,26,46,.05) 1px,transparent 1px) 50% 0/56px 56px,linear-gradient(rgba(11,26,46,.05) 1px,transparent 1px) 50% 0/56px 56px;
@@ -109,7 +110,7 @@ header.top .user-username{font:600 14px Geist,sans-serif;background:none;-webkit
   border-radius:0 14px 14px 0;
   background:transparent;
   box-shadow:none;
-  overflow:hidden;
+  overflow:clip;
   cursor:pointer;
 }
 .question-rail::before{display:none}
@@ -151,12 +152,12 @@ header.top .user-username{font:600 14px Geist,sans-serif;background:none;-webkit
   width:64px;
   height:auto;
   padding:0;
-  overflow:auto;
-  scrollbar-width:thin;
+  overflow:clip;
   cursor:auto;
 }
 .rail-panel{
-  min-width:64px;
+  box-sizing:border-box;
+  width:100%;
   padding:8px;
   border:1px solid var(--line);
   border-left:0;
@@ -204,6 +205,14 @@ header.top .user-username{font:600 14px Geist,sans-serif;background:none;-webkit
 .question-rail .rail-icon-toggle:hover{background:#f0f5fa;border-color:var(--blue)}
 .question-rail .rail-list{margin-top:0;visibility:hidden;transform:none}
 .question-rail:is(:hover,:focus-within) .rail-list,.rail-pinned .rail-list{visibility:visible;opacity:1}
+@media (min-width:721px) and (max-height:700px){
+  .question-rail:is(:hover,:focus-within),.rail-pinned .question-rail{width:110px;max-height:none}
+  .question-rail .rail-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:721px) and (max-height:360px){
+  .question-rail:is(:hover,:focus-within),.rail-pinned .question-rail{width:160px;margin-top:24px}
+  .question-rail .rail-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 body.rail-away .question-rail{visibility:hidden}
 .question-rail .rail-button:hover:not(.active){background:#e8f0f8;border-color:var(--blue);color:var(--blue-deep);box-shadow:none;transform:none}
 
@@ -238,6 +247,12 @@ body.rail-away .question-rail{visibility:hidden}
   .primary-button,.secondary-button{transition:none;transform:none}
 }
 #railToggle,.rail-button{min-height:44px;min-width:44px}
+@media (min-width:721px) and (max-height:700px){
+  .app-shell{padding-left:118px}
+}
+@media (min-width:721px) and (max-height:360px){
+  .app-shell{padding-left:168px}
+}
 
 /* Generator finish: readable forms, steady controls and clear states. */
 .app-shell .primary-button,.app-shell .secondary-button{

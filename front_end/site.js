@@ -220,10 +220,63 @@
  document.querySelector('header.top .menu')?.addEventListener('click',()=>setOpen(false));
  wrapper.append(button,panel);link.replaceWith(wrapper);
 })();
+const siteSignIn = document.querySelector("header.top a.signin");
+const siteAuthTokenKey = "linkedinJobGeneratorAccessToken";
+const siteAccount = document.createElement("div");
+siteAccount.className = "signin site-account";
+const siteAccountName = document.createElement("span");
+const siteSignOut = document.createElement("button");
+siteSignOut.type = "button";
+siteSignOut.textContent = "Sign out";
+siteAccount.append(siteAccountName, siteSignOut);
+
+function renderSiteAccount(user) {
+  if (!siteSignIn) return;
+  if (user) {
+    siteAccountName.textContent = user.username || user.email?.split("@")[0] || "Account";
+    siteSignIn.replaceWith(siteAccount);
+  } else {
+    siteAccount.replaceWith(siteSignIn);
+  }
+}
+
+async function loadSiteAccount() {
+  if (!siteSignIn) return;
+  const token = localStorage.getItem(siteAuthTokenKey);
+  if (!token) {
+    renderSiteAccount(null);
+    return;
+  }
+  try {
+    const apiBase = typeof API_BASE_URL === "string" ? API_BASE_URL : "";
+    const response = await fetch(`${apiBase}/auth/me`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const session = response.ok ? await response.json() : null;
+    if (localStorage.getItem(siteAuthTokenKey) !== token) return;
+    renderSiteAccount(session?.user);
+  } catch {
+    // Keep the current header if the server is temporarily unreachable.
+  }
+}
+
+siteSignOut.addEventListener("click", () => {
+  localStorage.removeItem(siteAuthTokenKey);
+  renderSiteAccount(null);
+  siteSignIn.focus();
+});
+window.addEventListener("storage", (event) => {
+  if (event.key === siteAuthTokenKey || event.key === null) loadSiteAccount();
+});
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) loadSiteAccount();
+});
+loadSiteAccount();
+
 // Keep the current page visible while the writer handles account access.
 document.addEventListener("click", (event) => {
   const link = event.target.closest('a[href="/write/?signin=1"]');
-  if (!link || event.defaultPrevented || event.button !== 0 ||
+  if (!link || siteAccount.isConnected || event.defaultPrevented || event.button !== 0 ||
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
       typeof window.HTMLDialogElement?.prototype.showModal !== "function") return;
 
@@ -240,7 +293,12 @@ document.addEventListener("click", (event) => {
   function receiveResult(event) {
     if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
     if (event.data === "account-dialog:close") dialog.close();
-    if (event.data === "account-dialog:success") location.assign(link.pathname);
+    if (event.data === "account-dialog:success") {
+      dialog.close();
+      loadSiteAccount().then(() => {
+        if (link === siteSignIn && siteAccount.isConnected) siteSignOut.focus();
+      });
+    }
   }
   frame.addEventListener("load", () => {
     observer?.disconnect();

@@ -31,7 +31,7 @@ footer.site .cols nav a{min-height:44px;box-sizing:border-box}
 /* header */
 header.top{position:sticky;top:0;z-index:30;background:#fafaf8;border-bottom:1px solid var(--line);transition:box-shadow .3s,border-color .3s}
 header.top.stuck{box-shadow:0 10px 30px -22px rgba(11,52,102,.45)}
-header.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+header.top .wrap{display:flex;align-items:center;gap:24px;height:64px;max-width:1240px}
 .logo{display:flex;align-items:center;gap:10px;font:600 18.5px Geist,sans-serif;letter-spacing:-.035em;color:var(--ink)}
 .lbox{display:block;box-sizing:border-box;width:38px;height:38px;flex:none;padding:5px;background:center / contain no-repeat url("/images/brand-j.svg?v=5");transition:rotate .35s var(--ease),scale .35s var(--ease)}
 .logo:hover .lbox{rotate:-6deg;scale:1.06}
@@ -39,6 +39,7 @@ header.top nav{display:flex;gap:4px;margin:0 auto}
 header.top nav a{color:var(--body);font-size:14px;padding:7px 11px;border-radius:999px;transition:background .2s,color .2s}
 header.top nav a:hover{background:#fff;color:var(--ink);box-shadow:var(--sh1)}
 header.top .btn{min-height:38px;padding:0 16px}
+header.top .signin + .btn{flex-shrink:0}
 .signin{color:var(--body);font-size:14px}
 header.top .wrap{height:auto;min-height:64px}
 header.top nav a{white-space:nowrap}
@@ -160,7 +161,7 @@ footer.site .legal{margin-top:48px;padding-top:22px}
 footer.site .cta{padding:44px}footer.site .cols nav a{padding:7px 0}
 footer.site .cin input{padding:0 20px}footer.site .cchips button{padding:6px 13px}
 /* narrower screens: header links fold into a menu */
-@media(max-width:1060px){
+@media(max-width:1240px){
 header.top .wrap{flex-wrap:wrap;gap:12px;padding-top:0;padding-bottom:0}
 header.top .logo{height:64px;margin-right:auto}
 header.top .menu{display:none;order:3}
@@ -194,7 +195,10 @@ footer.site .cols{gap:20px 16px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.smooth{scroll-behavior:auto}.js .rv .up1{opacity:1!important;transform:none!important}}
 header.top nav a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
 header.top .signin{min-height:44px;box-sizing:border-box}
-@media(min-width:1061px){header.top .signin{display:inline-flex;align-items:center}}
+.site-account{gap:12px;font-weight:700}
+.site-account span{max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-account button{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}
+@media(width > 1240px){header.top .signin{display:inline-flex;align-items:center}}
 header.top .btn{min-height:44px}
 footer.site .cchips button{min-height:44px}
 footer.site .legal a{display:inline-flex;align-items:center;min-height:44px}
