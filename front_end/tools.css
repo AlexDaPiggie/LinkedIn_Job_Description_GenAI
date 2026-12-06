@@ -23,22 +23,17 @@
 .match-status:empty { display: none; }
 
 /* Results */
-.match-score { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding: 20px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
-.match-score-num { font-family: var(--heading-font); font-size: 4rem; font-weight: 500; line-height: 1; color: var(--ink); }
-.match-score-num small { margin-left: 4px; font-size: 1.0625rem; color: var(--muted); }
-.match-score p { margin: 0; max-width: 60ch; color: var(--ink-soft); line-height: 1.6; }
-.match-block { padding-top: 24px; }
-.match-block h3 { margin: 0 0 4px; font-size: 1.0625rem; color: var(--ink); }
-.match-block > p { margin: 0 0 12px; font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
+.match-verdict { margin: 12px 0 0; max-width: 60ch; font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
 .match-chip-optional { background: var(--paper-soft); color: var(--ink-soft); border-color: var(--line-strong); }
 .match-checks { list-style: none; margin: 0; padding: 0; }
-.match-checks li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
-.match-checks b { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500; text-transform: uppercase; }
-.match-checks .is-ok b { color: var(--success); }
-.match-checks .is-fix b { color: var(--danger); }
+.match-checks li { display: grid; grid-template-columns: 54px 1fr; align-items: baseline; gap: 8px; padding: 8px 0; font-size: 14px; color: var(--ink-soft); }
+.match-checks li:first-child { padding-top: 0; }
+.match-checks li + li { border-top: 1px solid var(--line); }
+.match-checks b { font-size: 12px; font-weight: 600; }
+.match-checks .is-ok b { color: var(--green); }
+.match-checks .is-fix b { color: var(--amber); }
 
 @media (max-width: 860px) {
   .match-inputs { grid-template-columns: 1fr; }
   .tool-row { grid-template-columns: 1fr; gap: 4px; }
-  .match-score { grid-template-columns: 1fr; gap: 12px; }
 }

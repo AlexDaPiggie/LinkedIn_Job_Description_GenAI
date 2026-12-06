@@ -3,6 +3,29 @@
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const {calm,setRing,count}=window.site;
+
+/* Play each sitting bear's sequence on load. Save the FAQ wave for its first view. */
+if(!calm){
+  window.addEventListener('load',()=>{
+    const bears=$$('[data-bear-motion]');
+    const observer=new IntersectionObserver(entries=>{
+      for(const {target,isIntersecting} of entries){
+        if(!isIntersecting)continue;
+        const motion=new URL(target.dataset.bearMotion,location.href);
+        motion.searchParams.set('view','1');
+        target.src=motion.href;
+        observer.unobserve(target);
+      }
+    });
+    for(const bear of bears){
+      const {top,bottom}=bear.getBoundingClientRect();
+      if(!bear.hasAttribute('data-bear-on-view'))bear.src=bear.dataset.bearMotion;
+      if(bottom<=0||top>=window.innerHeight)observer.observe(bear);
+      else if(bear.hasAttribute('data-bear-on-view'))bear.src=bear.dataset.bearMotion;
+    }
+  },{once:true});
+}
+
 const use=(id,s=12)=>`<svg width="${s}" height="${s}"><use href="#${id}"/></svg>`;
 const ringHTML=(v,c,s=86)=>`<div class="ring" style="--s:${s}px;--c:${c}" data-v="${v}"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>${v}</b></div>`;
 

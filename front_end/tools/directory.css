@@ -1,0 +1,100 @@
+/* A compact directory with equal space for both audiences. */
+.directory{padding-bottom:72px}
+.directory-groups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.directory-group h2{font-size:24px;letter-spacing:-.025em;line-height:1.3}
+.group-intro{color:var(--body);font-size:14px;margin:10px 0 24px;max-width:42ch}
+.directory-list{border-top:1px solid var(--line)}
+.directory-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;transition:background-color 160ms,color 160ms}
+.directory-row h3{font-size:16px;line-height:1.4;font-weight:600}
+.directory-row p{font-size:14px;line-height:1.6;color:var(--body);margin-top:5px;max-width:44ch}
+.directory-row svg{flex:none;color:var(--blue)}
+.directory-row:hover{background:var(--paper-soft)}
+.directory-row:hover h3{text-decoration:underline;text-underline-offset:4px}
+.directory-row:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.directory-guides{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);display:flex;gap:16px 28px;flex-wrap:wrap;align-items:center}
+.directory-guides h2{font-size:16px;font-weight:600}
+.directory-guides a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--blue);text-underline-offset:4px}
+@media(max-width:760px){.directory-groups{grid-template-columns:1fr;gap:40px}.directory-group h2{font-size:23px}.group-intro{margin-bottom:20px}.directory-row{padding-block:18px}.directory-guides{display:grid;gap:8px;margin-top:36px}.directory{padding-bottom:48px}}
+
+/* Small visual landmarks keep the directory easy to scan. */
+.directory-row{position:relative;isolation:isolate;padding-inline:10px;gap:14px}
+.tool-mark{display:grid;place-items:center;flex:none;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--blue);transition:background-color 180ms,border-color 180ms}
+.directory-row>div{flex:1;min-width:0}
+.directory-row>svg{transition:transform 240ms var(--ease),opacity 180ms;opacity:.65}
+.directory-row::before{content:"";position:absolute;inset:5px 0;z-index:-1;border-radius:12px;background:var(--paper-soft);opacity:0;transition:opacity 180ms}
+.directory-row:hover{background:transparent}
+.directory-row:is(:hover,:focus-visible)::before{opacity:1}
+.directory-row:is(:hover,:focus-visible) .tool-mark{background:var(--soft);border-color:#a9b5bf}
+.directory-row:is(:hover,:focus-visible)>svg{transform:translateX(3px);opacity:1}
+.directory-row:hover h3{text-decoration:none;color:var(--blue)}
+.directory-guides{background:var(--paper-soft);border:1px solid var(--line);border-radius:16px;padding:20px 24px;gap:12px 24px}
+.directory-guides a{transition:text-decoration-color 180ms;text-decoration-color:#a9b5bf}
+.directory-guides a:hover{text-decoration-color:var(--blue)}
+@media(max-width:560px){.directory-row{padding-inline:4px;gap:12px}.tool-mark{width:34px;height:34px;border-radius:10px}.directory-row>svg{width:17px}.directory-guides{padding:18px}}
+@media(prefers-reduced-motion:reduce){.directory-row:is(:hover,:focus-visible)>svg{transform:none}}
+
+/* One overlapping arrival per audience, with the links usable throughout. */
+@media(prefers-reduced-motion:no-preference){
+ .pgtop h1{animation:directory-title 600ms var(--ease) both}
+ .pgtop .sub{animation:directory-copy 480ms var(--ease) 60ms both}
+ .directory-present>h2,.directory-present>.group-intro{animation:directory-copy 480ms var(--ease) both}
+ .directory-present .directory-row>div{animation:directory-copy 480ms var(--ease) var(--arrival-delay,0ms) both}
+ .directory-present .tool-mark{animation:directory-icon 600ms var(--ease) var(--arrival-delay,0ms) both}
+ .directory-present .directory-row>svg{animation:directory-arrow 480ms var(--ease) var(--arrival-delay,0ms) both}
+ .directory-guides.directory-present{animation:directory-copy 480ms var(--ease) both}
+ .directory-row:focus-within :is(div,.tool-mark,svg){animation:none}
+ @keyframes directory-title{from{opacity:.3;transform:translateY(16px)}to{opacity:1;transform:none}}
+ @keyframes directory-copy{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:none}}
+ @keyframes directory-icon{from{opacity:.3;transform:translateY(12px) scale(.9) rotate(-8deg)}to{opacity:1;transform:none}}
+ @keyframes directory-arrow{from{opacity:.2;translate:-8px 0}to{opacity:.65;translate:0 0}}
+}
+/* Touch screens keep a clear, static target instead of a sticky hover effect. */
+@media(hover:none){
+ .directory-row:hover::before{opacity:0}
+ .directory-row:hover .tool-mark{background:var(--paper);border-color:var(--line)}
+ .directory-row:hover>svg{transform:none}
+}
+/* Give the audience titles a stable visual anchor above the moving rows. */
+.directory-group h2{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--paper-soft);border:1px solid var(--line);border-radius:12px;font-size:20px}
+.directory-group h2::before{content:"";width:5px;height:22px;border-radius:3px;background:var(--blue);flex:none}
+.directory-group:nth-child(2)>h2::before{background:#687c61}
+.group-intro{padding-inline:4px}
+@media(hover:hover) and (pointer:fine){
+ .directory-row .tool-mark svg{transition:transform 180ms var(--ease)}
+ .directory-row:hover .tool-mark svg{transform:translateY(-2px)}
+ .directory-row:active .tool-mark{transform:scale(.96)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .pgtop h1{animation-duration:280ms}
+ .pgtop .sub{animation-duration:240ms;animation-delay:30ms}
+ .directory-present>h2,.directory-present>.group-intro,.directory-present .directory-row>div,.directory-present .tool-mark,.directory-present .directory-row>svg,.directory-guides.directory-present{animation-duration:240ms}
+}
+@media(prefers-reduced-motion:reduce){.directory-row .tool-mark svg{transition:none}.directory-row:hover .tool-mark svg,.directory-row:active .tool-mark{transform:none}}
+
+/* The row stays still; its arrow supplies the navigation cue. */
+@media(prefers-reduced-motion:no-preference){
+ .pgtop h1,.pgtop .sub,.directory-present>h2,.directory-present>.group-intro,
+ .directory-present .directory-row>div,.directory-present .tool-mark,
+ .directory-present .directory-row>svg,.directory-guides.directory-present{animation:none}
+ .directory-present .directory-list{animation:directory-list-arrive 240ms var(--ease)}
+ @keyframes directory-list-arrive{from{opacity:.5}to{opacity:1}}
+}
+.directory-row .tool-mark{transition:transform var(--feedback) var(--ease),background-color var(--feedback),border-color var(--feedback)}
+@media(hover:hover) and (pointer:fine){
+ .directory-row:hover .tool-mark svg{transform:none}
+}
+.directory-row:active:not(:focus-visible) .tool-mark{transform:scale(.97)}
+.directory-row:focus-visible>svg{transform:none}
+@media(prefers-reduced-motion:reduce){.directory-row:active .tool-mark{transform:none}}
+
+.directory-guides {
+  padding-inline: 0;
+  background: none;
+  border-width: 1px 0 0;
+  border-radius: 0;
+}
+@media (max-width: 760px) {
+  .directory-guides { gap: 0; }
+  .directory-guides h2 { margin-bottom: 8px; }
+  .directory-guides a + a { border-top: 1px solid var(--line); }
+}

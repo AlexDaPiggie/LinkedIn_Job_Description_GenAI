@@ -1,6 +1,11 @@
 // API_BASE_URL is defined in config.js, which loads before this file.
 const RAIL_PIN_STORAGE_KEY = "linkedinJobGeneratorRailPinned";
 const AUTH_TOKEN_STORAGE_KEY = "linkedinJobGeneratorAccessToken";
+const embeddedAuth = document.documentElement.classList.contains("embedded-auth");
+
+function notifyAccountDialog(result) {
+  window.parent.postMessage(`account-dialog:${result}`, window.location.origin);
+}
 const ANSWERS_STORAGE_KEY = "linkedinJobGeneratorAnswers";
 const DRAFT_STORAGE_KEY = "linkedinJobGeneratorDraft";
 const MARKDOWN_STORAGE_KEY = "linkedinJobGeneratorMarkdown";
@@ -136,7 +141,7 @@ const state = {
   currentDraft: null,
   currentMarkdown: "",
   draftOutdated: false,
-  railPinned: localStorage.getItem(RAIL_PIN_STORAGE_KEY) !== "false",
+  railPinned: localStorage.getItem(RAIL_PIN_STORAGE_KEY) === "true",
   authMode: "login",
   accessToken: localStorage.getItem(AUTH_TOKEN_STORAGE_KEY) || "",
   user: null,
@@ -305,6 +310,7 @@ function setAuthState(data) {
   }
   renderAuth();
   renderDraft();
+  if (embeddedAuth && state.user) notifyAccountDialog("success");
 }
 
 function clearAuthState() {
@@ -851,6 +857,7 @@ function openModal() {
 
 function closeModal() {
   elements.authModal.classList.add("hidden");
+  if (embeddedAuth) notifyAccountDialog("close");
 }
 
 const FALLBACK_PACKS = [
@@ -1061,8 +1068,14 @@ async function loadSession() {
   }
 }
 
-// "Sign in" links elsewhere on the site point to /write/?signin=1.
 function openSignInFromLink() {
+  if (embeddedAuth) {
+    if (!state.user) {
+      openModal();
+      elements.modalEmail.focus();
+    }
+    return;
+  }
   const params = new URLSearchParams(window.location.search);
   if (!params.has("signin")) return;
   params.delete("signin");
@@ -1794,10 +1807,14 @@ async function submitUsernameChange(event) {
   }
 }
 
-elements.railToggle.addEventListener("click", () => {
+elements.railToggle.addEventListener("click", (event) => {
   state.railPinned = !state.railPinned;
   localStorage.setItem(RAIL_PIN_STORAGE_KEY, String(state.railPinned));
   renderRailPin();
+  // Release pointer focus so the unpinned rail can collapse on mouse leave.
+  if (!state.railPinned && event.detail > 0) {
+    event.currentTarget.blur();
+  }
 });
 elements.clearButton?.addEventListener("click", clearAnswers);
 elements.generateButton.addEventListener("click", generateDraft);
@@ -1837,6 +1854,23 @@ elements.eeoControl?.addEventListener("click", (e) => {
 // EEO info badge click toggle
 const eeoWrapper = document.querySelector(".eeo-tooltip-wrapper");
 const eeoInfoBtn = document.querySelector("#eeoInfoBtn");
+const eeoTooltip = document.querySelector("#eeoTooltip");
+if (eeoWrapper && eeoInfoBtn && eeoTooltip) {
+  const positionEeoTooltip = () => {
+    const viewportWidth = document.documentElement.clientWidth;
+    const anchor = eeoWrapper.getBoundingClientRect();
+    const naturalRight = anchor.right + 8;
+    const left = naturalRight - eeoTooltip.offsetWidth;
+    const clampedLeft = Math.max(12, Math.min(left, viewportWidth - 12 - eeoTooltip.offsetWidth));
+    eeoTooltip.style.setProperty("--eeo-tooltip-shift", `${clampedLeft - left}px`);
+    const requiredSpace = eeoTooltip.offsetHeight + 8;
+    const spaceBelow = document.documentElement.clientHeight - anchor.bottom;
+    eeoTooltip.classList.toggle("above", spaceBelow < requiredSpace && anchor.top >= requiredSpace);
+  };
+  eeoWrapper.addEventListener("pointerenter", positionEeoTooltip);
+  eeoInfoBtn.addEventListener("focus", positionEeoTooltip);
+  window.addEventListener("resize", positionEeoTooltip);
+}
 eeoInfoBtn?.addEventListener("click", (e) => {
   e.stopPropagation();
   eeoWrapper?.classList.toggle("open");
@@ -1990,13 +2024,19 @@ if (elements.docUploadBox && elements.docFileInput) {
 }
 
 
-checkApi();
-renderRailPin();
 loadConfig();
 const startupSession = loadSession();
-startupSession.then(() => configPromise).then(handleCheckoutReturn);
 startupSession.then(openSignInFromLink);
-loadQuestions();
+if (embeddedAuth) {
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeModal();
+  });
+} else {
+  checkApi();
+  renderRailPin();
+  startupSession.then(() => configPromise).then(handleCheckoutReturn);
+  loadQuestions();
+}
 
 window.addEventListener("resize", adjustRailPosition);
 window.addEventListener("scroll", adjustRailPosition, { passive: true });

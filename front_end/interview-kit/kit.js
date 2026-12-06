@@ -132,7 +132,7 @@
         return;
       }
       replaceSheet({ kit: await response.json() });
-      $("kitResult").scrollIntoView({ behavior: "smooth" });
+      $("kitResult").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.input === "keyboard" ? "instant" : "smooth" });
       track("interview_kit_build");
     } catch {
       status.textContent = "Could not reach the server. Check your connection and try again.";

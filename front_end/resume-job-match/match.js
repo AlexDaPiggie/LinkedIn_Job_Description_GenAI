@@ -4,6 +4,7 @@ const resumeEl = document.getElementById("resumeInput");
 const jobEl = document.getElementById("jobInput");
 const fileEl = document.getElementById("resumeFile");
 const buttonEl = document.getElementById("matchBtn");
+const exampleEl = document.getElementById("exampleBtn");
 const statusEl = document.getElementById("matchStatus");
 const resultsEl = document.getElementById("results");
 
@@ -52,15 +53,16 @@ async function readError(response) {
 }
 
 function block(title, explanation, ...children) {
-  const section = el("div", "match-block");
-  section.append(el("h3", "", title));
-  if (explanation) section.append(el("p", "", explanation));
-  section.append(...children);
+  const section = el("div", "report-row");
+  const content = el("div");
+  if (explanation) content.append(el("p", "", explanation));
+  content.append(...children);
+  section.append(el("h3", "", title), content);
   return section;
 }
 
 function chips(labels, className) {
-  const wrap = el("div");
+  const wrap = el("div", "report-tags");
   labels.forEach((label) => wrap.append(el("span", `lp-chip ${className}`, label)));
   return wrap;
 }
@@ -78,45 +80,48 @@ function experienceText({ required_years: asked, resume_years: shown, met }) {
   return `The job asks for ${asked}+ years. Your dates add up to about ${shown}. ${verdictText}`;
 }
 
-function render(report) {
-  const score = el("div", "match-score");
-  const number = el("div", "match-score-num", report.score === null ? "-" : String(report.score));
-  if (report.score !== null) number.append(el("small", "", "/ 100"));
-  score.append(number, el("p", "", report.score === null ? report.note : verdict(report.score)));
-  resultsEl.replaceChildren(score);
+function render(report, isExample) {
+  const score = el("div", "report-head");
+  const headline = report.score === null ? "Match score unavailable" : `${report.score} / 100 match score`;
+  score.append(el("h2", "", headline));
+  if (isExample) score.append(el("p", "report-context", "Example - Jordan Lee for Senior Backend Engineer"));
+  score.append(el("p", "match-verdict", report.score === null ? report.note : verdict(report.score)));
+  const detail = el("div", "report-detail");
 
   const required = report.missing.filter((s) => s.required).map((s) => s.name);
   const optional = report.missing.filter((s) => !s.required).map((s) => s.name);
   if (required.length) {
-    resultsEl.append(block("Missing required skills", "Only add the ones you really have.", chips(required, "")));
+    detail.append(block("Missing required skills", "Only add the ones you really have.", chips(required, "")));
   }
   if (optional.length) {
-    resultsEl.append(block("Missing nice-to-haves", "", chips(optional, "match-chip-optional")));
+    detail.append(block("Missing nice-to-haves", "", chips(optional, "match-chip-optional")));
   }
   if (report.matched.length) {
-    resultsEl.append(block("Found in your resume", "", chips(report.matched.map((s) => s.name), "lp-chip-ok")));
+    detail.append(block("Found in your resume", "", chips(report.matched.map((s) => s.name), "lp-chip-ok")));
   }
   if (report.missing_keywords.length) {
-    resultsEl.append(block(
+    detail.append(block(
       "Words the job repeats that your resume never uses",
       "Not all of these matter. Use the ones that describe your work.",
       chips(report.missing_keywords, "match-chip-optional"),
     ));
   }
-  resultsEl.append(block("Years of experience", experienceText(report.experience)));
+  detail.append(block("Years of experience", experienceText(report.experience)));
 
   const list = el("ul", "match-checks");
   report.checks.forEach((check) => {
     const item = el("li", check.ok ? "is-ok" : "is-fix");
-    item.append(el("b", "", check.ok ? "ok" : "fix"), el("span", "", check.message));
+    item.append(el("b", "", check.ok ? "Pass" : "Review"), el("span", "", check.message));
     list.append(item);
   });
-  resultsEl.append(block("Resume basics", "", list));
+  detail.append(block("Resume basics", "", list));
+  resultsEl.replaceChildren(score, detail);
   resultsEl.hidden = false;
-  resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  resultsEl.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.input === "keyboard" ? "instant" : "smooth", block: "start" });
 }
 
-async function runMatch() {
+async function runMatch(isExample = false) {
+  if (buttonEl.disabled) return;
   const resume = resumeEl.value.trim();
   const job = jobEl.value.trim();
   if (resume.length < MIN_CHARS || job.length < MIN_CHARS) {
@@ -126,6 +131,7 @@ async function runMatch() {
   statusEl.textContent = "";
   resultsEl.hidden = true;
   buttonEl.disabled = true;
+  exampleEl.disabled = true;
   buttonEl.textContent = "Comparing...";
   try {
     const response = await fetch("/match", {
@@ -138,12 +144,13 @@ async function runMatch() {
       return;
     }
     const report = await response.json();
-    render(report);
+    render(report, isExample);
     track("resume_match", { score: report.score });
   } catch {
     statusEl.textContent = "Could not reach the server. Check your connection and try again.";
   } finally {
     buttonEl.disabled = false;
+    exampleEl.disabled = false;
     buttonEl.textContent = "Compare";
   }
 }
@@ -182,10 +189,10 @@ try {
   // Storage is blocked; the user can paste instead.
 }
 
-buttonEl.addEventListener("click", runMatch);
+buttonEl.addEventListener("click", () => runMatch());
 fileEl.addEventListener("change", uploadResume);
-document.getElementById("exampleBtn").addEventListener("click", () => {
+exampleEl.addEventListener("click", () => {
   resumeEl.value = EXAMPLE_RESUME;
   jobEl.value = EXAMPLE_JOB;
-  runMatch();
+  runMatch(true);
 });

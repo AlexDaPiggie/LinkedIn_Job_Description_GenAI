@@ -29,7 +29,7 @@
     <meta name="twitter:description" content="Turn short role notes into a complete job description. Built-in wording check, copy to LinkedIn, export to Word." />
     <meta name="twitter:image" content="https://www.linkedingenai.com/images/social-preview.png?v=20260909" />
 
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=4" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" />
@@ -99,9 +99,10 @@
     </script>
   
 <link rel="stylesheet" href="/site.css" /><link rel="stylesheet" href="/pages.css" />
-</head>
+    <link rel="stylesheet" href="/theme.css?v=1">
+  </head>
   <body class="inner"><header class="top" id="hd"><div class="wrap">
-  <a class="logo" href="/"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a>
+  <a class="logo" href="/"><img class="lbox" src="/images/favicon.png?v=3" width="38" height="38" alt="">LinkedInGenAI</a>
   <nav aria-label="Main" id="mainNav"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Evaluation</a><a href="/#authors">Authors</a></nav>
   <a class="signin" href="/write/?signin=1">Sign in</a><a class="btn btn-main" href="/write/">Write a job post <span class="arr">→</span></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><i></i></button>
@@ -109,7 +110,7 @@
 <a href="/">Home</a> › <span>Job Description Writer</span>
 </nav>
 <span class="pill solid">Free AI tool</span>
-<h1>AI Job Description Writer</h1>
+<h1><span class="glass-word" data-glass="AI">AI</span> Job Description Writer</h1>
 <p class="sub">
           Give it the facts about the role. Get back a complete job description with clear sections, specific duties and
           wording that does not put good candidates off. <strong>Free, no account needed.</strong>
@@ -118,7 +119,7 @@
 <a class="btn-primary-lg" href="/write/">Write a job description free</a>
 <a class="btn-secondary-lg" href="/templates/">Browse templates</a>
 </div>
-</div></header><main class="reading"><div class="wrap cols2"><article>
+</div></header><main class="reading tool-reading"><div class="wrap cols2"><article>
 
 
 <section class="lp-section">
@@ -162,7 +163,7 @@
 <section class="lp-section">
 <h2 class="section-title">Example: from notes to job description</h2>
 <p>Below is the kind of input the writer needs and a shortened version of what it returns.</p>
-<div class="lp-example">
+<div class="bear-seat"><span class="perched-bear" aria-hidden="true"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="/images/tool-bear-ears-blink.webp?v=idle-pause" /><img src="/images/polar-bear-sit.webp" width="100" height="111" alt="" /></picture></span><div class="lp-example">
 <div class="lp-example-pane">
 <span class="lp-example-label">Your answers</span>
 <pre>Title: Customer Support Lead
@@ -198,7 +199,7 @@ Pay: $70,000 - $85,000 / year</pre>
 <h4>Pay</h4>
 <p>$70,000 - $85,000 / year</p>
 </div>
-</div>
+</div></div>
 <p>The Salesforce line was not in the answers, so it is marked for you to check or delete. The pay range is
           copied exactly as typed.</p>
 </section>
@@ -324,26 +325,32 @@ Pay: $70,000 - $85,000 / year</pre>
 </details>
 </div>
 </section>
-<section class="lp-section">
+<section class="lp-section tool-related">
 <h2 class="section-title">Related</h2>
 <div class="related-grid">
 <a class="related-card" href="/free-job-description-generator/">
-<span class="related-badge">Free tool</span>
+<div class="related-heading">
 <h3 class="related-title">Free Job Description Generator</h3>
+<span class="related-badge">Free tool</span>
+</div>
 <p class="related-desc">What is free, what costs credits, and how to get a full draft with no signup.</p>
-<span class="related-link">Read more →</span>
+<svg class="related-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
 </a>
 <a class="related-card" href="/templates/">
-<span class="related-badge">Templates</span>
+<div class="related-heading">
 <h3 class="related-title">Job Description Templates</h3>
+<span class="related-badge">Templates</span>
+</div>
 <p class="related-desc">Copy-ready job descriptions for engineering, data, product, sales and more.</p>
-<span class="related-link">Browse templates →</span>
+<svg class="related-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
 </a>
 <a class="related-card" href="/#how">
-<span class="related-badge">Under the hood</span>
+<div class="related-heading">
 <h3 class="related-title">How It Works</h3>
+<span class="related-badge">Under the hood</span>
+</div>
 <p class="related-desc">The intake, schema check, wording rules and credit system, explained.</p>
-<span class="related-link">See how it works →</span>
+<svg class="related-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
 </a>
 </div>
 </section>
@@ -353,6 +360,6 @@ Pay: $70,000 - $85,000 / year</pre>
     <div><p class="ck2">Free to write</p><h2>Your next hire <em>starts here.</em></h2><ul><li>A full draft, not a preview</li><li>No account needed</li><li>Copy or export to Word</li></ul></div>
     <form class="cr" action="/write/" method="get" data-role-form><label for="ctaRole">Which role are you hiring for?</label><div class="cin"><input id="ctaRole" name="role" placeholder="e.g. Senior Data Analyst" autocomplete="off"><button class="btn btn-white">Start the draft <span class="arr">→</span></button></div><div class="cchips"><button type="button">Software Engineer</button><button type="button">Product Manager</button><button type="button">UI/UX Designer</button><button type="button">DevOps Engineer</button></div><p class="cnote">Then answer a few questions about the work. Guests have a daily limit.</p></form>
   </div>
-  <div class="cols"><div class="brand"><a class="logo" href="/"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a><p>Write LinkedIn job descriptions that say what the work is, then check them before you post.</p><p class="made">Made by <a href="/#authors">Phong Nguyen and Huy Phan</a></p></div><nav aria-label="Product"><b>Product</b><a href="/write/">Generator</a><a href="/job-description-writer/">Job description writer</a><a href="/free-job-description-generator/">Free job description generator</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Model evaluation</a></nav><nav aria-label="Free tools"><b>Free tools</b><a href="/tools/">All tools</a><a href="/job-description-bias-checker/">Bias checker</a><a href="/pay-transparency-checker/">Pay transparency checker</a><a href="/interview-kit/">Interview kit</a><a href="/resume-builder/">Resume builder</a><a href="/resume-job-match/">Resume job match</a><a href="/headline-about-writer/">Headline and About writer</a><a href="/linkedin-post-writer/">LinkedIn post writer</a></nav><nav aria-label="Templates"><b>Templates</b><a href="/templates/software-engineer/">Software Engineer</a><a href="/templates/product-manager/">Product Manager</a><a href="/templates/data-scientist/">Data Scientist</a><a href="/templates/data-analyst/">Data Analyst</a><a href="/templates/marketing-manager/">Marketing Manager</a><a href="/templates/">All templates</a></nav><nav aria-label="Resources"><b>Resources</b><a href="/how-to-write-a-job-description/">How to write a job description</a><a href="/vs/chatgpt/">ChatGPT comparison</a><a href="/#faq">Questions</a><a href="/#authors">Authors</a></nav></div>
+  <div class="cols"><div class="brand"><a class="logo" href="/"><img class="lbox" src="/images/favicon.png?v=3" width="38" height="38" alt="">LinkedInGenAI</a><p>Write LinkedIn job descriptions that say what the work is, then check them before you post.</p><p class="made">Made by <a href="/#authors">Phong Nguyen and Huy Phan</a></p></div><nav aria-label="Product"><b>Product</b><a href="/write/">Generator</a><a href="/job-description-writer/">Job description writer</a><a href="/free-job-description-generator/">Free job description generator</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Model evaluation</a></nav><nav aria-label="Free tools"><b>Free tools</b><a href="/tools/">All tools</a><a href="/job-description-bias-checker/">Bias checker</a><a href="/pay-transparency-checker/">Pay transparency checker</a><a href="/interview-kit/">Interview kit</a><a href="/resume-builder/">Resume builder</a><a href="/resume-job-match/">Resume job match</a><a href="/headline-about-writer/">Headline and About writer</a><a href="/linkedin-post-writer/">LinkedIn post writer</a></nav><nav aria-label="Templates"><b>Templates</b><a href="/templates/software-engineer/">Software Engineer</a><a href="/templates/product-manager/">Product Manager</a><a href="/templates/data-scientist/">Data Scientist</a><a href="/templates/data-analyst/">Data Analyst</a><a href="/templates/marketing-manager/">Marketing Manager</a><a href="/templates/">All templates</a></nav><nav aria-label="Resources"><b>Resources</b><a href="/how-to-write-a-job-description/">How to write a job description</a><a href="/vs/chatgpt/">ChatGPT comparison</a><a href="/#faq">Questions</a><a href="/#authors">Authors</a></nav></div>
   <div class="legal"><p>© 2026 LinkedInGenAI</p><p>Not affiliated with LinkedIn Corporation.</p><a href="#hd">Back to top ↑</a></div>
 </div></footer><script src="/site.js" defer></script></body></html>

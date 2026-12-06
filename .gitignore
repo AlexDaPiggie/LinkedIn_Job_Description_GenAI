@@ -1,4 +1,5 @@
-docs/*_plan.md
+docs/*.md
+docs/superpowers
 .playwright-mcp/
 src/API_Key.py
 src/agent/__pycache__

@@ -106,7 +106,7 @@
       $("payReviewed").textContent = `Rules last reviewed ${report.reviewed}. Not legal advice.`;
       $("payList").replaceChildren(...report.results.map(placeResult));
       $("payResults").hidden = false;
-      $("payResults").scrollIntoView({ behavior: "smooth" });
+      $("payResults").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.input === "keyboard" ? "instant" : "smooth" });
       track("pay_check");
     } catch {
       status.textContent = "Could not reach the server. Check your connection and try again.";

@@ -8,7 +8,7 @@ const snapshots=require('./fixtures/reading.json');
 for(const before of snapshots) test(`${before.page} keeps its reading content`,()=>{
   assert.deepEqual(snapshot(before.page),before);
   const html=read(before.page),now=info(before.page);
-  assert.deepEqual(now.sheets,['front_end/site.css','front_end/pages.css']);
+  assert.deepEqual(now.sheets,['front_end/site.css','front_end/pages.css','front_end/theme.css']);
   assert.match(html,/class="crumbs"/);assert.match(html,/<aside>/);
 });
 test('the shared chrome test covers every index page',()=>{

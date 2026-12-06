@@ -29,7 +29,6 @@ html {
   scroll-behavior: smooth;
   overflow-y: scroll;
   scrollbar-gutter: stable;
-  scrollbar-color: rgba(51, 71, 95, 0.38) rgba(255, 255, 255, 0.46);
 }
 
 body {
@@ -39,36 +38,6 @@ body {
   color: var(--ink);
   font-family: var(--body-font);
   background: var(--canvas);
-}
-
-::-webkit-scrollbar {
-  width: 11px;
-}
-
-::-webkit-scrollbar-track {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(241, 250, 255, 0.54)),
-    rgba(255, 255, 255, 0.42);
-  border-left: 1px solid rgba(16, 32, 51, 0.045);
-}
-
-::-webkit-scrollbar-thumb {
-  border: 3px solid transparent;
-  border-radius: 999px;
-  background:
-    linear-gradient(180deg, rgba(51, 71, 95, 0.42), rgba(16, 32, 51, 0.34)) padding-box;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.52),
-    0 8px 18px rgba(16, 32, 51, 0.08);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background:
-    linear-gradient(180deg, rgba(51, 71, 95, 0.74), rgba(16, 32, 51, 0.64)) padding-box;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.58),
-    inset -1px 0 0 rgba(19, 191, 213, 0.34),
-    0 10px 22px rgba(16, 32, 51, 0.14);
 }
 
 body::before {
@@ -626,10 +595,6 @@ body.authors-active .question-rail {
   gap: 12px;
 }
 
-.result-section {
-  overflow: hidden;
-}
-
 .section-head h2,
 .draft-title h2 {
   color: #101f31;
@@ -768,10 +733,10 @@ body.authors-active .question-rail {
 .eeo-tooltip-card {
   position: absolute;
   top: calc(100% + 8px);
-  right: -8px;
+  right: calc(-8px - var(--eeo-tooltip-shift, 0px));
   left: auto;
   transform: translateY(6px);
-  width: 260px;
+  width: min(260px, calc(100vw - 24px));
   padding: 10px 12px;
   border-radius: 8px;
   border: 1px solid rgba(10, 102, 194, 0.24);
@@ -793,13 +758,24 @@ body.authors-active .question-rail {
   content: "";
   position: absolute;
   top: -6px;
-  right: 10px;
+  right: calc(24px + var(--eeo-tooltip-shift, 0px));
   left: auto;
   transform: none;
   border-width: 0 6px 6px 6px;
   border-style: solid;
   border-color: transparent transparent #ffffff transparent;
   filter: drop-shadow(0 -1px 1px rgba(10, 102, 194, 0.15));
+}
+
+.eeo-tooltip-card.above {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+.eeo-tooltip-card.above::before {
+  top: auto;
+  bottom: -6px;
+  transform: rotate(180deg);
 }
 
 .eeo-tooltip-card strong {
@@ -816,13 +792,21 @@ body.authors-active .question-rail {
   font-size: 0.75rem;
 }
 
-.eeo-tooltip-wrapper:hover .eeo-tooltip-card,
 .eeo-tooltip-wrapper.open .eeo-tooltip-card,
-.eeo-info-badge:focus + .eeo-tooltip-card {
+.eeo-info-badge:focus-visible + .eeo-tooltip-card {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
+}
+
+@media (hover: hover) {
+  .eeo-tooltip-wrapper:hover .eeo-tooltip-card {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
 }
 
 .pref-select {

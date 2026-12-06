@@ -15,7 +15,7 @@ const TOOLS = [
   "headings": [ "h1 Job Description Bias Checker", "h2 Common swaps", "h2 Frequently asked questions", "h2 Related", "h2 What the checker looks for", "h2 Why wording matters", "h3 AI Job Description Writer", "h3 Does this replace a legal review?", "h3 How to Write a Job Description", "h3 Is a gender-coded word always wrong?", "h3 Is my job description stored or sent anywhere?", "h3 Job Description Templates", "h3 Want a draft that passes from the start?", "h3 What is age-coded language?", "h3 What is gender-coded language in a job description?"
   ],
   "scripts": [],
-  "styled": [ "lp-checker-privacy", "lp-chip", "lp-chip-ok", "lp-finding", "lp-summary"
+  "styled": [ "lp-checker-privacy", "lp-chip", "report-head", "report-row", "lp-summary"
   ]
  },
  {
@@ -29,7 +29,7 @@ const TOOLS = [
   ],
   "scripts": [ "/resume-job-match/match.js"
   ],
-  "styled": [ "match-block", "match-checks", "match-score", "match-score-num"
+  "styled": [ "report-row", "match-checks", "report-head", "match-verdict"
   ]
  },
  {

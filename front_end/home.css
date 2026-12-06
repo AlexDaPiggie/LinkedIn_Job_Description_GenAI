@@ -13,9 +13,8 @@ h3{font-size:18px;letter-spacing:-.03em;font-weight:600;line-height:1.35}
 h1 em,h2 em{font-size:1.12em}
 .eyebrow{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:14px}
 .sub{color:var(--body);max-width:56ch;font-size:16px}
-.hero::after{content:"";position:absolute;z-index:-2;left:50%;top:-250px;width:1100px;height:760px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(116,166,222,.24),rgba(116,166,222,.10) 55%,transparent)}
 /* hero */
-.hero{text-align:center;margin-top:-65px;padding:148px 0 96px;overflow:clip}
+.hero{background-image:radial-gradient(ellipse min(610px,85vw) 330px at 50% 164px,#e7f0e9,transparent);text-align:center;margin-top:-65px;padding:148px 0 96px;overflow:clip}
 h1{font-size:clamp(36px,4.1vw,54px)}
 .line{display:block;white-space:nowrap}
 .type{white-space:nowrap}
@@ -44,10 +43,27 @@ h1{font-size:clamp(36px,4.1vw,54px)}
 .fine span{display:flex;align-items:center;gap:6px}.fine span svg{color:var(--green)}
 .fine a{color:var(--blue);font-weight:600;white-space:nowrap;display:flex;gap:6px}
 .float{position:absolute;display:none;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--sh2);font-size:12.5px;line-height:1.45;width:200px;animation:floaty 6s ease-in-out infinite}
-.float.l{right:calc(100% + 36px);top:84px}
+.float.l{right:calc(100% + 36px);top:84px;animation:none}
 .float.r{left:calc(100% + 36px);top:84px;animation-delay:-3s}
 @keyframes floaty{50%{translate:0 -10px}}
 @media(min-width:1300px){.float{display:block}}
+.landing-bear{display:block;width:84px;margin:0 auto 2px;pointer-events:none}
+.landing-bear img{display:block;width:100%;height:auto}
+.section-bear-seat{position:relative}
+.three.section-bear-seat,.comparison-bear-seat,.faq-bear-seat{margin-top:72px}
+.comparison-bear-seat .tbl{margin-top:0}
+.section-bear{
+  position:absolute;
+  inset-inline-end:clamp(16px,3vw,28px);
+  inset-block-end:calc(100% - 2px);
+  width:48px;
+  pointer-events:none;
+}
+.section-bear img{display:block;width:100%;height:auto}
+.faq-bear-seat .section-bear{width:64px}
+@media(min-width:1300px){
+  .landing-bear{position:absolute;z-index:1;width:150px;margin:0;right:calc(100% + 61px);bottom:calc(100% - 89px)}
+}
 .float s{color:#5f6f88;display:block}.float strong{color:var(--green);font-weight:600}
 .mini{display:flex;align-items:center;gap:12px}
 /* rings, tags, bars */
@@ -258,3 +274,55 @@ details[open] p{animation:in .45s var(--ease)}
 @media(prefers-reduced-motion:reduce){.js .rv .flags .chipo,.js .ln,.js .log li{clip-path:none!important;opacity:1!important;transform:none!important;scale:1!important}}
 .chips button,.seg button,.packs button,#demo .stepper button{min-height:44px}
 .link{min-height:44px;align-items:center}
+/* Landing-page refinements: retain the existing palette and type. */
+.start{box-shadow:var(--sh2)}
+.field::placeholder{color:var(--body);opacity:1}
+@media(prefers-reduced-motion:reduce){
+  .in,.mode,.float,.caret{animation:none}
+}
+
+/* Landing polish: measured rhythm and stable interaction targets. */
+section.block{padding-block:clamp(64px,7vw,96px);scroll-margin-top:80px}
+.block h2{text-wrap:balance;overflow-wrap:break-word}
+.block .sub,.lead{text-wrap:pretty}
+.chips button:hover,.tool:hover,.tpl:hover{transform:none}
+.plan:hover,.js .rv.seen .plan:hover{transform:none}
+.list a:hover{padding-left:2px}
+.tool,.chips button,.seg button,.packs button{transition:background-color 160ms,color 160ms,border-color 160ms,box-shadow 240ms var(--ease)}
+#demo .stepper button{transition:background-color 160ms,color 160ms,border-color 160ms,box-shadow 240ms var(--ease)}
+#demo .stepper button.on{transform:none}
+
+.js section.block.rv .up1{transition-duration:480ms;transition-delay:min(var(--d,0s),180ms)}
+.js section.block.rv.seen .up1{transform:none}
+#picker .tool:focus-visible{outline-offset:4px}
+.plan .price{font-variant-numeric:tabular-nums}
+.plan.hot :focus-visible{outline-color:#fff}
+summary:focus-visible{outline-offset:-5px;border-radius:17px}
+@media(max-width:900px){
+ .two{gap:32px}
+ .ahead{gap:20px}
+ .people,.plans{gap:20px}
+ .guide{gap:28px}
+ .pdesc{min-height:0}
+ .tpl-head{margin-top:48px}
+}
+@media(max-width:560px){
+ .block h2{font-size:clamp(28px,8vw,36px);line-height:1.15}
+ .demo-shell{margin-top:28px;border-radius:22px}
+ .plans,.people{margin-top:28px}
+ .plan,.person{padding:22px;border-radius:22px}
+ .phead{gap:14px}
+ .phead h3{font-size:20px}
+ .tipjar{gap:12px;flex-wrap:wrap}
+ .list a{gap:16px}
+ .list a .arr{flex:none}
+ .marq{overflow-x:auto;mask-image:none;-webkit-mask-image:none;scroll-padding-inline:24px}
+ .track{animation:none;padding-inline:24px}
+ .tpl{flex:none;width:240px}
+}
+@media(prefers-reduced-motion:reduce){
+ .marq{overflow-x:auto;mask-image:none;-webkit-mask-image:none}
+ .track{animation:none;transform:none}
+ .tpl{flex:none}
+ .js section.block.rv .up1{transition:none}
+}

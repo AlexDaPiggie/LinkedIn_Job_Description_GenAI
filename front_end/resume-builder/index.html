@@ -26,7 +26,7 @@
     <meta name="twitter:description" content="Free resume builder with live preview. Write your CV in the browser and download PDF or Word. No account, nothing uploaded while you write." />
     <meta name="twitter:image" content="https://www.linkedingenai.com/images/social-preview.png?v=20260909" />
 
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=4" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" />
@@ -122,10 +122,11 @@
 }
     </script>
   
-</head>
+    <link rel="stylesheet" href="/theme.css?v=1">
+  </head>
   <body class="inner">
 <header class="top" id="hd"><div class="wrap">
-  <a class="logo" href="/"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a>
+  <a class="logo" href="/"><img class="lbox" src="/images/favicon.png?v=3" width="38" height="38" alt="">LinkedInGenAI</a>
   <nav aria-label="Main" id="mainNav"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Evaluation</a><a href="/#authors">Authors</a></nav>
   <a class="signin" href="/write/?signin=1">Sign in</a><a class="btn btn-main" href="/write/">Write a job post <span class="arr">→</span></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><i></i></button>
@@ -134,13 +135,13 @@
 <a href="/">Home</a> › <a href="/tools/">Tools</a> › <span>Resume Builder</span>
 </nav>
 
-<div class="pills"><span class="pill solid">Free</span><span class="pill">Runs in your browser</span><span class="pill">No account needed</span></div><h1>Free Resume Builder</h1>
+<div class="pills"><span class="pill solid">Free</span><span class="pill">Runs in your browser</span><span class="pill">No account needed</span></div><h1><span class="glass-word" data-glass="Free">Free</span> Resume Builder</h1>
 <p class="sub">
           Fill in the form, watch your resume (CV) take shape, download PDF or Word.
           <strong>It is saved only in your browser. Nothing is uploaded while you write.</strong>
 </p>
 </div></header>
-<main><section class="toolzone"><div class="wrap"><div class="cv-app toolcard">
+<main><section class="toolzone"><div class="wrap"><div class="bear-seat"><span class="perched-bear" aria-hidden="true"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="/images/tool-bear-ears-blink.webp?v=idle-pause" /><img src="/images/polar-bear-sit.webp" width="100" height="111" alt="" /></picture></span><div class="cv-app toolcard">
 <form autocomplete="off" class="cv-form" id="cvForm">
 <div class="cv-form-tools">
 <button class="cv-link-button" id="exampleBtn" type="button">Fill with an example</button>
@@ -190,7 +191,7 @@
 <p class="match-status" id="cvStatus" role="alert"></p>
 <article aria-label="Resume preview" class="cv-paper cv-classic" id="cvPreview"></article>
 </div>
-</div><p class="fineprint">Your text stays in this browser.</p><div class="upsell"><div><b>Free, here</b><p>Use this tool on your own text.</p></div><div><b>In the generator</b><p>Write a full job post from a few answers, then check and refine it.</p><a class="btn btn-white" href="/write/">Write a job post <span class="arr">→</span></a></div></div></div></section><section class="reading"><div class="wrap cols2"><article>
+</div></div><p class="fineprint">Your text stays in this browser.</p><div class="upsell"><div><b>Job description generator</b><p>Write a full job post from a few answers, then check and refine it.</p></div><a class="btn btn-white" href="/write/">Write a job post <span class="arr">→</span></a></div></div></section><section class="reading tool-reading"><div class="wrap cols2"><article>
 
 
 
@@ -234,7 +235,7 @@
     <div><p class="ck2">Free to write</p><h2>Your next hire <em>starts here.</em></h2><ul><li>A full draft, not a preview</li><li>No account needed</li><li>Copy or export to Word</li></ul></div>
     <form class="cr" action="/write/" method="get" data-role-form><label for="ctaRole">Which role are you hiring for?</label><div class="cin"><input id="ctaRole" name="role" placeholder="e.g. Senior Data Analyst" autocomplete="off"><button class="btn btn-white">Start the draft <span class="arr">→</span></button></div><div class="cchips"><button type="button">Software Engineer</button><button type="button">Product Manager</button><button type="button">UI/UX Designer</button><button type="button">DevOps Engineer</button></div><p class="cnote">Then answer a few questions about the work. Guests have a daily limit.</p></form>
   </div>
-  <div class="cols"><div class="brand"><a class="logo" href="/"><span class="lbox" aria-hidden="true"><svg viewBox="0 0 36 36" width="38" height="38"><path transform="translate(3.6 -.9)" d="M9.5 10.5H20M18 10.5V21.5C18 25 15.7 27.2 13 27.2C10.9 27.2 9.4 26.1 8.8 24.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LinkedInGenAI</a><p>Write LinkedIn job descriptions that say what the work is, then check them before you post.</p><p class="made">Made by <a href="/#authors">Phong Nguyen and Huy Phan</a></p></div><nav aria-label="Product"><b>Product</b><a href="/write/">Generator</a><a href="/job-description-writer/">Job description writer</a><a href="/free-job-description-generator/">Free job description generator</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Model evaluation</a></nav><nav aria-label="Free tools"><b>Free tools</b><a href="/tools/">All tools</a><a href="/job-description-bias-checker/">Bias checker</a><a href="/pay-transparency-checker/">Pay transparency checker</a><a href="/interview-kit/">Interview kit</a><a href="/resume-builder/">Resume builder</a><a href="/resume-job-match/">Resume job match</a><a href="/headline-about-writer/">Headline and About writer</a><a href="/linkedin-post-writer/">LinkedIn post writer</a></nav><nav aria-label="Templates"><b>Templates</b><a href="/templates/software-engineer/">Software Engineer</a><a href="/templates/product-manager/">Product Manager</a><a href="/templates/data-scientist/">Data Scientist</a><a href="/templates/data-analyst/">Data Analyst</a><a href="/templates/marketing-manager/">Marketing Manager</a><a href="/templates/">All templates</a></nav><nav aria-label="Resources"><b>Resources</b><a href="/how-to-write-a-job-description/">How to write a job description</a><a href="/vs/chatgpt/">ChatGPT comparison</a><a href="/#faq">Questions</a><a href="/#authors">Authors</a></nav></div>
+  <div class="cols"><div class="brand"><a class="logo" href="/"><img class="lbox" src="/images/favicon.png?v=3" width="38" height="38" alt="">LinkedInGenAI</a><p>Write LinkedIn job descriptions that say what the work is, then check them before you post.</p><p class="made">Made by <a href="/#authors">Phong Nguyen and Huy Phan</a></p></div><nav aria-label="Product"><b>Product</b><a href="/write/">Generator</a><a href="/job-description-writer/">Job description writer</a><a href="/free-job-description-generator/">Free job description generator</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Model evaluation</a></nav><nav aria-label="Free tools"><b>Free tools</b><a href="/tools/">All tools</a><a href="/job-description-bias-checker/">Bias checker</a><a href="/pay-transparency-checker/">Pay transparency checker</a><a href="/interview-kit/">Interview kit</a><a href="/resume-builder/">Resume builder</a><a href="/resume-job-match/">Resume job match</a><a href="/headline-about-writer/">Headline and About writer</a><a href="/linkedin-post-writer/">LinkedIn post writer</a></nav><nav aria-label="Templates"><b>Templates</b><a href="/templates/software-engineer/">Software Engineer</a><a href="/templates/product-manager/">Product Manager</a><a href="/templates/data-scientist/">Data Scientist</a><a href="/templates/data-analyst/">Data Analyst</a><a href="/templates/marketing-manager/">Marketing Manager</a><a href="/templates/">All templates</a></nav><nav aria-label="Resources"><b>Resources</b><a href="/how-to-write-a-job-description/">How to write a job description</a><a href="/vs/chatgpt/">ChatGPT comparison</a><a href="/#faq">Questions</a><a href="/#authors">Authors</a></nav></div>
   <div class="legal"><p>© 2026 LinkedInGenAI</p><p>Not affiliated with LinkedIn Corporation.</p><a href="#hd">Back to top ↑</a></div>
 </div></footer>
 <script src="/site.js" defer></script>

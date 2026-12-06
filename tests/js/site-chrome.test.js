@@ -7,7 +7,7 @@ const norm = (h) => h.replace(/ aria-current="page"/g, "").replace(/\s+/g, " ").
 const header = (p) => norm(block(read(p), "header", "top"));
 
 test("every page carries the same header and footer", () => {
-  const foot = (p) => norm(read(p).match(/<footer[\s\S]*<\/footer>/)[0]);
+  const foot = (p) => norm(read(p).match(/<footer[\s\S]*<\/footer>/)[0].replace(/<div class="cta">[\s\S]*?(?=<div class="cols">)/, ""));
   for (const p of PAGES) {
     assert.equal(header(p), header(PAGES[0]), p);
     assert.equal(foot(p), foot(PAGES[0]), p);

@@ -23,7 +23,7 @@ test("/write/ loads its files from the site root", () => {
 test("/write/ keeps the number panel and has its own address", () => {
   assert.ok(ids(page()).has("questionRail"));
   assert.match(page(), /<link rel="canonical" href="https:\/\/www\.linkedingenai\.com\/write\/"/);
-  assert.match(page(), /<span class="gradient-letter">J<\/span>/);
+  assert.match(page(), /<span class="glass-word" data-glass="Job">Job<\/span>/);
 });
 
 test("saved work keeps its storage keys", () => {

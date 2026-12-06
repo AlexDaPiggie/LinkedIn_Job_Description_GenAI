@@ -120,7 +120,7 @@
       state = { ...state, headlines: profile.headlines, about: profile.about };
       save();
       render();
-      $("profileResult").scrollIntoView({ behavior: "smooth" });
+      $("profileResult").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.input === "keyboard" ? "instant" : "smooth" });
       track("profile_write");
     } catch {
       status.textContent = "Could not reach the server. Check your connection and try again.";
