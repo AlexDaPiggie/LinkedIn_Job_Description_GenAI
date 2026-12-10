@@ -9,6 +9,7 @@ src/agent/__pycache__
 src/llm/__pycache__
 skills-lock.json
 .agents
+skills-lock.json
 *.docx
 *.pyc
 .pytest_cache
