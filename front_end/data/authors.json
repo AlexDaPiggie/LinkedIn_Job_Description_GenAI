@@ -2,7 +2,7 @@
   {
     "name": "Phong Nguyen",
     "role": "Backend & AI Engineering",
-    "desc": "Built the backend, database, and AI features. Ran tests and evaluations on various AI models. Used coding agents for refining UI/UX and generating visualizing videos.",
+    "desc": "Built the backend, database, and AI features. Ran tests and evaluations on various AI models. Used coding agents for redesigning & refining UI/UX and generating visualizing videos.",
     "skills": ["Backend", "APIs", "Database", "Model testing"],
     "image": "images/phong.jpg",
     "contacts": [
@@ -20,7 +20,7 @@
   {
     "name": "Huy Phan",
     "role": "Web Developing & Database",
-    "desc": "Built the original database and designed the frontend UI/UX, from page layouts to user flows. Reviewed editing and integrated the FastAPI backend to the web.",
+    "desc": "Built the original database and designed intial the frontend UI/UX, from page layouts to user flows. Reviewed editing and integrated the FastAPI backend to the web.",
     "skills": ["Interface", "User experience", "Database design"],
     "image": "images/huy.jpg",
     "contacts": [
