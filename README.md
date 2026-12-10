@@ -1,4 +1,4 @@
-# LinkedInGenAI
+# [LinkedInGenAI](https://linkedingenai.com/)
 
 ## Authors
 
@@ -10,7 +10,7 @@
 
 ---
 
-## Demo
+## Demo ([Click Here to open the website](https://linkedingenai.com/))
 
 https://github.com/user-attachments/assets/68ea6270-7e2e-465b-b249-f10d1499a9c7
 
