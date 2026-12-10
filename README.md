@@ -10,65 +10,189 @@
 
 ---
 
-LinkedInGenAI turns a short role brief into a LinkedIn-ready job description, then lets you refine it, check its wording and export it to Word.
+## Demo
 
-[Live site](https://www.linkedingenai.com) · [2-min demo](https://www.youtube.com/watch?v=-ngDrYsJpZk) · [Architecture](docs/ARCHITECTURE.md) · [Model benchmark](docs/EVALS.md)
+https://github.com/user-attachments/assets/68ea6270-7e2e-465b-b249-f10d1499a9c7
+
+---
+
+LinkedInGenAI turns a short role brief into a LinkedIn-ready job description, then lets you refine it, check it and export it. Around that core sit nine hiring and job-search tools. The interesting part is not the LLM call - it is everything built around it so the output can be trusted: grounded prompts, schema validation, deterministic checks, a measured model choice and an idempotent billing ledger.
+
+[Live site](https://www.linkedingenai.com) · [Architecture](docs/ARCHITECTURE.md) · [Model benchmark](docs/EVALS.md) · [Security](docs/SECURITY.md)
 
 [![tests](https://github.com/AlexDaPiggie/LinkedIn_Job_Description_GenAI/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/AlexDaPiggie/LinkedIn_Job_Description_GenAI/actions/workflows/tests.yml) [![license](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
-![Demo: generate a draft, refine it, check quality, edit and copy](docs/images/demo.gif)
+| Models benchmarked | Benchmark calls | Median generation latency | Cost per 1,000 calls | Offline tests |
+|:---:|:---:|:---:|:---:|:---:|
+| **18** | **421** | **2.0 s** | **$0.31** | **375** |
 
-## What it does
+## Contents
 
-- **Structured output, not free text.** The model returns JSON that is validated against a Pydantic schema; broken or cut-off JSON is retried once.
-- **Refine in your own words.** Type a change ("make it more senior") and get a full new draft. Changing your answers locks refine until you regenerate, so versions never mix.
-- **Quality check with plain rules.** Gender-coded and age-coded words, hype words, missing pay range, bullet caps and reading level. No second AI call, so the same draft always gets the same result.
-- **The AI never writes pay.** Pay ranges are added by code from what you typed.
-- **LinkedIn post writer.** [Draft and preview posts](https://www.linkedingenai.com/linkedin-post-writer/): AI draft from notes (server-fixed model, same bot check and daily limits as generate), feed cut-off preview, character count.
-- **Interview kit.** [Questions and scorecard from a job description](https://www.linkedingenai.com/interview-kit/): what strong and weak answers sound like, 1-4 scoring, print or copy. Candidate names and notes stay in the browser.
-- **Pay transparency checker.** [Check a job ad](https://www.linkedingenai.com/pay-transparency-checker/) against salary range rules in US states, Canadian provinces and the EU. Rule-based, no AI. Not legal advice.
-- **Headline and About writer.** [Profile text from a resume](https://www.linkedingenai.com/headline-about-writer/): three headlines and an About section; emails and phone numbers are removed before the AI call.
-- **Resume builder.** [Write a resume in the browser](https://www.linkedingenai.com/resume-builder/) with live preview, PDF and Word download. Saved only on the user's device.
-- **Resume job match.** [Compare a resume with a job ad](https://www.linkedingenai.com/resume-job-match/): missing skills, experience gap and basic fixes. Rules only, no account, nothing saved.
-- **Upload and auto-fill.** Upload an old job description; its text is treated as untrusted data and mapped onto the questions.
-- **Free to generate, 1 credit to refine.** 20 free credits on signup, then Stripe Checkout packs ($5 = 20, $10 = 40, $20 = 80). Failed refines are refunded automatically.
-- **Abuse protection.** Cloudflare Turnstile, per-IP and global daily limits, disposable-email blocking.
+1. [Features](#features)
+2. [System architecture](#system-architecture)
+3. [Keeping the model honest](#keeping-the-model-honest)
+4. [Evaluation and benchmarking](#evaluation-and-benchmarking)
+5. [How the product grew](#how-the-product-grew)
+6. [Billing and abuse protection](#billing-and-abuse-protection)
+7. [Design decisions](#design-decisions)
+8. [Tests](#tests) · [Run locally](#run-locally) · [Limitations](#limitations) · [Tech stack](#tech-stack)
 
-## How it works
+## Features
+
+### Job description generator
+
+| Feature | What it does | Cost |
+|---|---|---|
+| **Guided intake** | A fixed set of questions, plus tone, length, equal opportunity statement and an optional pay range | Free |
+| **Upload and auto-fill** | Reads an old PDF, Word, text or Markdown file and maps it onto the questions | Free |
+| **Streaming generation** | The draft streams in over server-sent events; no account needed | Free |
+| **Quality check** | Rule-based score for biased or hype wording, missing pay range, bullet caps and reading level | Free |
+| **"Verify" marks** | Flags requirements that cannot be traced back to anything you typed | Free |
+| **Quick edits** | One click: shorter, more inclusive, simpler, more casual, more formal, fewer bullets, move to nice-to-have | Free |
+| **Section rewrite** | Rewrites one section and leaves every other section untouched | Free |
+| **Undo history** | Step back through earlier versions of the draft | Free |
+| **Refine** | Describe a change in your own words and get a full new draft | 1 credit |
+| **Export** | Copy, or download a Word file built in the browser | Free |
+
+### Hiring and job-search tools
+
+| Tool | What it does | AI? |
+|---|---|---|
+| [Interview kit](https://www.linkedingenai.com/interview-kit/) | Questions and a 1-4 scorecard from a job description, with what strong and weak answers sound like. Candidate names and notes stay in the browser | LLM |
+| [LinkedIn post writer](https://www.linkedingenai.com/linkedin-post-writer/) | Drafts a post from notes; previews the feed cut-off and character count | LLM |
+| [Headline and About writer](https://www.linkedingenai.com/headline-about-writer/) | Three headlines and an About section from a resume; emails and phone numbers are removed before the AI call | LLM |
+| [Resume job match](https://www.linkedingenai.com/resume-job-match/) | Missing skills, experience gap and basic fixes. No account, nothing stored | Rules only |
+| [Pay transparency checker](https://www.linkedingenai.com/pay-transparency-checker/) | Checks a job ad against salary range rules in US states, Canadian provinces and the EU. Not legal advice | Rules only |
+| [Bias checker](https://www.linkedingenai.com/job-description-bias-checker/) | Highlights gender-coded and age-coded words as you type | Rules, in browser |
+| [Resume builder](https://www.linkedingenai.com/resume-builder/) | Live preview, PDF and Word download. Saved only on your device | No |
+| [Templates](https://www.linkedingenai.com/templates/) | Ready-to-edit job descriptions for common roles | No |
+
+## System architecture
+
+One container serves both the API and the static front end. Anything that can be computed with plain rules never touches a model.
 
 ```mermaid
-flowchart LR
-    B[Browser] -->|Turnstile token| API[FastAPI on Cloud Run]
-    API -->|prompt| OR[OpenRouter<br/>primary + fallbacks]
-    OR -->|JSON draft| V[Schema check<br/>+ quality rules]
-    V --> B
-    API <-->|auth, credit ledger| SB[(Supabase)]
-    B -->|Checkout| ST[Stripe]
-    ST -->|signed webhook| API
+%%{init: {'theme': 'neutral'}}%%
+flowchart TB
+    UI["<b>Browser</b><br/>vanilla JS, no build step<br/>drafts kept in localStorage"]
+    UI -->|HTTPS via Cloudflare| GUARD
+
+    subgraph api["FastAPI on Google Cloud Run"]
+        GUARD["<b>security/</b><br/>Turnstile, rate limits, daily cap"]
+        subgraph llmpath["LLM path"]
+            direction TB
+            PROMPT["<b>agent/prompts</b><br/>build grounded prompt"] --> LLM["<b>llm/client</b><br/>retries, fallbacks"]
+            LLM --> PARSE["<b>agent/parser</b><br/>validate against schema"]
+            PARSE --> RENDER["<b>rendering/</b><br/>Markdown, pay added by code"]
+        end
+        subgraph rules["No-LLM path"]
+            direction TB
+            LINT["<b>quality/</b><br/>linter, pay rules"]
+            MATCH["<b>matching/</b><br/>resume vs job"]
+        end
+        LEDGER["<b>credits/</b><br/>ledger client"]
+    end
+
+    GUARD --> llmpath
+    GUARD --> rules
+    GUARD --> LEDGER
+    llmpath <--> OR["<b>OpenRouter</b><br/>1 primary + 3 fallback models"]
+    LEDGER <--> SB[("<b>Supabase</b><br/>Auth, Postgres")]
+    ST["<b>Stripe</b>"] -->|signed webhook| LEDGER
 ```
+
+<p align="center"><em><b>Figure 1.</b> System architecture. Module names match folders in <code>src/</code>. Drafts stream back to the browser as server-sent events.</em></p>
 
 [![Animated tour: the system map draws itself](docs/images/explainer_how.gif)](https://www.linkedingenai.com/#how)
 
-*Watch the full 3-minute animated tour, including file upload parsing and the credit ledger, on the [How it works](https://www.linkedingenai.com/#how) page.*
+<p align="center"><em>The same system as a 3-minute animated tour on the <a href="https://www.linkedingenai.com/#how">How it works</a> page.</em></p>
 
-- **FastAPI** serves the API and the static front end from one container.
-- **OpenRouter** gives one client for many models; the app tries the primary model, then an ordered fallback list.
-- **Supabase** handles sign-in and Postgres. Credits change only through SQL functions with idempotency keys.
-- **Stripe** webhooks are signature-checked and credited once per Checkout session.
+## Keeping the model honest
 
-Details, request lifecycle and code map: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+An LLM writing a job ad will happily invent a benefit, a tool or a salary. No single trick stops that, so the app stacks several layers: constrain what goes in, validate what comes out, take risky fields away from the model, and show the user what is left to check.
 
-## Model choice: cost, latency and quality
+```mermaid
+%%{init: {'theme': 'neutral'}}%%
+flowchart TB
+    subgraph before["Before the model"]
+        direction LR
+        A["User answers<br/>and uploads"] --> B["<b>L1 Sanitize</b><br/>clean, cap, wrap as data"] --> C["<b>L2 Constrain</b><br/>no invented facts"]
+    end
+    D(("LLM"))
+    subgraph after["After the model"]
+        direction LR
+        E["<b>L3 Validate</b><br/>JSON schema"] --> F["<b>L4 Override</b><br/>pay written by code"] --> G["<b>L5 Audit</b><br/>linter, verify marks"] --> H["Human<br/>review"]
+    end
+    before --> D --> after
+    after -.->|invalid JSON: retry once| D
+```
 
-We benchmarked 18 models on the real generate and refine prompts before picking one. Setup: 4 job scenarios x (generate + refine) x 3 runs = 421 calls on 2026-11-18, fallbacks off, costs from OpenRouter list prices on 2026-11-17, quality scored by `anthropic/claude-haiku-4.5` (not a candidate) at temperature 0.
+<p align="center"><em><b>Figure 2.</b> The grounding pipeline. Only one node is non-deterministic.</em></p>
 
-[![Animated walkthrough of the cost and token chart](docs/images/explainer_eval.gif)](https://www.linkedingenai.com/#eval)
+| Layer | Mechanism | Failure it targets | Code |
+|---|---|---|---|
+| L1 Sanitize | User text sits inside delimiter tags and the model is told it is data, not instructions. Uploads are cleaned and cut to 12,000 characters | Prompt injection | [`agent/prompts.py`](src/agent/prompts.py) |
+| L2 Constrain | "Do not invent salary, benefits, tools, company facts or requirements." Skipped questions must come back empty. Quick edits use fixed server-side instructions with no user text in them | Fabrication | [`agent/prompts.py`](src/agent/prompts.py) |
+| L3 Validate | Output must parse into `JobDescriptionDraft`. Broken or cut-off JSON is retried once, then reported as an error | Malformed output | [`agent/parser.py`](src/agent/parser.py) |
+| L4 Override | The pay range is formatted from the user's numbers and overwrites whatever the draft holds. The pay fields are left out of the prompt | Invented salary | [`rendering/pay.py`](src/rendering/pay.py) |
+| L5 Audit | Requirements that share no words with the user's input are marked **verify** | Unsupported claims that slipped through | [`quality/linter.py`](src/quality/linter.py) |
 
-*Watch the full 4-minute walkthrough, including how each call is scored, on the [Evaluation](https://www.linkedingenai.com/#eval) page.*
+L5 is a word-overlap heuristic, not a fact checker. It tells the user where to look; it does not prove the rest is correct.
+
+### Draft lifecycle
+
+The front end treats a draft as being in one of a few states, so a refine can never run against answers that have since changed.
+
+```mermaid
+%%{init: {'theme': 'neutral'}}%%
+stateDiagram-v2
+    direction LR
+    [*] --> Empty
+    Empty --> Generating: Generate
+    Generating --> Ready: valid JSON
+    Generating --> Retrying: invalid JSON
+    Retrying --> Ready: valid JSON
+    Retrying --> Empty: still invalid
+    Ready --> Outdated: answer or setting changed
+    Outdated --> Generating: Generate again
+    Ready --> Refining: Refine (1 credit)
+    Refining --> Ready: success
+    Refining --> Ready: failure, credit refunded
+```
+
+<p align="center"><em><b>Figure 3.</b> Draft states. <code>Outdated</code> disables the Refine button until the draft is regenerated.</em></p>
+
+## Evaluation and benchmarking
+
+We picked the production model by measurement: 18 models, run on the real generate and refine prompts.
+
+```mermaid
+%%{init: {'theme': 'neutral'}}%%
+flowchart LR
+    S["4 job scenarios<br/>minimal, full, sparse, edge case"] --> R["Runner<br/>18 models x generate + refine x 3 runs<br/>fallbacks off"]
+    R --> C["Code checks<br/>valid JSON, required terms,<br/>core sections, no invented pay"]
+    R --> J["Judge LLM<br/>claude-haiku-4.5, temperature 0<br/>not a candidate"]
+    R --> M["Measured<br/>latency, tokens,<br/>cost from dated price list"]
+    C --> T["Raw rows<br/>CSV + JSON"]
+    J --> T
+    M --> T
+    T --> P["Charts and tables<br/>generated by script"]
+```
+
+<p align="center"><em><b>Figure 4.</b> Benchmark harness. Every number below traces back to a row in <code>eval_results/</code>.</em></p>
+
+Choices that keep the comparison fair:
+
+- **Fallbacks off.** A failing model cannot borrow another model's answer.
+- **Outside judge.** The judge's model family is not among the candidates, so nothing grades itself. The overall score is computed in code.
+- **Failures stay visible.** An unreadable judge reply is stored as empty with its error, never as 0.
+- **No guessed prices.** Cost uses a dated snapshot of list prices; unknown stays empty.
 
 ![Cost per call vs tokens used](docs/images/eval_cost_and_tokens.png)
 
 ![Latency vs judge score](docs/images/eval_latency_and_quality.png)
+
+<p align="center"><em><b>Figure 5.</b> Cost against tokens (top) and latency against judge score (bottom), run of 2026-11-18.</em></p>
 
 | Model | Role | Median / p90 latency | $ per 1k calls | Term checks | All core sections | Judge (1-5) |
 |---|---|---|---|---|---|---|
@@ -80,7 +204,93 @@ We benchmarked 18 models on the real generate and refine prompts before picking 
 | `nvidia/nemotron-3-super-120b-a12b` | - | 9.0 / 20.9 s | 1.04 | 22/24 | 7/24 | **4.40** |
 | `google/gemini-2.5-pro` | - | 18.3 / 29.7 s | 25.10 | 18/24 | 7/24 | 4.34 |
 
-**Why gemini-2.5-flash-lite.** It was the fastest model (median 2.0 s, p90 2.7 s), completed every call, and was the third cheapest of the models with no failed calls (llama-3.1-8b is cheaper still, but failed 4 of 23). Of the models under 5 s at the median, it filled every core section most often (19/24). The two best-judged models score about 0.6 higher but are 4-9x slower at the median, and gemini-2.5-pro costs about 80x more per call. For a tool people use interactively, we chose speed and reliability over that gap. All 18 models, every metric and the method: [docs/EVALS.md](docs/EVALS.md).
+**Why gemini-2.5-flash-lite.** It was the fastest model (median 2.0 s, p90 2.7 s), completed every call, and was the third cheapest of the models with no failed calls (llama-3.1-8b is cheaper still, but failed 4 of 23). Of the models under 5 s at the median, it filled every core section most often (19/24). The two best-judged models score about 0.6 higher but are 4-9x slower at the median, and gemini-2.5-pro costs about 80x more per call. For a tool people use interactively, we chose speed and reliability over that gap.
+
+**What we learned**
+
+- Section completeness separates models far more than judge scores do. Nine of the 18 land between 3.4 and 3.9, close to the noise level.
+- Reasoning models cost more than their list price suggests: they use 4-10x more output tokens.
+- No model invented a pay figure (405/405 successful calls), so that check now serves as a regression guard.
+
+All 18 models, every metric and how to reproduce: [docs/EVALS.md](docs/EVALS.md) · [walkthrough video on the site](https://www.linkedingenai.com/#eval).
+
+## How the product grew
+
+Each new feature was built on parts that already existed, which is why a new tool is mostly a new page and one small module.
+
+```mermaid
+%%{init: {'theme': 'neutral'}}%%
+flowchart LR
+    CORE["<b>Core generator</b><br/>Jun-Jul 2026<br/>schema, prompts, eval"]
+    ACC["<b>Accounts + SEO</b><br/>Sep 2026<br/>auth, templates"]
+    TRUST["<b>Trust layer</b><br/>Nov 2026<br/>linter, pay field,<br/>verify marks, guards"]
+    UP["<b>File upload parser</b>"]
+    WRITERS["<b>AI writers</b><br/>Dec 2026<br/>interview kit, post writer,<br/>headline and About"]
+    BIAS["<b>Bias checker</b><br/>Nov 2026"]
+    PAY["<b>Pay transparency checker</b><br/>Dec 2026"]
+    MATCH["<b>Resume job match</b><br/>Dec 2026"]
+
+    CORE --> ACC --> TRUST
+    CORE --> UP
+    CORE -->|LLM client, JSON parsing| WRITERS
+    TRUST -->|bot check, rate limits| WRITERS
+    TRUST -->|word lists| BIAS
+    TRUST -->|pay jurisdictions| PAY
+    UP -->|text extraction| MATCH
+```
+
+<p align="center"><em><b>Figure 6.</b> Feature lineage. Arrow labels name the reused part.</em></p>
+
+| New feature | Reused | Added |
+|---|---|---|
+| Bias checker | The linter's word lists | A browser-only page with live highlighting |
+| Pay transparency checker | Jurisdiction rules behind the linter's pay finding | A parser that finds pay written in free text |
+| Interview kit, post writer, headline writer | LLM client with fallbacks, JSON parsing, bot check and limits | One prompt, schema and page each. The model is fixed on the server so a caller cannot pick a costly one |
+| Resume job match | The upload text extractor | A rules-only scorer: skills 70, experience 15, basics 10, keywords 5 |
+
+## Billing and abuse protection
+
+Generating is free. Typed refines cost one credit (20 free on signup, then $5 = 20, $10 = 40, $20 = 80).
+
+```mermaid
+%%{init: {'theme': 'neutral'}}%%
+sequenceDiagram
+    participant B as Browser
+    participant A as FastAPI
+    participant D as Postgres
+    participant M as LLM
+    participant S as Stripe
+
+    Note over B,S: Buying credits
+    B->>A: create checkout (pack id only)
+    A->>S: session, price from server list
+    S->>A: webhook, signed
+    A->>A: verify signature on raw body
+    A->>D: grant_credits(key = session id)
+    A-->>S: 200, or 500 so Stripe retries
+
+    Note over B,M: Spending a credit
+    B->>A: POST /refine
+    A->>D: spend_credits(key = request id)
+    A->>M: current draft + change request
+    alt success
+        M-->>B: new draft, streamed
+    else model fails or draft unreadable
+        A->>D: refund_credits(same key)
+    end
+```
+
+<p align="center"><em><b>Figure 7.</b> Credit lifecycle. Every balance change is one SQL function with a unique key, so retries never double charge or double credit.</em></p>
+
+| Risk | Defence |
+|---|---|
+| Bots burning LLM spend | Cloudflare Turnstile, per-IP daily limit, global daily cap as a kill switch |
+| Free-credit farming | One grant per normalized mailbox; disposable domains blocked |
+| Forged or repeated payment events | Signature check; credits keyed on the Checkout session |
+| Free refines by disconnecting | Once text has been sent, a dropped connection is not refunded |
+| Caller choosing an expensive model | The server replaces any model named in a request |
+
+Every risk and the test that covers it: [docs/SECURITY.md](docs/SECURITY.md).
 
 ## Design decisions
 
@@ -88,18 +298,18 @@ We benchmarked 18 models on the real generate and refine prompts before picking 
 - **Stripe payments are credited per Checkout session**, and the event is recorded only after the credits land. [0002](docs/decisions/0002-stripe-webhook-idempotency.md)
 - **One OpenRouter client with benchmarked fallbacks** instead of one client per provider. [0003](docs/decisions/0003-openrouter-with-fallbacks.md)
 - **Free generate, paid refine**, with bot checks and a global cap on the free path. [0004](docs/decisions/0004-free-generate-paid-refine.md)
-- **Rules, not a second LLM, for the quality check**: free, instant, repeatable. [0005](docs/decisions/0005-rule-based-quality-check.md)
+- **Rules, not a second LLM, for the quality check**: free, instant, repeatable. Gender-coded word lists follow Gaucher, Friesen and Kay (2011). [0005](docs/decisions/0005-rule-based-quality-check.md)
 - **Benchmark with fallbacks off, real prices and an outside judge.** [0006](docs/decisions/0006-eval-harness-design.md)
 
 ## Tests
 
 ```bash
-python -m pytest            # offline tests
-node --test tests/js/*.test.js         # front-end logic of the tools
+python -m pytest            # 283 offline tests
+node --test tests/js/*.test.js         # 92 front-end tests
 python -m pytest -m live    # paid: one real call per model through OpenRouter
 ```
 
-Offline tests use fakes for the LLM, Supabase and Stripe. They cover billing and limits (credit spend, refunds, webhook signatures and duplicates, rate limits, Turnstile), the quality linter, prompts and parsing, and the benchmark metrics. CI runs them on every push. Security risks and the tests that cover them: [docs/SECURITY.md](docs/SECURITY.md).
+Offline tests use fakes for the LLM, Supabase and Stripe. They cover billing and limits (credit spend, refunds, webhook signatures and duplicates, rate limits, Turnstile), the quality linter, prompts and parsing, and the benchmark metrics. CI runs them on every push.
 
 ## Run locally
 
@@ -123,9 +333,10 @@ With the local server running, `python scripts/check_pages.py` checks every site
 
 ## Limitations
 
+- Grounding reduces invented content but cannot rule it out. Read the draft before you post it.
 - The benchmark uses 4 synthetic scenarios. It shows relative differences between models, not real-world quality.
 - Latency was measured from one location over a few hours; OpenRouter may route a model to different hosts.
-- The judge is another LLM. It has known biases (for example toward longer answers), so word counts are reported next to its scores.
+- The judge is another LLM, not validated against human ratings. It has known biases (for example toward longer answers), so word counts are reported next to its scores.
 - Model prices change; costs use the OpenRouter list price on the date shown.
 - Rate-limit counters live in memory and reset when the container restarts.
 - The quality check is a screening aid for wording, not legal advice.
@@ -147,7 +358,7 @@ With the local server running, `python scripts/check_pages.py` checks every site
 | Path | What lives there |
 |---|---|
 | `src/api/` | FastAPI app and routes |
-| `src/agent/` | Generate, refine and edit logic; prompts; JSON parsing |
+| `src/agent/` | Generate, refine and edit logic; prompts; JSON parsing; the AI writers |
 | `src/llm/` | OpenRouter client, retries, fallback chain |
 | `src/quality/` | Rule-based linter ([its own README](src/quality/README.md)) |
 | `src/matching/` | Rule-based resume vs job matcher |
