@@ -1,20 +1,22 @@
 # LinkedInGenAI - AI Job Description Generator for LinkedIn
 
-LinkedInGenAI is an open-source AI job description generator for recruiters and hiring managers. Turn a short role brief or an existing job description into a LinkedIn-ready job posting. Generate a draft for free without an account, check it for biased wording, revise individual sections, and export it to Word.
+LinkedInGenAI is an AI job description generator for recruiters and hiring managers. Turn a short role brief or an existing job description into a LinkedIn-ready job posting. Generate a draft for free without an account, check it for biased wording, revise individual sections, and export it to Word.
 
-[Generate a job description](https://www.linkedingenai.com/write/) · [Watch the demo](#demo) · [Run locally](#run-locally)
-
-The site also offers job description templates, an interview question and scorecard generator, a pay transparency checker, a resume builder, a resume-to-job matcher, and LinkedIn profile and post writing tools.
-
-The Python backend uses FastAPI and OpenRouter to stream LLM output, validates responses with Pydantic, and uses Supabase Postgres and Stripe for credit billing. The repository includes an LLM evaluation harness with results from 18 models.
-
-[Architecture](docs/ARCHITECTURE.md) · [Model benchmark](docs/EVALS.md) · [Security](docs/SECURITY.md)
+[Generate a job description](https://www.linkedingenai.com/write/) · [Watch the demo](#demo) · [Run locally](#run-locally)·[Architecture](docs/ARCHITECTURE.md) · [Model benchmark](docs/EVALS.md) · [Security](docs/SECURITY.md)
 
 [![tests](https://github.com/AlexDaPiggie/LinkedIn_Job_Description_GenAI/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/AlexDaPiggie/LinkedIn_Job_Description_GenAI/actions/workflows/tests.yml) [![license](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
 | Models benchmarked | Benchmark calls | Median generation latency | Cost per 1,000 calls | Offline tests |
 |:---:|:---:|:---:|:---:|:---:|
 | **18** | **421** | **2.0 s** | **$0.31** | **375** |
+
+## Authors
+
+| **Phong Nguyen (Alex)** | **Huy Phan (Hertzy)** |
+|:---|:---|
+| **AI Engineering & Database** | **Web Developing & Database** |
+| Built FastAPI backend, AI-powered features, Supabase auth/DB, and evaluated AI models. Handled SEO (meta tags, structured data), Stripe API credit billing, and used coding agents for redesigning & refining web design. | Built responsive SPA frontend using HTML5, CSS3, and Vanilla JavaScript (ES6+), integrated client-side document export (docx.js), and designed the original database architecture and initial UI/UX layout. |
+| GitHub: [@AlexDaPiggie](https://github.com/AlexDaPiggie)<br>LinkedIn: [Hoai Phong Nguyen](https://www.linkedin.com/in/hoai-phong-nguyen-9367a4384/)<br>Portfolio: [Phong Nguyen](https://phongnguyen.vercel.app/) | GitHub: [@hertzy-da-poet](https://github.com/hertzy-da-poet)<br>LinkedIn: [Huy Phan](https://www.linkedin.com/in/hertzy-da-poet)<br>Portfolio: [Huy Phan Portfolio](https://hertzy-da-poet.github.io/Hugo-Portfolio/) |
 
 ## Contents
 
@@ -30,6 +32,10 @@ The Python backend uses FastAPI and OpenRouter to stream LLM output, validates r
 ## Demo
 
 https://github.com/user-attachments/assets/68ea6270-7e2e-465b-b249-f10d1499a9c7
+
+## Architecture Explained [(Click to watch on Youtube)](https://www.youtube.com/watch?v=c_2hBas8X00&t=5s)
+
+<a href="https://www.youtube.com/watch?v=c_2hBas8X00&amp;t=5s"><img src="https://i.ytimg.com/vi/c_2hBas8X00/maxresdefault.jpg" width="640" alt="Watch the architecture video on YouTube"></a>
 
 ## Features
 
@@ -362,14 +368,6 @@ With the local server running, `python scripts/check_pages.py` checks every site
 | `eval_results/` | Raw benchmark data, price snapshot, summary table |
 | `front_end/` | Static site |
 | `tests/` | Offline and live tests |
-
-## Authors
-
-| **Phong Nguyen (Alex)** | **Huy Phan (Hertzy)** |
-|:---|:---|
-| **AI Engineering & Database** | **Web Developing & Database** |
-| Built FastAPI backend, AI-powered features, Supabase auth/DB, and evaluated AI models. Handled SEO (meta tags, structured data), Stripe API credit billing, and used coding agents for redesigning & refining web design. | Built responsive SPA frontend using HTML5, CSS3, and Vanilla JavaScript (ES6+), integrated client-side document export (docx.js), and designed the original database architecture and initial UI/UX layout. |
-| GitHub: [@AlexDaPiggie](https://github.com/AlexDaPiggie)<br>LinkedIn: [Hoai Phong Nguyen](https://www.linkedin.com/in/hoai-phong-nguyen-9367a4384/)<br>Portfolio: [Phong Nguyen](https://phongnguyen.vercel.app/) | GitHub: [@hertzy-da-poet](https://github.com/hertzy-da-poet)<br>LinkedIn: [Huy Phan](https://www.linkedin.com/in/hertzy-da-poet)<br>Portfolio: [Huy Phan Portfolio](https://hertzy-da-poet.github.io/Hugo-Portfolio/) |
 
 ## License
 
