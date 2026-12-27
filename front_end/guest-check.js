@@ -14,13 +14,19 @@ async function guestCheckHeaders(box) {
   }
   if (!window.turnstile) return {};
   box.replaceChildren();
+  let widget;
   const token = await new Promise((resolve) => {
     const timer = setTimeout(() => resolve(null), 20000);
     const done = (value) => { clearTimeout(timer); resolve(value); };
-    window.turnstile.render(box, {
+    widget = window.turnstile.render(box, {
       sitekey: siteKey, appearance: "interaction-only",
       callback: done, "error-callback": () => done(null),
     });
   });
+  // A passed check has no further use, so it should not leave a blank strip in the form.
+  if (token) {
+    window.turnstile.remove?.(widget);
+    box.replaceChildren();
+  }
   return token ? { "X-Turnstile-Token": token } : {};
 }

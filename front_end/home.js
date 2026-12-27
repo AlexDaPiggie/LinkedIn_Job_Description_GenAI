@@ -58,6 +58,14 @@ const ringHTML=(v,c,s=86)=>`<div class="ring score-dial" style="--s:${s}px;--c:$
 const track=$('#track');
 if(!calm)[...track.children].forEach(a=>{const c=a.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;track.append(c)});
 
+/* Keyboard focus stops the row and brings the focused card into view. */
+const marquee=$('.marq');
+marquee.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;marquee.classList.add('is-focused');e.target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})});
+marquee.addEventListener('focusout',e=>{if(!marquee.contains(e.relatedTarget)){marquee.classList.remove('is-focused');if(!calm)marquee.scrollLeft=0}});
+
+/* Pause buttons for the two moving rows. */
+$$('[data-pauses]').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);$(b.dataset.pauses).classList.toggle('is-paused',on)});
+
 /* Portraits loop while visible. The second list only fills the seam. */
 const cameoWindow = $('.cameo-window');
 if ('IntersectionObserver' in window) {
@@ -84,9 +92,10 @@ const bar=(l,v,of,w,c,i)=>`<div class="row"><span>${l}</span><span><b>${v}</b> <
 const head=(v,c,tc,tag,t,s)=>`<div class="mini" style="gap:18px">${ringHTML(v,c)}<div><span class="score-status ${tc}">${tag}</span><h3 style="margin-top:7px">${t}</h3><p style="font-size:13px;color:var(--body)">${s}</p></div></div>`;
 const tip=(p,t)=>`<div class="tip"><span class="pts">${p}</span><div>${t}</div></div>`;
 const chip=(c,i,t)=>`<span class="tag ${c}">${use(i,11)}${t}</span>`;
+const warn=t=>`<span class="tag w"><b aria-hidden="true">!</b>${t}</span>`;
 const G='var(--green)',A='var(--abar)',B='var(--blue)';
 const panels=[
-['Bias checker',head(69,A,'w','3 to look at','Senior Data Analyst','From the post you pasted')+bar('Inclusive wording','2','flags',60,A,1)+bar('Core sections','5','of 6',83,B,2)+bar('Reading level','Good','',90,G,3)+'<p class="cap2">Words to look at</p><div class="flags2" style="display:flex;gap:7px;flex-wrap:wrap">'+chip('w','pl','rockstar')+chip('w','pl','dominate')+chip('g','ck','collaborate')+'</div>'+tip('Fix','<b>How to raise it.</b> Swap "dominate" for "clear". Say what the work is instead.')],
+['Bias checker',head(69,A,'w','3 to look at','Senior Data Analyst','From the post you pasted')+bar('Inclusive wording','2','flags',60,A,1)+bar('Core sections','5','of 6',83,B,2)+bar('Reading level','Good','',90,G,3)+'<p class="cap2">Words to look at</p><div class="flags2" style="display:flex;gap:7px;flex-wrap:wrap">'+warn('rockstar')+warn('dominate')+chip('g','ck','collaborate')+'</div>'+tip('Fix','<b>How to raise it.</b> Swap "dominate" for "clear". Say what the work is instead.')],
 ['Pay transparency checker',head(40,A,'r','Pay missing','Hiring in 2 places','Not legal advice')+bar('Pay range stated','No','',4,A,1)+bar('Locations named','2','of 2',100,G,2)+bar('Benefits described','Partly','',50,B,3)+'<p class="cap2">What the ad has</p><div style="display:flex;gap:7px;flex-wrap:wrap">'+chip('g','ck','Location')+chip('g','ck','Benefits')+chip('r','pl','Pay range')+'</div>'+tip('Add','<b>Add a range.</b> Some of the places you hire in require one. Check the rule for each.')],
 ['Interview kit',head(75,B,'g','Ready to print','6 questions','Scored 1 to 4')+bar('Question 1: data mistake','4','/ 4',100,G,1)+bar('Question 2: stakeholders','3','/ 4',75,B,2)+bar('Question 3: SQL depth','2','/ 4',50,A,3)+'<p class="cap2">On the sheet</p><div style="display:flex;gap:7px;flex-wrap:wrap">'+chip('g','ck','Questions')+chip('g','ck','Scoring guide')+chip('g','ck','Notes space')+'</div>'+tip('Tip','<b>Strong answers</b> explain how they found the mistake and what changed.')],
 ['Resume job match',head(84,G,'g','Strong fit','Data Analyst','Runs on rules, nothing saved')+bar('Job title','40','/ 40',100,G,1)+bar('Must-have skills','17','/ 30',56,A,2)+bar('Experience level','15','/ 15',100,G,3)+'<p class="cap2">Skills the posting asks for</p><div style="display:flex;gap:7px;flex-wrap:wrap">'+chip('g','ck','SQL')+chip('g','ck','Excel')+chip('r','pl','Power BI')+'</div>'+tip('+6','<b>How to raise it.</b> The posting asks for Power BI. Add it if you have used it.')]];
@@ -96,12 +105,19 @@ $$('#picker .tool').forEach((b,i)=>b.onclick=()=>panel(i));
 
 /* typing role in the headline */
 const words=['Data Analyst','Software Engineer','Product Manager','UI/UX Designer','DevOps Engineer'];
-if(!calm){let w=0,n=words[0].length,del=true;const tick=()=>{n+=del?-1:1;$('#role').textContent=words[w].slice(0,n);let wait=del?35:70;if(del&&n===0){del=false;w=(w+1)%words.length;wait=250}else if(!del&&n===words[w].length){del=true;wait=1900}setTimeout(tick,wait)};setTimeout(tick,2200)}
+if(!calm){
+ let w=0,n=words[0].length,del=true,timer;
+ const role=$('#role'),button=$('#rolePause');
+ const tick=()=>{n+=del?-1:1;role.textContent=words[w].slice(0,n);let wait=del?35:70;if(del&&n===0){del=false;w=(w+1)%words.length;wait=250}else if(!del&&n===words[w].length){del=true;wait=1900}timer=setTimeout(tick,wait)};
+ timer=setTimeout(tick,2200);
+ // Pausing settles on a whole role, never half a word.
+ button.onclick=()=>{const on=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',on);$('.caret').classList.toggle('rest',on);clearTimeout(timer);if(on){n=words[w].length;del=true;role.textContent=words[w]}else timer=setTimeout(tick,900)};
+}
 
 /* live demo: brief, draft, check, fix, publish */
-const win=$('#win'),cur=$('#cur'),steps=$$('#stepper button'),dur=[5200,3600,3800,8600,4200];
-let run=0,shown=0,running=false;
-const wait=(ms,id)=>new Promise((ok,no)=>setTimeout(()=>id===run?ok():no('stop'),ms));
+const win=$('#win'),cur=$('#cur'),steps=$$('#stepper button'),pace=1.25,dur=[5200,3600,3800,8600,4200].map(ms=>ms/pace);
+let run=0,shown=0,running=false,scene=0,paused=false;
+const wait=(ms,id)=>new Promise((ok,no)=>setTimeout(()=>id===run?ok():no('stop'),ms/pace));
 const at=(el,dx=.5,dy=.6)=>{const w=win.getBoundingClientRect(),r=el.getBoundingClientRect();return[r.left-w.left+r.width*dx,r.top-w.top+r.height*dy]};
 async function point(el,id,dx,dy){const[x,y]=at(el,dx,dy);cur.style.translate=`${x}px ${y}px`;await wait(900,id)}
 async function click(el,id,cls='press'){cur.classList.remove('press');void cur.offsetWidth;cur.classList.add('press');el&&el.classList.add(cls);await wait(220,id);cur.classList.remove('press');el&&cls==='press'&&el.classList.remove(cls)}
@@ -113,6 +129,7 @@ function meter(i,pct,text,c){const m=$('#m'+i);m.style.width=pct+'%';m.style.set
 function word(id,cls,text){const w=$(id);w.classList.remove('flag','fixed');void w.offsetWidth;if(cls)w.classList.add(cls);if(text)w.textContent=text}
 function done(id){const l=$(id);l.classList.add('show','ok');l.querySelector('.st').innerHTML=use('ck',11)}
 function burst(){const[x,y]=at($('#dRing'),.5,.5),b=$('#burst');b.style.cssText=`left:${x}px;top:${y}px`;b.innerHTML=Array.from({length:18},(_,i)=>{const a=i/18*6.283,d=52+(i%3)*16;return`<i style="--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;background:${['#1f4a78','#35b584','#d98e14','#8fb8e6'][i%4]}"></i>`}).join('')}
+const current=(b,on)=>on?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');
 /* the picture as it stands when step s begins */
 function set(s){
  ['#fRole','#fSkill','#fPay'].forEach(f=>{$(f).classList.remove('on');$(f).firstChild.textContent=''});
@@ -139,26 +156,43 @@ const scenes=[
    await point($('#apply'),id,.65,.55);await click($('#apply'),id);p.classList.remove('show');word(w,'fixed',n);done(l);score(v);meter(1,w==='#w1'?70:100,w==='#w1'?'1 flag':'Clear',w==='#w1'?'var(--abar)':'var(--green)');tag(w==='#w1'?'2 to look at':'1 to look at','w');await wait(250,id)}
   await point($('#fPay'),id,.75);await click(null,id);await type($('#fPay'),'$110,000 - $130,000',id,34);word('#w3','fixed','$110,000 - $130,000');done('#l3');score(96);meter(2,100,'5 of 5','var(--green)');meter(3,100,'Listed','var(--green)');tag('Ready to post','g');status('Saved','good');burst()},
  async id=>{await point($('#bWord'),id);await click($('#bWord'),id,'hit');$('#dlt').textContent='Preparing file';$('#dl').classList.add('show');await wait(1100,id);$('#dlt').textContent='Saved to downloads';$('#bWord').classList.remove('hit');await point($('#bCopy'),id);await click($('#bCopy'),id,'hit');$('#toast').classList.add('show');await wait(400,id);$('#bCopy').classList.remove('hit')}];
-async function play(from){const id=++run;try{for(let s=from;;s=(s+1)%5){set(s);steps.forEach((b,i)=>{b.classList.remove('on');b.classList.toggle('was',i<s);b.style.setProperty('--t',dur[s]+'ms')});void steps[s].offsetWidth;steps[s].classList.add('on');const t=Date.now();await scenes[s](id);await wait(Math.max(900,dur[s]-(Date.now()-t)),id)}}catch(e){if(e!=='stop')throw e}}
-steps.forEach((b,i)=>b.onclick=()=>{if(calm){set(i+1);steps.forEach((x,j)=>x.classList.toggle('on',i===j))}else play(i)});
-if(calm){set(4);steps[4].classList.add('on');cur.style.display='none'}
-else{set(0);new IntersectionObserver(([e])=>{if(e.isIntersecting&&!running){running=true;play(0)}else if(!e.isIntersecting&&running){running=false;run++}},{threshold:.35}).observe(win)}
+async function play(from){const id=++run;try{for(let s=from;;s=(s+1)%5){scene=s;set(s);steps.forEach((b,i)=>{b.classList.remove('on');current(b,i===s);b.classList.toggle('was',i<s);b.style.setProperty('--t',dur[s]+'ms')});void steps[s].offsetWidth;steps[s].classList.add('on');const t=Date.now();await scenes[s](id);await wait(Math.max(900,(dur[s]-(Date.now()-t))*pace),id)}}catch(e){if(e!=='stop')throw e}}
+/* Pause freezes the current scene. Play starts that scene again. */
+const demoPause=$('#demoPause');
+function setPaused(on){paused=on;running=!on;demoPause.setAttribute('aria-pressed',on);$('.demo-shell').classList.toggle('is-paused',on)}
+demoPause.onclick=()=>{if(paused){setPaused(false);play(scene)}else{setPaused(true);run++}};
+steps.forEach((b,i)=>b.onclick=()=>{if(calm){set(i+1);steps.forEach((x,j)=>{x.classList.toggle('on',i===j);current(x,i===j)})}else{setPaused(false);play(i)}});
+if(calm){set(4);steps[4].classList.add('on');current(steps[4],true);cur.style.display='none'}
+else{set(0);new IntersectionObserver(([e])=>{if(paused)return;if(e.isIntersecting&&!running){running=true;play(0)}else if(!e.isIntersecting&&running){running=false;run++}},{threshold:.35}).observe(win)}
 
 /* start mode */
 $$('#seg button').forEach((b,i)=>b.onclick=()=>{$$('#seg button').forEach((x,j)=>{x.classList.toggle('on',i===j);x.setAttribute('aria-pressed',i===j)});$$('.mode').forEach((m,j)=>m.hidden=i!==j)});
 
 /* pricing packs */
-$$('#packs button').forEach(b=>b.onclick=()=>{$$('#packs button').forEach(x=>x.classList.toggle('on',x===b));$('#amt').textContent=b.dataset.a;$('#yld').textContent=b.dataset.y});
+$$('#packs button').forEach(b=>b.onclick=()=>{$$('#packs button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});$('#amt').textContent=b.dataset.a;$('#yld').textContent=b.dataset.y});
 
 /* authors, from data/authors.json */
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const root=p=>/^(https?:)?\//.test(p)?p:'/'+p;
+const cryingFace=`<svg width="20" height="20" viewBox="0 0 24 24" style="display:inline;vertical-align:-0.25em" aria-hidden="true">
+ <circle cx="12" cy="12" r="10" fill="#ffcf49" stroke="#e9a823"/>
+ <path d="m6 8 3-2m6 0 3 2" stroke="#704117" stroke-width="1.5" stroke-linecap="round"/>
+ <path d="M6 12c0-4 4-4 4 0v9H6Zm8 0c0-4 4-4 4 0v9h-4Z" fill="#28a9e2"/>
+ <path d="M6 11c0-3 4-3 4 0m4 0c0-3 4-3 4 0" fill="none" stroke="#704117" stroke-width="1.5" stroke-linecap="round"/>
+ <ellipse cx="12" cy="16" rx="2" ry="2.5" fill="#704117"/>
+</svg>`;
+const cryingSkull=`<svg width="20" height="20" viewBox="0 0 24 24" style="display:inline;vertical-align:-0.25em" aria-hidden="true">
+ <path d="M6 20v-3c-2-1-3-3-3-6a9 9 0 0 1 18 0c0 3-1 5-3 6v3a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1Z" fill="#fff" stroke="currentColor" stroke-width="1.5"/>
+ <circle cx="8" cy="11" r="2" fill="currentColor"/><circle cx="16" cy="11" r="2" fill="currentColor"/>
+ <path d="m12 13-1.5 2.5h3ZM9 18h1.5v3H9zm4.5 0H15v3h-1.5z" fill="currentColor"/>
+ <path d="M5 12.5c-.6 1.2-2.5 3.7-2.5 5a2.5 2.5 0 0 0 5 0c0-1.3-1.9-3.8-2.5-5Z" fill="#0077b5"/>
+</svg>`;
 const person=(a,i)=>`<article class="person up1" style="--d:${.15+i*.1}s">
  <div class="phead"><img src="${esc(root(a.image))}" alt="${esc(a.name)}" width="76" height="76" loading="lazy"><div><h3>${esc(a.name)}</h3><span class="prole">${esc(a.role)}</span></div></div>
  <p class="pdesc">${esc(a.desc)}</p>
  <p class="ptags">${(a.skills||[]).map(s=>`<span class="chipo">${esc(s)}</span>`).join('')}</p>
  <p class="plinks">${(a.contacts||[]).map(c=>`<a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)} <span class="arr">↗</span></a>`).join('')}</p>
- ${a.donation_qr?`<div class="tipjar"><a href="${esc(a.donation_url)}" target="_blank" rel="noopener"><img src="${esc(root(a.donation_qr))}" alt="Donation QR code for ${esc(a.name)}" width="92" height="92" loading="lazy"></a><p>"${esc(a.donation_caption)}"<small>Scan or click to support</small></p></div>`:''}
+ ${a.donation_qr?`<div class="tipjar"><a href="${esc(a.donation_url)}" target="_blank" rel="noopener"><img src="${esc(root(a.donation_qr))}" alt="Donation QR code for ${esc(a.name)}" width="92" height="92" loading="lazy"></a><p>"${esc(a.donation_caption)}&nbsp;${a.donation_icon==='crying-face'?cryingFace:cryingSkull}"<small>Scan or click to support</small></p></div>`:''}
 </article>`;
 const people=$('#people');
 fetch('/data/authors.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(list=>{people.innerHTML=list.map(person).join('');if(location.hash==='#authors')$('#authors').scrollIntoView()}).catch(e=>{console.warn('Authors failed to load:',e);people.innerHTML='<p class="fail">Failed to load authors.</p>'});

@@ -90,8 +90,8 @@
     const ad = $("adInput").value.trim();
     const locations = chosen();
     const employees = Number.parseInt($("employeesInput").value, 10);
-    if (ad.length < 40) { status.textContent = "Paste the job ad first."; return; }
-    if (!locations.length) { status.textContent = "Pick at least one place."; return; }
+    if (ad.length < 40) { status.textContent = "Paste the job ad first."; globalThis.needField?.($("adInput"), status); return; }
+    if (!locations.length) { status.textContent = "Pick at least one place."; $("placeList").querySelector("input")?.focus(); return; }
     status.textContent = "";
     button.disabled = true;
     try {

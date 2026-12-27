@@ -125,7 +125,10 @@ async function runMatch(isExample = false) {
   const resume = resumeEl.value.trim();
   const job = jobEl.value.trim();
   if (resume.length < MIN_CHARS || job.length < MIN_CHARS) {
-    statusEl.textContent = "Add both your resume and the job description first.";
+    statusEl.textContent = resume.length < MIN_CHARS && job.length < MIN_CHARS
+      ? "Add both your resume and the job description first."
+      : `Add at least ${MIN_CHARS} characters of ${resume.length < MIN_CHARS ? "your resume" : "the job description"}.`;
+    globalThis.needField?.(resume.length < MIN_CHARS ? resumeEl : jobEl, statusEl);
     return;
   }
   statusEl.textContent = "";

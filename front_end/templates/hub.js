@@ -42,6 +42,13 @@
       motion.onfinish = () => { if (motions.get(card) === motion) motions.delete(card); };
     });
   }
+  document.getElementById('templateReset')?.addEventListener('click', () => {
+    input.value = '';
+    category = 'All';
+    buttons.forEach(b => {const on = b.dataset.category === 'All'; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));});
+    filter();
+    input.focus();
+  });
   input.addEventListener('input', () => filter());
   buttons.forEach(button => button.addEventListener('click', event => {
     if (category === button.dataset.category) return;

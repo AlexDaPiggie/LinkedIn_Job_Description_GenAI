@@ -579,6 +579,7 @@ function renderQuestions() {
     const prompt = document.createElement("p");
     prompt.textContent = question.question_text;
     const input = document.createElement("textarea");
+    input.setAttribute("aria-label", question.question_text);
     input.value = value;
     input.rows = question.answer_type === "list" ? 5 : 4;
     input.placeholder = question.answer_type === "list" ? "Add one item per line." : "Type your answer.";

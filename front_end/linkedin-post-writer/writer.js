@@ -106,6 +106,7 @@
     const notes = fields.notes.value.trim();
     if (notes.length < MIN_NOTES) {
       status.textContent = `Write at least ${MIN_NOTES} characters of notes first.`;
+      globalThis.needField?.(fields.notes, status);
       return;
     }
     status.textContent = "";

@@ -116,6 +116,7 @@
     const job = state.job.trim();
     if (job.length < MIN_JOB) {
       status.textContent = `Paste at least ${MIN_JOB} characters of the job description first.`;
+      globalThis.needField?.($("jobInput"), status);
       return;
     }
     status.textContent = "";

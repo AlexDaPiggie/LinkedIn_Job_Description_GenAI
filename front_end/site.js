@@ -6,6 +6,32 @@
   document.addEventListener('keydown', () => { document.documentElement.dataset.input = 'keyboard'; }, true);
   document.addEventListener('pointerdown', () => { document.documentElement.dataset.input = 'pointer'; }, true);
 
+  // A form stopped on this field: mark it, tie it to the message, and put the cursor there.
+  window.needField = (field, message) => {
+    // The page's status line can be off screen on a phone, so the reason is shown right under the field.
+    const note = document.createElement("p");
+    note.className = "field-error";
+    note.id = field.id + "Error";
+    note.setAttribute("role", "alert");
+    document.getElementById(note.id)?.remove();
+    field.after(note);
+    note.textContent = message.textContent;
+    message.textContent = "";
+    field.setAttribute("aria-invalid", "true");
+    field.setAttribute("aria-describedby", note.id);
+    field.focus();
+    // Typing clears the mark. So does the next click, since the example and upload buttons fill the field by script.
+    const clear = () => {
+      field.removeAttribute("aria-invalid");
+      field.removeAttribute("aria-describedby");
+      note.remove();
+      field.removeEventListener("input", clear);
+      document.removeEventListener("click", clear, true);
+    };
+    field.addEventListener("input", clear);
+    document.addEventListener("click", clear, true);
+  };
+
   function setRing(ring, value) {
     const arc = ring.querySelector(".v");
     if (arc) arc.style.strokeDashoffset = 264 - (264 * value) / 100;
@@ -58,7 +84,15 @@
       header.classList.toggle("open", open);
       button?.setAttribute("aria-expanded", String(open));
     };
-    button?.addEventListener("click", () => setOpen(!header.classList.contains("open")));
+    button?.addEventListener("click", (event) => {
+      const open = !header.classList.contains("open");
+      setOpen(open);
+      // The menu comes before its button in the page, so keyboard users are taken to its first item.
+      if (open && event.detail === 0) header.querySelector("#mainNav :is(a, button)")?.focus();
+    });
+    header.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !header.contains(event.relatedTarget)) setOpen(false);
+    });
     header.addEventListener("click", (event) => { if (event.target.closest("nav a")) setOpen(false); });
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape" || !header.classList.contains("open")) return;
@@ -188,6 +222,7 @@
  const button=document.createElement('button');button.type='button';button.className='tools-toggle';
  button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','toolsPanel');
  button.innerHTML='Tools <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+ if(link.hasAttribute('aria-current'))button.setAttribute('aria-current','page');
  const panel=document.createElement('div');panel.id='toolsPanel';panel.className='tools-panel';panel.hidden=true;
  const descriptions={
  '/write/':'Turn role notes into a job post',

@@ -102,6 +102,7 @@
     const source = state.source.trim();
     if (source.length < MIN_SOURCE) {
       status.textContent = `Add at least ${MIN_SOURCE} characters about your work first.`;
+      globalThis.needField?.($("sourceInput"), status);
       return;
     }
     status.textContent = "";

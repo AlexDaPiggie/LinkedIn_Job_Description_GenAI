@@ -88,18 +88,18 @@
 }
     </script>
   
-<link rel="stylesheet" href="/site.css" /><link rel="stylesheet" href="/pages.css" />
-    <link rel="stylesheet" href="/theme.css?v=1">
+<link rel="stylesheet" href="/site.css" /><link rel="stylesheet" href="/pages.css?v=polish-2" />
+    <link rel="stylesheet" href="/theme.css?v=8"><link rel="stylesheet" href="/inner-polish.css?v=7" media="screen">
   </head>
-  <body class="inner">
+  <body class="inner"><a class="skip-link" href="#content">Skip to content</a>
 <header class="top" id="hd"><div class="wrap">
   <a class="logo" href="/"><img class="lbox" src="/images/favicon.png?v=3" width="38" height="38" alt="">LinkedInGenAI</a>
-  <nav aria-label="Main" id="mainNav"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Evaluation</a><a href="/#authors">Authors</a></nav>
+  <nav aria-label="Main" id="mainNav"><a href="/tools/" aria-current="page">Tools</a><a href="/templates/">Templates</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Evaluation</a><a href="/#authors">Authors</a></nav>
   <a class="signin" href="/write/?signin=1">Sign in</a><a class="btn btn-main" href="/write/">Write a job post <span class="arr">→</span></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><i></i></button>
 </div></header>
-<header class="pgtop gridbg"><div class="wrap slim"><nav aria-label="Breadcrumb" class="crumbs">
-<a href="/">Home</a> › <span>Job Description Bias Checker</span>
+<header class="pgtop gridbg" id="content" tabindex="-1"><div class="wrap slim"><nav aria-label="Breadcrumb" class="crumbs">
+<a href="/">Home</a> › <a href="/tools/">Tools</a> › <span>Job Description Bias Checker</span>
 </nav>
 
 <div class="pills"><span class="pill solid">Free</span><span class="pill">Runs in your browser</span><span class="pill">No account needed</span></div><h1><span class="glass-word" data-glass="Job">Job</span> Description Bias Checker</h1>
@@ -111,27 +111,29 @@
 <main><section class="toolzone"><div class="wrap slim"><div class="bear-seat"><span class="perched-bear" aria-hidden="true"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="/images/tool-bear-ears-blink.webp?v=idle-pause" /><img src="/images/polar-bear-sit.webp" width="100" height="111" alt="" /></picture></span><section aria-labelledby="checkerLabel" class="lp-checker toolcard">
 <label for="jdInput" id="checkerLabel">Your job description</label>
 <textarea id="jdInput" placeholder="Paste the full job description here..."></textarea>
+<p hidden id="checkStatus"></p>
 <div class="lp-checker-actions">
 <button class="btn-primary-lg" id="checkBtn" type="button">Check wording</button>
 <button class="btn-secondary-lg" id="exampleBtn" type="button">Try an example</button>
 <span class="lp-checker-privacy">Plain word lists, no AI. Your text stays on this page.</span>
 </div>
-<div aria-live="polite" class="lp-results" hidden="" id="results"></div>
-</section></div><p class="fineprint">Your text stays in this browser.</p><div class="upsell"><div><b>Job description generator</b><p>Write a full job post from a few answers, then check and refine it.</p></div><a class="btn btn-white" href="/write/">Write a job post <span class="arr">→</span></a></div></div></section><section class="reading tool-reading"><div class="wrap cols2"><article>
+<p class="sr-only" id="checkLive" role="status"></p>
+<div class="lp-results" hidden="" id="results"></div>
+</section></div><div class="upsell"><div><b>Job description generator</b><p>Write a full job post from a few answers, then check and refine it.</p></div><a class="btn btn-white" href="/write/">Write a job post <span class="arr">→</span></a></div></div></section><section class="reading tool-reading"><div class="wrap cols2"><article>
 
 
 
 <section class="lp-section">
 <h2 class="section-title">What the checker looks for</h2>
 <ul class="lp-checks">
-<li><strong>Masculine-coded words.</strong> "Dominant", "competitive", "fearless", "assertive" and about 40 more from
+<li><strong>Masculine-coded words</strong> "Dominant", "competitive", "fearless", "assertive" and about 40 more from
             Gaucher, Friesen and Kay (2011).</li>
-<li><strong>Feminine-coded words.</strong> "Nurturing", "collaborative", "supportive", "empathetic" and others from the
+<li><strong>Feminine-coded words</strong> "Nurturing", "collaborative", "supportive", "empathetic" and others from the
             same study.</li>
-<li><strong>Age-coded phrases.</strong> "Digital native", "recent graduate", "young and dynamic", "high energy".</li>
-<li><strong>Exclusionary terms.</strong> "Native English speaker", "culture fit", "salesman", "guys", "he or she".</li>
-<li><strong>Hype and filler.</strong> "Rockstar", "ninja", "self-starter", "wear many hats", "work hard play hard".</li>
-<li><strong>Missing pay.</strong> No salary, pay range or hourly rate found anywhere in the text.</li>
+<li><strong>Age-coded phrases</strong> "Digital native", "recent graduate", "young and dynamic", "high energy".</li>
+<li><strong>Exclusionary terms</strong> "Native English speaker", "culture fit", "salesman", "guys", "he or she".</li>
+<li><strong>Hype and filler</strong> "Rockstar", "ninja", "self-starter", "wear many hats", "work hard play hard".</li>
+<li><strong>Missing pay</strong> No salary, pay range or hourly rate found anywhere in the text.</li>
 </ul>
 </section>
 <section class="lp-section">
@@ -151,7 +153,7 @@
 <section class="lp-section">
 <h2 class="section-title">Common swaps</h2>
 <div class="lp-table-wrap">
-<table class="lp-table">
+<table class="lp-table is-swaps">
 <thead>
 <tr><th>Instead of</th><th>Try</th><th>Why</th></tr>
 </thead>
@@ -173,7 +175,7 @@
 <h3>Want a draft that passes from the start?</h3>
 <p>The free generator writes a full job description and runs this same check on every draft.</p>
 </div>
-<a class="btn-white" href="/write/">Generate free →</a>
+<a class="btn-white" href="/write/">Generate free <span class="arr">→</span></a>
 </div>
 <section class="template-faqs">
 <h2 class="section-title">Frequently asked questions</h2>
@@ -236,10 +238,10 @@
     <div><p class="ck2">Free to write</p><h2>Your next hire <em>starts here.</em></h2><ul><li>A full draft, not a preview</li><li>No account needed</li><li>Copy or export to Word</li></ul></div>
     <form class="cr" action="/write/" method="get" data-role-form><label for="ctaRole">Which role are you hiring for?</label><div class="cin"><input id="ctaRole" name="role" placeholder="e.g. Senior Data Analyst" autocomplete="off"><button class="btn btn-white">Start the draft <span class="arr">→</span></button></div><div class="cchips"><button type="button">Software Engineer</button><button type="button">Product Manager</button><button type="button">UI/UX Designer</button><button type="button">DevOps Engineer</button></div><p class="cnote">Then answer a few questions about the work. Guests have a daily limit.</p></form>
   </div>
-  <div class="cols"><div class="brand"><a class="logo" href="/"><img class="lbox" src="/images/favicon.png?v=3" width="38" height="38" alt="">LinkedInGenAI</a><p>Write LinkedIn job descriptions that say what the work is, then check them before you post.</p><p class="made">Made by <a href="/#authors">Phong Nguyen and Huy Phan</a></p></div><nav aria-label="Product"><b>Product</b><a href="/write/">Generator</a><a href="/job-description-writer/">Job description writer</a><a href="/free-job-description-generator/">Free job description generator</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Model evaluation</a></nav><nav aria-label="Free tools"><b>Free tools</b><a href="/tools/">All tools</a><a href="/job-description-bias-checker/">Bias checker</a><a href="/pay-transparency-checker/">Pay transparency checker</a><a href="/interview-kit/">Interview kit</a><a href="/resume-builder/">Resume builder</a><a href="/resume-job-match/">Resume job match</a><a href="/headline-about-writer/">Headline and About writer</a><a href="/linkedin-post-writer/">LinkedIn post writer</a></nav><nav aria-label="Templates"><b>Templates</b><a href="/templates/software-engineer/">Software Engineer</a><a href="/templates/product-manager/">Product Manager</a><a href="/templates/data-scientist/">Data Scientist</a><a href="/templates/data-analyst/">Data Analyst</a><a href="/templates/marketing-manager/">Marketing Manager</a><a href="/templates/">All templates</a></nav><nav aria-label="Resources"><b>Resources</b><a href="/how-to-write-a-job-description/">How to write a job description</a><a href="/vs/chatgpt/">ChatGPT comparison</a><a href="/#faq">Questions</a><a href="/#authors">Authors</a></nav></div>
+  <div class="cols"><div class="brand"><a class="logo" href="/"><img class="lbox" src="/images/favicon.png?v=3" width="38" height="38" alt="">LinkedInGenAI</a><p>Write LinkedIn job descriptions that say what the work is, then check them before you post.</p><p class="made">Made by <a href="/#authors">Phong Nguyen and Huy Phan</a></p></div><nav aria-label="Product"><b>Product</b><a href="/write/">Generator</a><a href="/job-description-writer/">Job description writer</a><a href="/free-job-description-generator/">Free job description generator</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Model evaluation</a></nav><nav aria-label="Free tools"><b>Free tools</b><a href="/tools/">All tools</a><a href="/job-description-bias-checker/">Bias checker</a><a href="/pay-transparency-checker/">Pay transparency checker</a><a href="/interview-kit/">Interview questions</a><a href="/resume-builder/">Resume builder</a><a href="/resume-job-match/">Resume match</a><a href="/headline-about-writer/">LinkedIn profile writer</a><a href="/linkedin-post-writer/">LinkedIn post writer</a></nav><nav aria-label="Templates"><b>Templates</b><a href="/templates/software-engineer/">Software Engineer</a><a href="/templates/product-manager/">Product Manager</a><a href="/templates/data-scientist/">Data Scientist</a><a href="/templates/data-analyst/">Data Analyst</a><a href="/templates/marketing-manager/">Marketing Manager</a><a href="/templates/">All templates</a></nav><nav aria-label="Resources"><b>Resources</b><a href="/how-to-write-a-job-description/">How to write a job description</a><a href="/vs/chatgpt/">ChatGPT comparison</a><a href="/#faq">Questions</a><a href="/#authors">Authors</a></nav></div>
   <div class="legal"><p>© 2026 LinkedInGenAI</p><p>Not affiliated with LinkedIn Corporation.</p><a href="#hd">Back to top ↑</a></div>
 </div></footer>
-<script src="/site.js" defer></script>
+<script src="/site.js?v=polish-4" defer></script>
 <script>
       // Keep these lists in sync with src/quality/wordlists.py.
       const MASCULINE_CODED = [
@@ -337,19 +339,28 @@
         return node;
       }
 
+      function showResults() {
+        const instant = matchMedia("(prefers-reduced-motion: reduce)").matches ||
+          document.documentElement.dataset.input === "keyboard";
+        resultsEl.scrollIntoView({ behavior: instant ? "instant" : "smooth", block: "start" });
+      }
+
       function render(isExample = false) {
         const text = inputEl.value.trim();
         resultsEl.replaceChildren();
-        resultsEl.hidden = false;
+        resultsEl.hidden = !text;
         if (!text) {
-          resultsEl.append(el("p", "lp-checker-privacy", "Paste a job description first."));
+          const message = document.getElementById("checkStatus");
+          message.textContent = "Paste a job description first.";
+          window.needField?.(inputEl, message);
           return;
         }
         const r = analyse(text);
         const headline = r.findings.length
           ? r.findings.length + (r.findings.length === 1 ? " issue found" : " issues found")
           : "No issues found";
-        const head = el("div", "report-head");
+        document.getElementById("checkLive").textContent = headline;
+        const head = el("div", r.findings.length ? "report-head" : "report-head is-clear");
         head.append(el("h2", "", headline));
         if (isExample) head.append(el("p", "report-context", "Example - Sales Engineer job description"));
         const summary = el("div", "lp-summary");
@@ -360,7 +371,11 @@
         });
         head.append(summary);
         resultsEl.append(head);
-        if (!r.findings.length) return;
+        if (!r.findings.length) {
+          head.append(el("p", "report-clear", "Nothing from our word lists, and the text mentions pay."));
+          showResults();
+          return;
+        }
         const detail = el("div", "report-detail");
         r.findings.forEach((f) => {
           const row = el("div", "report-row");
@@ -375,6 +390,7 @@
           detail.append(row);
         });
         resultsEl.append(detail);
+        showResults();
         if (typeof gtag === "function") gtag("event", "bias_check", { issues: r.findings.length });
       }
 
@@ -384,9 +400,6 @@
       document.getElementById("exampleBtn").addEventListener("click", () => {
         inputEl.value = EXAMPLE;
         render(true);
-        const instant = matchMedia("(prefers-reduced-motion: reduce)").matches ||
-          document.documentElement.dataset.input === "keyboard";
-        resultsEl.scrollIntoView({ behavior: instant ? "instant" : "smooth", block: "start" });
       });
     </script>
 </body></html>

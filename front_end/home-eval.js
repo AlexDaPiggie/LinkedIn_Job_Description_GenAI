@@ -62,7 +62,7 @@
   [["exSvgHow", "/explainer.js?v=blue-1"], ["exSvgEval", "/eval-explainer.js?v=blue-1"]].forEach(([id, scenes]) => {
     const figure = document.getElementById(id)?.closest(".explainer");
     whenNear(figure, () => {
-      script("/explainer-engine.js?v=centered-play")
+      script("/explainer-engine.js?v=space")
         .then(() => script(scenes))
         .catch((error) => {
           console.warn("Player failed to load:", error);
@@ -74,7 +74,11 @@
   /* ---------- test results ---------- */
   const byId = (id) => document.getElementById(id);
   const fixed = (value, digits = 2) => (isNumber(value) ? value.toFixed(digits) : "-");
-  const money = (value, digits = 4) => (isNumber(value) ? `$${value.toFixed(digits)}` : "-");
+  const money = (value, digits = 4) => {
+    if (!isNumber(value)) return "-";
+    const least = 10 ** -digits;
+    return value > 0 && value < least / 2 ? `<$${least.toFixed(digits)}` : `$${value.toFixed(digits)}`;
+  };
   const percent = (value) => (isNumber(value) ? `${Math.round(value * 100)}%` : "-");
   const esc = (text) => String(text ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const short = (id) => String(id).split("/").pop();
@@ -140,7 +144,6 @@
     // faster is left, better is up
     if (x(5) > pad.l && y(3.75) > pad.t) {
       svg.append(node("rect", { class: "zone", x: pad.l, y: pad.t, width: x(5) - pad.l, height: Math.min(y(3.75), H - pad.b) - pad.t, rx: 10 }));
-      svg.append(node("text", { class: "zonet", x: pad.l + 12, y: pad.t + 22 }, "Fast and good"));
     }
     [0.5, 1, 2, 5, 10, 20, 50, 100].filter((s) => s >= x0 && s <= x1).forEach((s) => {
       svg.append(node("line", { class: "grid", x1: x(s), x2: x(s), y1: pad.t, y2: H - pad.b }));
@@ -149,6 +152,10 @@
     for (let v = y0; v <= y1 + 1e-9; v += 0.25) {
       svg.append(node("line", { class: "grid", x1: pad.l, x2: W - pad.r, y1: y(v), y2: y(v) }));
       svg.append(node("text", { x: pad.l - 8, y: y(v) + 4, "text-anchor": "end" }, v.toFixed(2)));
+    }
+    // after the gridlines, so its white outline clears them
+    if (svg.querySelector(".zone")) {
+      svg.append(node("text", { class: "zonet", x: pad.l + 12, y: pad.t + 22 }, small ? "Fast, good" : "Fast and good"));
     }
     svg.append(node("text", { class: "axis-title", x: (pad.l + W - pad.r) / 2, y: H - 6, "text-anchor": "middle" }, "Time per call (log scale)"));
     svg.append(node("text", { class: "axis-title", x: small ? 0 : pad.l - 40, y: 16 }, "Quality score (1-5)"));
@@ -159,12 +166,15 @@
     svg.append(vertical, across);
     svg.append(node("circle", { class: "halo", cx: x(chosen.mean_latency_seconds), cy: y(chosen.overall_quality_score), r: 17 }));
 
+    // larger invisible targets, kept under every dot so close neighbours stay reachable
+    const hits = node("g", { "aria-hidden": "true" });
+    svg.append(hits);
     [...models].sort((a, b) => a.mean_latency_seconds - b.mean_latency_seconds).forEach((m, i) => {
       const me = m === chosen;
       const cx = x(m.mean_latency_seconds);
       const cy = y(m.overall_quality_score);
       const dot = node("circle", {
-        class: `dot${me ? " me" : ""}`, cx, cy, r: (me ? 10 : 7) - (small ? 2 : 0), tabindex: 0, role: "img", style: `--n:${i}`,
+        class: `dot${me ? " me" : ""}`, cx, cy, r: (me ? 10 : 7) - (small ? 1 : 0), tabindex: 0, role: "img", style: `--n:${i}`,
         "aria-label": `${m.model_id}: quality ${fixed(m.overall_quality_score)}, ${fixed(m.mean_latency_seconds, 1)} seconds, ${money(m.mean_cost_usd)} per call`,
       });
       const on = () => {
@@ -179,8 +189,15 @@
         const frame = host.parentElement.getBoundingClientRect();
         let left = at.left - frame.left + at.width + 10;
         if (left + 200 > box.width) left = at.left - frame.left - 206;
+        let top = at.top - frame.top - 34;
+        if (small) {
+          // no room beside the dot: sit above it, or below when near the top edge
+          left = Math.min(at.left - frame.left - 95, frame.width - tip.offsetWidth - 4);
+          top = at.top - frame.top - tip.offsetHeight - 10;
+          if (top < 0) top = at.bottom - frame.top + 10;
+        }
         tip.style.left = `${Math.max(0, left)}px`;
-        tip.style.top = `${Math.max(0, at.top - frame.top - 34)}px`;
+        tip.style.top = `${Math.max(0, top)}px`;
       };
       const off = () => {
         dot.classList.remove("hot");
@@ -188,8 +205,12 @@
         vertical.setAttribute("visibility", "hidden");
         across.setAttribute("visibility", "hidden");
       };
-      dot.addEventListener("pointerenter", on);
-      dot.addEventListener("pointerleave", off);
+      const target = node("circle", { class: "hit", cx, cy, r: 15 });
+      hits.append(target);
+      [dot, target].forEach((mark) => {
+        mark.addEventListener("pointerenter", on);
+        mark.addEventListener("pointerleave", off);
+      });
       dot.addEventListener("focus", on);
       dot.addEventListener("blur", off);
       svg.append(dot);

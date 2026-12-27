@@ -300,13 +300,13 @@ main.hubmain{padding-top:20px;padding-bottom:96px}
   color: var(--ink-soft);
 }
 
-.lp-example-pane h4 {
+.lp-example-pane :is(h3,h4) {
   margin: 14px 0 6px;
   font-size: 14px;
   color: var(--ink);
 }
 
-.lp-example-pane h4:first-of-type {
+.lp-example-pane :is(h3,h4):first-of-type {
   margin-top: 0;
 }
 

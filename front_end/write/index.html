@@ -115,9 +115,9 @@
         color: #0a66c2 !important;
       }
     </style>
-      <link rel="stylesheet" href="/theme.css?v=2">
+      <link rel="stylesheet" href="/theme.css?v=8"><link rel="stylesheet" href="/inner-polish.css?v=7" media="screen">
   </head>
-  <body>
+  <body><a class="skip-link" href="#content">Skip to content</a>
 <header class="top" id="hd"><div class="wrap">
   <a class="logo" href="/"><img class="lbox" src="/images/favicon.png?v=3" width="38" height="38" alt="">LinkedInGenAI</a>
   <nav aria-label="Main" id="mainNav"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Evaluation</a><a href="/#authors">Authors</a></nav>
@@ -168,7 +168,7 @@
       </div>
     </nav>
 
-    <main class="app-shell">
+    <main class="app-shell" id="content" tabindex="-1">
       <header class="topbar">
         <div>
           <div class="topbar-copy">
@@ -214,7 +214,7 @@
             <div class="doc-upload-row">
               <span class="doc-upload-prompt">Have an existing Job Description?</span>
               <div class="doc-upload-inline" id="docUploadBox" role="button" tabindex="0">
-                <input type="file" id="docFileInput" accept=".pdf,.docx,.doc,.txt,.md" class="hidden-input" />
+                <input type="file" id="docFileInput" aria-label="Upload an existing job description" accept=".pdf,.docx,.doc,.txt,.md" class="hidden-input" />
                 <div class="doc-upload-content" id="docUploadContent">
                   <svg class="doc-upload-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -415,7 +415,7 @@
 
     </main>
 <footer class="site"><div class="wrap">
-  <div class="cols"><div class="brand"><a class="logo" href="/"><img class="lbox" src="/images/favicon.png?v=3" width="38" height="38" alt="">LinkedInGenAI</a><p>Write LinkedIn job descriptions that say what the work is, then check them before you post.</p><p class="made">Made by <a href="/#authors">Phong Nguyen and Huy Phan</a></p></div><nav aria-label="Product"><b>Product</b><a href="/write/">Generator</a><a href="/job-description-writer/">Job description writer</a><a href="/free-job-description-generator/">Free job description generator</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Model evaluation</a></nav><nav aria-label="Free tools"><b>Free tools</b><a href="/tools/">All tools</a><a href="/job-description-bias-checker/">Bias checker</a><a href="/pay-transparency-checker/">Pay transparency checker</a><a href="/interview-kit/">Interview kit</a><a href="/resume-builder/">Resume builder</a><a href="/resume-job-match/">Resume job match</a><a href="/headline-about-writer/">Headline and About writer</a><a href="/linkedin-post-writer/">LinkedIn post writer</a></nav><nav aria-label="Templates"><b>Templates</b><a href="/templates/software-engineer/">Software Engineer</a><a href="/templates/product-manager/">Product Manager</a><a href="/templates/data-scientist/">Data Scientist</a><a href="/templates/data-analyst/">Data Analyst</a><a href="/templates/marketing-manager/">Marketing Manager</a><a href="/templates/">All templates</a></nav><nav aria-label="Resources"><b>Resources</b><a href="/how-to-write-a-job-description/">How to write a job description</a><a href="/vs/chatgpt/">ChatGPT comparison</a><a href="/#faq">Questions</a><a href="/#authors">Authors</a></nav></div>
+  <div class="cols"><div class="brand"><a class="logo" href="/"><img class="lbox" src="/images/favicon.png?v=3" width="38" height="38" alt="">LinkedInGenAI</a><p>Write LinkedIn job descriptions that say what the work is, then check them before you post.</p><p class="made">Made by <a href="/#authors">Phong Nguyen and Huy Phan</a></p></div><nav aria-label="Product"><b>Product</b><a href="/write/">Generator</a><a href="/job-description-writer/">Job description writer</a><a href="/free-job-description-generator/">Free job description generator</a><a href="/#price">Pricing</a><a href="/#how">How it works</a><a href="/#eval">Model evaluation</a></nav><nav aria-label="Free tools"><b>Free tools</b><a href="/tools/">All tools</a><a href="/job-description-bias-checker/">Bias checker</a><a href="/pay-transparency-checker/">Pay transparency checker</a><a href="/interview-kit/">Interview questions</a><a href="/resume-builder/">Resume builder</a><a href="/resume-job-match/">Resume match</a><a href="/headline-about-writer/">LinkedIn profile writer</a><a href="/linkedin-post-writer/">LinkedIn post writer</a></nav><nav aria-label="Templates"><b>Templates</b><a href="/templates/software-engineer/">Software Engineer</a><a href="/templates/product-manager/">Product Manager</a><a href="/templates/data-scientist/">Data Scientist</a><a href="/templates/data-analyst/">Data Analyst</a><a href="/templates/marketing-manager/">Marketing Manager</a><a href="/templates/">All templates</a></nav><nav aria-label="Resources"><b>Resources</b><a href="/how-to-write-a-job-description/">How to write a job description</a><a href="/vs/chatgpt/">ChatGPT comparison</a><a href="/#faq">Questions</a><a href="/#authors">Authors</a></nav></div>
   <div class="legal"><p>© 2026 LinkedInGenAI</p><p>Not affiliated with LinkedIn Corporation.</p><a href="#hd">Back to top ↑</a></div>
 </div></footer>
 
@@ -673,8 +673,8 @@
 
     <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
     <div id="turnstileBox" style="position:fixed;right:16px;bottom:16px;z-index:60"></div>
-    <script src="/site.js?v=blue-1"></script>
-    <script src="/app.js?v=question-rail-2"></script>
+    <script src="/site.js?v=polish-4"></script>
+    <script src="/app.js?v=question-rail-3"></script>
     <script src="/features.js?v=tools-v2"></script>
   </body>
 </html>

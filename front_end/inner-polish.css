@@ -1,0 +1,734 @@
+/* Finish for every page except the landing page: borders, texture and tone.
+   Loaded last with media=screen, so print layouts stay as they are.
+   Shared tokens (--ice, --sand, --mint, --line-cool ...) live in theme.css. */
+
+/* ---------- page head ---------- */
+.inner .pgtop{position:relative;isolation:isolate;background:linear-gradient(#e8f0f6,#f2f6f8 46%,var(--bg))}
+/* Drafting grid with crosses. It thins out behind the copy so no line cuts the words. */
+.inner .pgtop::before{
+  --down:linear-gradient(#000 30%,transparent 92%);
+  --across:linear-gradient(90deg,#000 9%,rgba(0,0,0,.1) 19%,rgba(0,0,0,.1) 60%,#000 76%);
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112'%3E%3Cpath d='M56 52.5v7M52.5 56h7' stroke='%231f4a78' stroke-opacity='.34'/%3E%3C/svg%3E") calc(50% + .5px) .5px/112px 112px,
+    linear-gradient(90deg,rgba(31,74,120,.055) 1px,transparent 1px) 50% 0/56px 56px,
+    linear-gradient(rgba(31,74,120,.055) 1px,transparent 1px) 50% 0/56px 56px;
+  -webkit-mask-image:var(--down),var(--across);-webkit-mask-composite:source-in;
+  mask-image:var(--down),var(--across);mask-composite:intersect;
+}
+.inner .pgtop h1{letter-spacing:-.042em}
+.inner .pgtop .sub{color:var(--ink-soft);text-wrap:balance}
+.inner .pgtop .sub strong{font-weight:600;color:var(--ink)}
+.inner .crumbs{color:#56646f}
+.inner .crumbs a{text-underline-offset:4px}
+.inner .crumbs a:hover{text-decoration:underline}
+.inner .pill{padding:4px 10px;border-color:var(--line-cool);border-radius:7px;color:var(--ink-soft);font-weight:500}
+.inner .pill.solid{border-color:#163859;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.inner .pgtop .wrap>.pill{margin-bottom:18px}
+.inner .hero-cta-group{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+
+/* Rails run down the page and meet each section border at a small cross. */
+.inner :is(.toolzone,.reading,.directory,.template-list){position:relative;isolation:isolate}
+@media(min-width:1296px){
+  .inner .pgtop::after,.inner :is(.toolzone,.reading,.directory,.template-list)::after{
+    content:"";display:block;position:absolute;z-index:-1;inset:-1px auto 0 50%;width:1243px;height:auto;translate:-50% 0;transform:none;pointer-events:none;
+    background:
+      linear-gradient(var(--joint),var(--joint)) 0 0/11px 1px,
+      linear-gradient(var(--joint),var(--joint)) 5px 0/1px 6px,
+      linear-gradient(var(--joint),var(--joint)) 100% 0/11px 1px,
+      linear-gradient(var(--joint),var(--joint)) calc(100% - 5px) 0/1px 6px,
+      linear-gradient(var(--rail),var(--rail)) 5px 0/1px 100%,
+      linear-gradient(var(--rail),var(--rail)) calc(100% - 5px) 0/1px 100%;
+    background-repeat:no-repeat;
+  }
+  .inner .pgtop{--rail:#d8e0e6}
+  /* These share a section with the title, so the rail carries on without a cross. */
+  .inner :is(.toolzone,.directory,.template-list){--joint:transparent}
+}
+
+/* ---------- buttons ---------- */
+.inner :is(.btn-secondary-lg,.secondary-button),
+.inner :is(.tpl2,.cv-toolbar,.toolcard) .btn-white{border:1px solid var(--line-cool);color:var(--blue);box-shadow:0 1px 2px rgba(11,26,46,.06)}
+.inner .btn-primary-lg{border-color:#163859;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 5px 10px -5px rgba(11,40,72,.6)}
+@media(hover:hover){
+  .inner :is(.btn-secondary-lg,.secondary-button):not(:disabled):hover,
+  .inner :is(.tpl2,.cv-toolbar,.toolcard) .btn-white:hover{border-color:var(--blue);background:var(--ice)}
+}
+
+/* ---------- tool form ---------- */
+/* The working sheet sits in a tray: white sheet, cool rim, one hairline outside. */
+.inner .toolzone .toolcard{
+  border-color:#c9d5e0;border-radius:18px;
+  box-shadow:0 0 0 7px #f3f7fa,0 0 0 8px #cfdae4,0 3px 5px 7px rgba(11,26,46,.04),0 38px 60px -26px rgba(16,44,74,.3);
+}
+.inner .toolcard.toolcard :is(textarea,select,input:not([type=checkbox],[type=radio],[type=file],[type=hidden])){
+  border-radius:var(--r-m);background-color:#fff;box-shadow:inset 0 2px 3px rgba(11,26,46,.05);
+}
+.inner .toolcard.toolcard :is(select,input:not([type=checkbox],[type=radio],[type=file],[type=hidden])){min-height:46px;padding-block:9px}
+.inner .toolcard.toolcard :is(textarea,select,input:not([type=checkbox],[type=radio],[type=file],[type=hidden])):hover{border-color:var(--blue)}
+.inner .toolcard.toolcard :is(textarea,input:not([type=checkbox],[type=radio],[type=file],[type=hidden])):focus{outline:2px solid transparent;border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,74,120,.13)}
+.inner .toolcard :is(.post-step h2,.cv-form legend){padding-bottom:11px;border-bottom:1px solid var(--line-cool);font-size:18px;font-weight:600;line-height:1.35;letter-spacing:-.025em}
+.inner .toolcard .post-step{padding-block:0}
+.inner .toolcard .post-step h2 small{margin-left:6px;padding:2px 7px;border:1px solid var(--line-cool);border-radius:6px;font-size:12px;font-weight:500;letter-spacing:0;color:var(--ink-soft);vertical-align:2px}
+.inner .toolcard .post-step:is(:last-child,:has(+ [hidden]:last-child)){margin-bottom:0}
+.inner .toolcard .post-status:empty{min-height:0;margin:0}
+.inner .cv-input{gap:6px;color:var(--ink-soft)}
+.inner :is(.kit-controls,.pay-controls) .btn-primary-lg{min-height:46px}
+.inner .fineprint{margin:28px 0 20px;color:#56646f}
+.inner :is(.match-upload,.cv-link-button){text-decoration:underline;text-decoration-color:#a9b8c6;text-underline-offset:4px}
+.inner :is(.match-upload,.cv-link-button):hover{text-decoration-color:currentColor}
+.inner .cv-add{border:1.5px dashed #9fb7cf;border-radius:var(--r-m);background:#f7fafc}
+.inner .cv-add:hover{background:var(--ice)}
+.inner :is(.post-tools,.post-devices,.kit-bar) button,.inner :is(.profile-foot button,.profile-undo){border-color:var(--line-cool);border-radius:9px;box-shadow:0 1px 1.5px rgba(11,26,46,.05)}
+.inner .post-devices button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.inner :is(.post-count,.kit-score,.kit-skill){font-family:Geist,sans-serif;font-variant-numeric:tabular-nums}
+
+/* Preview columns: the tool's side is ice, with the page lying on it. */
+.inner .post-app.toolcard{gap:28px}
+.inner .post-side>.post-step,.inner .cv-side{padding:18px;border:1px solid var(--ice-line);border-radius:14px;background:var(--ice)}
+.inner .post-side .post-step h2{border-bottom-color:#c3d3e1}
+.inner .post-side .post-note{color:var(--ink-soft)}
+.inner .post-feed{border-color:#cdd8e1;border-radius:11px;box-shadow:0 1px 2px rgba(11,26,46,.05),0 14px 22px -16px rgba(11,26,46,.32)}
+.inner .cv-app.toolcard{grid-template-columns:minmax(0,9fr) minmax(0,12fr);gap:28px}
+.inner .cv-side{padding:14px;background:linear-gradient(var(--ice) 72px,transparent 104px),radial-gradient(circle at 1px 1px,rgba(31,74,120,.18) .8px,transparent 1.2px) 0 0/14px 14px,var(--ice)}
+.inner .cv-toolbar{gap:8px;margin-bottom:14px}
+.inner .cv-toolbar button{padding:0 12px;font-size:13px}
+.inner .cv-toolbar .btn-primary-lg{border:1px solid #163859}
+.inner .cv-paper{border-color:#cdd8e1;border-radius:4px;box-shadow:0 1px 2px rgba(11,26,46,.06),0 18px 28px -18px rgba(11,26,46,.4)}
+.inner .cv-form fieldset:last-child{margin-bottom:0}
+.inner .cv-form-tools{margin-bottom:6px}
+
+/* Place list: each choice is a full row target that fills when picked. */
+.inner .pay-place-list{column-gap:10px}
+.inner .pay-place{gap:7px;min-height:42px;margin-bottom:6px;padding:0 9px;font-size:13.5px;letter-spacing:-.01em;border:1px solid var(--line-soft);border-radius:9px;transition:background-color 160ms,border-color 160ms}
+.inner .pay-place input{width:16px;height:16px;flex:none;accent-color:var(--blue)}
+.inner .pay-place:has(:checked){border-color:#9db9d3;background:var(--ice);font-weight:500}
+@media(hover:hover){.inner .pay-place:hover{border-color:#9db9d3}}
+
+.inner .upsell{
+  position:relative;isolation:isolate;overflow:hidden;border-color:#12304d;border-radius:var(--r-l);
+  background:linear-gradient(#1f4a78,#193d63) #1d446f;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 30px -22px rgba(16,44,74,.6);
+}
+.inner .upsell .btn-white,.inner .promo .btn-white{border-color:#d9ecff;color:var(--ink-blue)}
+
+/* ---------- results ---------- */
+.inner .report-head{border-color:var(--ice-line);border-radius:14px;background:linear-gradient(90deg,var(--ice) 78%,transparent),radial-gradient(circle at 1px 1px,rgba(31,74,120,.17) .8px,transparent 1.2px) 0 0/14px 14px,var(--ice)}
+.inner .report-head h2{font-size:clamp(24px,3vw,30px);font-variant-numeric:tabular-nums}
+.inner .report-head .lp-summary{border-top-color:#c3d3e1}
+.inner .report-context,.inner .lp-summary span,.inner .match-verdict{color:var(--ink-soft)}
+.inner .report-row{border-bottom-color:var(--line-soft)}
+.inner .report-row:last-child{border-bottom:0;padding-bottom:0}
+.inner .lp-chip{border-radius:6px}
+.inner .kit-head{padding-bottom:0;border-bottom:0}
+.inner .kit-item{border-bottom-color:var(--line-soft)}
+.inner .kit-item::before{display:grid;place-items:center;top:24px;width:36px;height:36px;border:1px solid var(--ice-line);border-radius:10px;background:var(--ice);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.inner .kit-skill{font-size:12.5px;text-transform:none;letter-spacing:0;color:var(--ink-soft)}
+.inner .kit-signals{gap:12px}
+.inner .kit-signals>div{padding:12px 14px;border:1px solid var(--mint-line);border-radius:11px;background:var(--mint)}
+.inner .kit-signals>.kit-weak{border-color:var(--line);background:#f4f5f2}
+.inner .kit-rating span{border-radius:9px;border-color:var(--line-strong)}
+.inner .kit-rating input:checked+span{background:var(--blue);border-color:var(--blue)}
+.inner :is(.pay-result,.profile-headline,.post-checks li){border-bottom-color:var(--line-soft)}
+.inner .pay-items b{font:600 12.5px/1.7 Geist,sans-serif;text-transform:capitalize}
+.inner .pay-result:last-child{border-bottom:0;padding-bottom:0}
+.inner .kit-item:last-child{border-bottom:0;padding-bottom:0}
+
+/* ---------- reading ---------- */
+.inner .reading article h2{letter-spacing:-.036em}
+.inner .reading article :is(ul,ol,.lp-table-wrap,.lp-example,.bear-seat)+p{margin-top:18px}
+.inner .reading article :is(ul,ol) li::marker{color:#6f8aa3}
+.inner .reading article a:not(.btn,.btn-white){text-decoration-color:#a9b8c6}
+.inner .reading article a:not(.btn,.btn-white):hover{text-decoration-color:currentColor}
+
+/* Steps: number tile, heading and text share one baseline grid. */
+.inner .reading article .lp-steps{padding-left:0;border-top-color:var(--line-cool)}
+.inner .lp-steps li{grid-template-columns:34px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom-color:var(--line-soft)}
+.inner .lp-step-num{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--ice-line);border-radius:10px;background:var(--ice);font:600 13px Geist,sans-serif;font-variant-numeric:tabular-nums}
+.inner .reading article .lp-steps h3{margin:5px 0 5px}
+.inner .reading article .lp-steps p{margin:0;max-width:64ch}
+.inner .lp-price-row{border-bottom-color:var(--line-soft)}
+.inner .reading article .lp-price-row :is(h3,p){margin:0}
+.inner .reading article .lp-price-row h3{line-height:1.6}
+
+.inner .reading article .lp-checks{gap:0 32px;padding-left:0;border-top:1px solid var(--line-cool)}
+.inner .reading article .lp-checks li{padding:15px 0;border-bottom-color:var(--line-soft);line-height:1.6}
+
+.inner .reading .lp-table-wrap{border-color:var(--line-cool);border-radius:14px;box-shadow:0 20px 32px -28px rgba(16,44,74,.4)}
+.inner .reading .lp-table :is(th,td){border-bottom:0;border-top-color:var(--line-soft)}
+.inner .reading .lp-table thead :is(th,td),.inner .reading .lp-table thead th:last-child{background:#f4f7f9;color:var(--ink)}
+.inner .reading .lp-table tbody th{background:none;color:var(--ink);font-size:inherit;font-weight:600;border-top:1px solid var(--line-soft)}
+.inner .reading .lp-table td:first-child{text-decoration-color:rgba(179,38,30,.5)}
+.inner .reading .lp-table tbody tr>:nth-child(2):is(td){background:#f3faf6}
+/* ChatGPT is the outside option, the generator is ours. */
+.inner .article-reading .article-comparison tbody th{background:#f7f9fa}
+.inner .article-reading .article-comparison tbody tr>td:nth-child(2){background:none}
+.inner .article-reading .article-comparison tbody td:last-child{background:#f1f7fa;color:#33424f}
+
+/* What you give is sand, what comes back is white paper on ice. */
+.inner .lp-example{gap:16px;align-items:start}
+.inner .lp-verify{border-color:#e0a49e;border-radius:5px;background:#fff8f7;font:500 12px/1.5 Geist,sans-serif}
+.inner .lp-example-pane{border-color:var(--line-cool);border-radius:14px;box-shadow:var(--edge)}
+.inner .lp-example-pane:first-child{border-color:var(--sand-line);background:var(--sand)}
+.inner .lp-example-pane:last-child:not(:first-child){border-color:var(--ice-line);background:#fff;box-shadow:0 0 0 5px #f3f7fa,0 0 0 6px var(--ice-line)}
+.inner .lp-example-label{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line-soft);font:600 13px/1.4 Geist,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.inner .lp-example-pane:first-child .lp-example-label{border-bottom-color:var(--sand-line)}
+.inner .reading .lp-example-pane :is(p,ul){margin-bottom:0}
+
+.inner .reading .qa details,.inner .reading .qa details[open]{border-color:var(--line-soft)}
+.inner .reading .qa details:first-child{border-top-color:var(--line-cool)}
+.inner .reading .qa details:last-child{border-bottom-color:var(--line-cool)}
+.inner .qa summary i{border-radius:8px;border:1px solid var(--ice-line);background:var(--ice)}
+.inner .qa summary i::before{left:9px;top:8px}
+.inner .qa [open] summary i{border-color:var(--blue);background:var(--blue)}
+@media(hover:hover){.inner .qa summary:hover{color:var(--blue)}.inner .qa details:not([open]) summary:hover i{border-color:#9db9d3}}
+
+/* Callout: same blue panel as the footer, with the button on the right. */
+.inner .reading:is(.tool-reading,.article-reading) .ai-callout{
+  position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px;margin-top:32px;padding:24px 26px;overflow:hidden;
+  border:1px solid #12304d;border-radius:18px;background:linear-gradient(#1f4a78,#193d63) #1d446f;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 24px 36px -26px rgba(16,44,74,.6);
+}
+.inner :is(.upsell,.reading:is(.tool-reading,.article-reading) .ai-callout,.promo)::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cpath d='M44 40.5v7M40.5 44h7' stroke='%23b9dcff' stroke-opacity='.45'/%3E%3C/svg%3E") .5px .5px/88px 88px,
+    linear-gradient(90deg,#ffffff0b 1px,transparent 1px) 0 0/44px 44px,
+    linear-gradient(#ffffff0b 1px,transparent 1px) 0 0/44px 44px;
+  -webkit-mask-image:linear-gradient(270deg,#000,transparent 46%);mask-image:linear-gradient(270deg,#000,transparent 46%);
+}
+.inner .reading:is(.tool-reading,.article-reading) .ai-callout-text{flex:1 1 32ch}
+.inner .reading:is(.tool-reading,.article-reading) .ai-callout h3{margin:0 0 5px;color:#fff}
+.inner .reading:is(.tool-reading,.article-reading) .ai-callout p{margin:0;color:#dbe6f2;text-wrap:balance}
+.inner .reading article .ai-callout .btn-white{min-height:46px;padding:0 20px;border:1px solid #d9ecff;border-radius:var(--btn-radius);color:var(--ink-blue);font-weight:600;font-size:14px;text-decoration:none;box-shadow:inset 0 1px 0 #fff,0 8px 14px -8px rgba(0,0,0,.5)}
+.inner .reading article .ai-callout .btn-white:hover{background:#e6f2ff}
+
+.inner .reading article a.related-card{text-decoration:none;border-top-color:var(--line-soft)}
+.inner .reading .related-grid{border-bottom-color:var(--line-cool)}
+.inner .reading .related-card:first-child{border-top-color:var(--line-cool)}
+.inner .reading .related-card .related-title{color:var(--ink)}
+.inner .reading .related-badge{border-color:var(--line-cool);background:#fff;color:var(--ink-soft)}
+.inner .related-arrow{transition:transform var(--feedback) var(--ease)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.inner .related-card:hover .related-arrow{transform:translateX(3px)}}
+
+/* Contents: a quiet panel instead of a side bar. */
+.inner .lp-toc{margin:0 0 44px;padding:20px 24px 14px;border:1px solid var(--line-cool);border-radius:14px;background:#f7f9fa}
+.inner .reading article .lp-toc p{margin:0 0 6px;font-size:15px;color:var(--ink)}
+.inner .reading article .lp-toc ol{columns:2;column-gap:32px;padding-left:20px}
+.inner .lp-toc li{break-inside:avoid}
+.inner .reading article .lp-toc a{text-decoration:none}
+.inner .reading article .lp-toc a:hover{text-decoration:underline}
+.inner .lp-note{border-color:var(--sand-line);border-radius:12px;background:var(--sand);color:#4b4a42}
+.inner .article-checklist li{border-bottom:1px solid var(--line-soft)}
+/* The worked example is a document inside the guide, not more guide headings. */
+.inner .jd-card{padding:28px 32px 30px;border:1px solid #c9d5e0;border-radius:var(--r-l);background:#fff;box-shadow:0 0 0 6px #f3f7fa,0 0 0 7px #d6e0e8,0 28px 44px -30px rgba(16,44,74,.36)}
+.inner .reading article .jd-card h2{margin:24px 0 8px;font-size:17px;line-height:1.35;letter-spacing:-.02em}
+.inner .reading article .jd-card h2:first-child{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line-soft);font-size:22px;letter-spacing:-.03em}
+.inner .reading article .jd-card :is(p,li){font-size:15px;line-height:1.7}
+.inner .reading article .jd-card :is(p,ul){margin-bottom:0}
+.inner .jd-card+p{margin-top:28px}
+
+/* side column */
+.inner aside .promo{position:relative;isolation:isolate;overflow:hidden;border:1px solid #22354f;border-radius:var(--r-l);background:linear-gradient(#14243b,#0b1524) #0b1524;box-shadow:inset 0 1px 0 rgba(200,225,255,.13)}
+.inner .promo::before{opacity:.55}
+.inner .promo>b{font-size:16px;letter-spacing:-.015em}
+.inner aside .box{border-color:var(--line-cool);border-radius:var(--r-l);box-shadow:var(--lift)}
+.inner aside .box>b{font-size:14px;letter-spacing:-.01em}
+.inner aside .box>a{color:var(--ink-soft)}
+.inner aside .box>a+a{border-top:1px solid var(--line-soft)}
+.inner aside .box>a .arr{color:var(--blue)}
+
+/* ---------- tools directory ---------- */
+.inner .directory-groups{align-items:start;gap:40px}
+.inner .directory-group{border:1px solid var(--line-cool);border-radius:18px;background:#fff;box-shadow:var(--lift)}
+.inner .directory-group h2{padding:20px 22px 0;border:0;border-radius:18px 18px 0 0;background:#f4f7f9;font-size:21px}
+.inner .directory-group h2::before{display:none}
+.inner .group-intro{max-width:none;margin:0;padding:4px 22px 18px;background:#f4f7f9;color:var(--ink-soft)}
+.inner .directory-list{border-top-color:var(--line-cool)}
+.inner .directory-row{padding:17px 22px;border-bottom-color:var(--line-soft)}
+.inner .directory-row:last-child{border-bottom:0}
+.inner .directory-row::before{inset:6px 8px;border-radius:11px;background:#f1f6f9}
+.inner .directory-row p{margin-top:3px;text-wrap:pretty}
+.inner .tool-mark{border-color:var(--ice-line);border-radius:11px;background:var(--ice)}
+.inner .directory-row:is(:hover,:focus-visible) .tool-mark{border-color:var(--blue);background:var(--blue);color:#fff}
+.inner .directory-row:focus-visible{outline-offset:-3px;border-radius:14px}
+.inner .directory-guides{margin-top:40px;padding:14px 22px;border:1px solid var(--sand-line);border-radius:14px;background:var(--sand)}
+.inner .directory-guides a{font-weight:600;text-decoration:underline;text-decoration-color:#b9ab8c}
+
+/* ---------- template list ---------- */
+.inner .search input{width:290px;padding:0 16px 0 42px;border-radius:var(--r-m);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2356646f' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") 14px 50%/18px no-repeat;box-shadow:inset 0 2px 3px rgba(11,26,46,.05)}
+.inner .filters button{padding-inline:14px;border-color:var(--line-cool);border-radius:9px;color:#3b4853;box-shadow:0 1px 1.5px rgba(11,26,46,.05)}
+.inner .filters button:hover{border-color:var(--blue);background:var(--ice);color:var(--blue);box-shadow:none}
+.inner .filters button.on{background:var(--blue);border-color:#163859;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 4px -1px rgba(11,26,46,.28)}
+.inner .template-list .tpl2{padding:0 20px 20px;overflow:hidden;border-color:var(--line-cool);border-radius:var(--r-l);box-shadow:var(--lift)}
+.inner .tpl2 .top2{margin:0 -20px;padding:12px 20px;border-bottom:1px solid var(--line-soft);background:#f4f7f9}
+.inner .tpl2 .years{color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.inner .tpl2 h2{line-height:1.2}
+.inner .tpl2 .pay i{height:7px;border-radius:4px;background:#e6eaec}
+.inner .tpl2 .pay b{border-radius:4px}
+.inner .tpl2 .pay span{font-size:13.5px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+@media(hover:hover){.inner .template-list .tpl2:hover,.js .rv.seen .template-list .tpl2:hover{border-color:#a9b8c6;box-shadow:0 2px 3px rgba(11,26,46,.05),0 22px 36px -22px rgba(11,26,46,.32)}}
+
+/* ---------- template page ---------- */
+.inner.template-page .sheetdoc{border-color:#c9d5e0;border-radius:18px;box-shadow:0 0 0 7px #f3f7fa,0 0 0 8px #d6e0e8,0 38px 60px -34px rgba(16,44,74,.4)}
+.inner.template-page .dochead2{align-items:center;border-bottom-color:var(--line-cool);background:linear-gradient(#fdfdfc,#f3f5f5)}
+.inner.template-page .dochead2 h2{margin:0;color:var(--ink)}
+.inner.template-page .jd-section,.inner.template-page .jd-section:first-child{padding-top:0}
+.inner.template-page .jd-section:first-child{margin-top:28px}
+.inner.template-page .jd-section+.jd-section{margin-top:28px}
+.inner.template-page .jd-section h2{margin:0 0 9px;letter-spacing:-.02em}
+.inner.template-page .jd-section :is(p,ul):last-child{margin-bottom:0}
+.inner.template-page .jd-section li+li{margin-top:4px}
+.fill{padding:1px 5px;border-radius:5px;background:var(--sand);box-shadow:inset 0 0 0 1px var(--sand-line);color:inherit}
+.inner .template-details .template-facts{gap:0;margin-bottom:0;padding-bottom:0;border-bottom:0}
+.inner .template-details .template-facts p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding:9px 0;border-top:1px solid var(--line-soft);font-size:12.5px;font-weight:500;color:var(--ink)}
+.inner .template-details .template-facts span{font-weight:400;color:#56646f}
+.inner .template-skills{padding-top:12px;border-top:1px solid var(--line-soft)}
+.inner .template-skills-label{font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:#56646f}
+.inner .template-skill{border-color:var(--ice-line);background:var(--ice)}
+.inner.template-page .template-resources .ai-callout{border-color:var(--ice-line);background:linear-gradient(90deg,var(--ice) 60%,transparent),radial-gradient(circle at 1px 1px,rgba(31,74,120,.17) .8px,transparent 1.2px) 0 0/14px 14px,var(--ice)}
+.inner.template-page .template-resources .ai-callout p{color:var(--ink-soft)}
+.inner.template-page .template-resources .related-grid{border-top-color:var(--line-cool)}
+.inner.template-page .template-resources a.related-card{border-bottom-color:var(--line-soft)}
+
+/* ---------- details from the review pass ---------- */
+.inner :is(a,button,input,select,textarea,summary){scroll-margin-top:80px}
+.inner :is(.upsell,.promo,.reading:is(.tool-reading,.article-reading) .ai-callout) .btn-white:focus-visible{outline-color:#fff}
+.inner .upsell::before{background-position:-30px .5px,0 0,0 0}
+.inner .ai-callout .btn-white{gap:8px}
+.inner .toast{border-radius:11px}
+.inner .match-upload{display:inline-flex;align-items:center}
+.inner .kit-bar button{min-height:46px}
+.inner .profile-foot button{min-height:36px}
+.inner .match-chip-optional{border-color:var(--line-cool)}
+.inner .post-more{min-height:24px}
+.inner .cv-paper{scrollbar-width:thin;scrollbar-color:#9fb7cf transparent}
+.inner .directory-row:is(:hover,:focus-visible) .tool-mark svg{color:#fff}
+@media(hover:none){
+  .inner .directory-row:hover:not(:focus-visible) .tool-mark{border-color:var(--ice-line);background:var(--ice)}
+  .inner .directory-row:hover:not(:focus-visible) .tool-mark svg{color:var(--blue)}
+}
+.inner .pgtop:has(.finder) .sub{max-width:590px}
+@media(min-width:1100px){.inner .search input{width:321px}}
+.inner .tpl2 .btn{gap:8px}
+.inner .tpl2 .btn svg{margin:0!important}
+.inner #templateEmpty:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:0;padding:20px 24px;border:1.5px dashed #b9c8d6;border-radius:14px;background:#fafcfd;color:var(--ink-soft)}
+.inner #templateEmpty button{min-height:44px;padding:0 16px;border:1px solid var(--line-cool);border-radius:9px;background:#fff;color:var(--blue);font:600 14px Geist,sans-serif;cursor:pointer}
+.inner #templateEmpty button:hover{border-color:var(--blue);background:var(--ice)}
+.inner.template-page .dochead2{padding-inline:36px}
+.inner.template-page .reading:not(.template-resources){--joint:transparent}
+.inner .template-details .template-facts p{flex-wrap:nowrap;text-align:right;text-wrap:balance}
+.inner .template-details .template-facts span{flex:none}
+.inner .lp-example-pane pre{font-size:12px}
+.inner .reading .lp-table thead :is(th,td){border-top:0}
+.inner .reading .lp-table.is-swaps th:nth-child(1){width:27%}
+.inner .reading .lp-table.is-swaps th:nth-child(2){width:37%}
+.inner .reading:is(.tool-reading,.article-reading) .bear-seat>.ai-callout{margin-top:0}
+.inner .reading:is(.tool-reading,.article-reading) .related-card .related-title{font-size:16px}
+.inner .article-reading article strong{color:var(--ink)}
+.inner .article-checklist li{padding-left:0}
+
+@media(max-width:900px){
+  .inner .directory-guides>:first-child{flex-basis:100%}
+  .inner .directory-groups{gap:28px}
+  .inner .toolzone .toolcard{box-shadow:0 0 0 5px #f3f7fa,0 0 0 6px #cfdae4,0 30px 50px -26px rgba(16,44,74,.3)}
+}
+@media(max-width:1100px){
+  .inner .cv-app.toolcard{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){
+  .inner .pgtop::before{--across:linear-gradient(90deg,rgba(0,0,0,.12) 60%,#000)}
+  .inner .pgtop .wrap>.pill{margin-bottom:10px}
+  .inner .hero-cta-group{margin-top:18px}
+  .inner .template-list .tpl2{padding:0 16px 16px}
+  .inner .tpl2 .top2{margin-inline:-16px;padding-inline:16px}
+  .inner .directory-row{padding:14px 16px}
+  .inner .directory-group h2{padding:18px 16px 0}
+  .inner .group-intro{padding:4px 16px 16px}
+  .inner .directory-guides{padding:16px}
+  .inner .directory-guides a+a{border-top-color:var(--sand-line)}
+  .inner.template-page .sheetdoc{box-shadow:0 0 0 5px #f3f7fa,0 0 0 6px #d6e0e8,0 30px 44px -30px rgba(16,44,74,.4)}
+  .inner .jd-card{padding:20px 18px 22px}
+  .inner .reading article .lp-toc ol{columns:1}
+  .inner .lp-steps li{gap:14px}
+  .inner .post-side>.post-step{padding:14px}
+  .inner .cv-side{padding:12px}
+  .inner .reading:is(.tool-reading,.article-reading) .ai-callout{padding:22px 20px}
+  .inner .report-head,.inner.template-page .template-resources .ai-callout{background:var(--ice)}
+  .inner :is(.upsell,.reading:is(.tool-reading,.article-reading) .ai-callout,.promo)::before{-webkit-mask-image:linear-gradient(315deg,#000,transparent 42%);mask-image:linear-gradient(315deg,#000,transparent 42%)}
+  /* 16px stops phones from zooming in when a field gets focus. */
+  .inner .toolcard.toolcard :is(textarea,select,input:not([type=checkbox],[type=radio],[type=file],[type=hidden])){font-size:16px}
+  .inner .pay-place{min-height:44px;font-size:14.5px}
+  .inner .profile-foot button{min-height:44px}
+  .inner .toolcard :is(.btn-primary-lg,.btn-secondary-lg):not(.cv-toolbar *){width:100%;justify-content:center}
+  .inner :is(.kit-controls,.pay-controls) :is(label,select,input:not([type=checkbox],[type=radio])){width:100%;max-width:none}
+  .inner .directory-jump{border-bottom:0}
+  .inner.template-page .dochead2{padding-inline:16px}
+  .inner .pgtop:has(+ main .article-reading),.inner .pgtop:has(+ .article-reading){padding-block:76px 24px}
+  .inner .kit-rating span{width:44px;height:44px}
+}
+
+/* ---------- generator ---------- */
+body:has(>.app-shell)::before{
+  --down:linear-gradient(#000 30%,transparent 92%);
+  --across:linear-gradient(90deg,#000 3%,rgba(0,0,0,.1) 9%,rgba(0,0,0,.1) 55%,#000 72%);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112'%3E%3Cpath d='M56 52.5v7M52.5 56h7' stroke='%231f4a78' stroke-opacity='.34'/%3E%3C/svg%3E") calc(50% + .5px) .5px/112px 112px,
+    linear-gradient(90deg,rgba(31,74,120,.055) 1px,transparent 1px) 50% 0/56px 56px,
+    linear-gradient(rgba(31,74,120,.055) 1px,transparent 1px) 50% 0/56px 56px;
+  -webkit-mask-image:var(--down),var(--across);-webkit-mask-composite:source-in;
+  mask-image:var(--down),var(--across);mask-composite:intersect;
+}
+body:has(>.app-shell){background:linear-gradient(#e8f0f6,#f2f6f8 220px,var(--bg) 480px) no-repeat var(--bg)}
+.app-shell .hero-subtitle{text-wrap:balance}
+.app-shell .preferences-bar .pref-select{min-height:44px}
+.app-shell :is(.builder,.result-section){border-color:#c9d5e0;border-radius:18px;box-shadow:0 0 0 7px #f3f7fa,0 0 0 8px #cfdae4,0 38px 60px -30px rgba(16,44,74,.3)}
+.app-shell .doc-upload-inline{border:1.5px dashed #9fb7cf;border-radius:var(--r-m);background:#f7fafc}
+.app-shell .pref-select{border-radius:var(--r-m)}
+.app-shell .segmented-control{border-color:var(--ice-line);border-radius:var(--r-m);background:var(--ice);box-shadow:inset 0 1px 2px rgba(11,26,46,.06)}
+.app-shell .segment-btn{border-radius:8px}
+.app-shell .segment-btn.active{background:var(--blue);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 4px -1px rgba(11,26,46,.28)}
+.app-shell :is(.pref-label,.pref-group-label){font:500 13px/1.4 Geist,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink-soft)}
+.app-shell textarea{border-radius:var(--r-m);box-shadow:inset 0 2px 3px rgba(11,26,46,.05)}
+.app-shell .question-number{border-color:var(--ice-line);background:var(--ice)}
+.app-shell .markdown-preview{border-color:var(--line-cool);border-radius:14px}
+.app-shell .markdown-preview.empty{border:1.5px dashed #b9c8d6;background:linear-gradient(#fafcfd 84px,transparent 120px),radial-gradient(circle at 1px 1px,rgba(31,74,120,.13) .8px,transparent 1.2px) 0 0/14px 14px,#fafcfd}
+.app-shell .pay-card{border-color:var(--sand-line);border-radius:14px;background:var(--sand)}
+.app-shell .pay-tag{font:500 13px/1.4 Geist,sans-serif;color:var(--ink-soft)}
+.app-shell .result-heading{padding:0 0 8px}
+@media(min-width:1081px){.app-shell .workspace-grid{gap:40px}}
+.app-shell .question-summary{padding-right:0}
+.app-shell .expand-label{min-width:0;text-align:right}
+/* Closed answers leave the tab order once the fold has finished. */
+.app-shell .question-body{transition:grid-template-rows 320ms cubic-bezier(.2,.8,.2,1),padding 320ms cubic-bezier(.2,.8,.2,1),opacity 180ms ease,transform 320ms cubic-bezier(.2,.8,.2,1),visibility 320ms}
+.app-shell .question-card:not(.open) .question-body{visibility:hidden}
+/* Hold the space the ten questions will fill, so nothing jumps on load. */
+.js .app-shell .question-list:empty{min-height:1040px}
+@media(max-width:600px){
+  .app-shell .result-heading .draft-button-group{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+  .app-shell .result-heading{display:grid;grid-template-columns:minmax(0,1fr);padding-inline:0}
+  .app-shell .result-heading .generate-button{grid-column:1/-1}
+}
+@media(max-width:720px){.app-shell :is(.builder,.result-section){box-shadow:0 0 0 5px #f3f7fa,0 0 0 6px #cfdae4,0 30px 50px -26px rgba(16,44,74,.3)}}
+
+@media(max-width:640px){.inner .kit-item{padding-top:72px}}
+
+@media(max-width:600px){
+  .inner .reading .lp-table :is(th,td){overflow-wrap:break-word;hyphens:manual}
+  /* Four columns do not fit a phone: scroll sideways with the row names held in place. */
+  .inner .article-reading .article-comparison :is(th,td):first-child{width:104px}
+  .inner .reading .lp-table.is-wide{min-width:560px}
+  .inner .reading .lp-table.is-wide tr>:first-child{position:sticky;left:0;z-index:1;width:118px;background:#fff;box-shadow:inset -1px 0 0 var(--line-soft)}
+  .inner .reading .lp-table.is-wide thead tr>:first-child{background:#f4f7f9}
+}
+
+@media(forced-colors:active){
+  .inner .pgtop::before,.inner .pgtop::after,.inner :is(.toolzone,.reading)::after,.inner :is(.upsell,.ai-callout,.promo)::before{display:none}
+  .inner .pay-place:has(:checked){outline:2px solid Highlight}
+  .inner .filters button.on,.inner .post-devices button[aria-pressed=true],.inner .kit-rating input:checked+span,.app-shell .segment-btn.active{forced-color-adjust:none;background:Highlight;color:HighlightText}
+}
+@media(prefers-reduced-motion:reduce){.inner .pay-place,.app-shell .question-body{transition:none}}
+
+/* ==========================================================================
+   Second pass: tone per audience, texture on panel heads, tighter endings.
+   ========================================================================== */
+:root{
+  --lattice-cool:radial-gradient(circle at 1px 1px,rgba(31,74,120,.2) .8px,transparent 1.2px);
+  --lattice-warm:radial-gradient(circle at 1px 1px,rgba(120,94,42,.24) .8px,transparent 1.2px);
+}
+
+/* ---------- tools directory ---------- */
+.inner .pgtop:not(:has(.finder)) .sub{text-wrap:pretty}
+.inner .directory-groups{align-items:stretch}
+.inner .directory-group,.inner .directory-group:target{outline:0}
+/* Hiring is ice, job seekers are sand. The dots stay clear of the words. */
+.inner .directory-group>.bear-seat>h2,.inner .directory-group>h2{background:none}
+.inner .directory-group{--tone:var(--ice);--tone-line:var(--ice-line);--tone-ink:var(--blue);--dots:var(--lattice-cool);
+  background:
+    linear-gradient(90deg,var(--tone) 76%,transparent) 0 0/100% 130px no-repeat,
+    var(--dots) 0 0/12px 12px,
+    var(--tone);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 2px rgba(11,26,46,.05),0 22px 34px -26px rgba(11,26,46,.34)}
+.inner #job-seeker-tools{--tone:var(--sand);--tone-line:var(--sand-line);--tone-ink:#6b5423;--dots:var(--lattice-warm)}
+.inner .directory-group .group-intro{background:none}
+.inner .directory-list{border-top-color:var(--tone-line);border-radius:0 0 17px 17px;background:#fff}
+.inner .directory-group .tool-mark{position:relative;border-color:var(--tone-line);background:linear-gradient(#fff,var(--tone) 70%);color:var(--tone-ink);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(11,26,46,.07)}
+.inner .directory-group .tool-mark svg{color:inherit}
+.inner .directory-row::before{background:var(--tone)}
+.inner .directory-row h3{letter-spacing:-.018em}
+/* The starting-point panel closes the shorter column. */
+.directory-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.inner .directory-col .directory-guides{flex:1;align-content:center;gap:0 22px;margin:0;padding:12px 22px;border:1.5px dashed #cfc4ab;background:transparent}
+.inner .directory-col .directory-guides h2{flex-basis:100%;font-size:14.5px;letter-spacing:-.01em}
+.inner .directory-col .directory-guides a{min-height:32px;font-size:13.5px}
+
+/* ---------- footer ---------- */
+.inner footer.site{position:relative;isolation:isolate;padding-top:60px;background:linear-gradient(#f1f4f4,#f8f8f5 180px)}
+.inner footer.site .wrap>.cols:first-child{margin-top:0}
+.inner footer.site .cols nav b{padding-bottom:11px;border-bottom:1px solid #d9dedd}
+@media(max-width:720px){.inner .directory-group.directory-group,.inner #job-seeker-tools{--dots:linear-gradient(transparent,transparent)}}
+@media(max-width:900px){.inner .directory-col .directory-guides{padding:16px 18px}.inner .directory-col .directory-guides a{min-height:44px}}
+@media(min-width:901px){
+  .inner .pgtop:has(+ .directory) .sub{max-width:680px}
+  .inner .directory-col .directory-guides{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;gap:0 20px;padding-block:0}
+  .inner .directory-col .directory-guides h2{grid-row:1/3}
+  .inner .directory-col .directory-guides a{min-height:44px;justify-self:start}
+}
+
+/* ---------- template list: a quiet tone per category, so the grid scans ---------- */
+.inner,[data-category=Engineering]{--cat:#e9f1f7;--cat-line:#d0dde9;--cat-ink:#1f4a78}
+[data-category^="Product"]{--cat:#f6f1e6;--cat-line:#e5dbc5;--cat-ink:#6b5423}
+[data-category^="Data"]{--cat:#e8f3f0;--cat-line:#cbe0da;--cat-ink:#1d5f55}
+[data-category^="Sales"]{--cat:#f8eee9;--cat-line:#e9d6cc;--cat-ink:#88452b}
+[data-category^="Operations"]{--cat:#eff1ea;--cat-line:#d9ddcd;--cat-ink:#505a34}
+.inner .tpl-grid{gap:22px 20px}
+.inner .tpl2 .top2{border-bottom-color:var(--cat-line);
+  background:linear-gradient(90deg,var(--cat) 52%,transparent),radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--cat-ink) 30%,transparent) .8px,transparent 1.2px) 0 0/12px 12px,var(--cat)}
+.inner .tpl2 .top2 .pill{border-color:var(--cat-line);background:rgba(255,255,255,.82);color:var(--cat-ink);font-weight:600}
+.inner .tpl2 .top2 .years{padding:2px 8px;border-radius:6px;background:var(--cat)}
+.inner .template-list .tpl2{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),var(--lift)}
+.inner .tpl2 h2{font-size:21px;letter-spacing:-.034em}
+/* A small swatch ties each filter to its cards. */
+.inner .filters button[data-category]:not([data-category=All])::before{content:"";flex:none;display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:3px;background:var(--cat-ink);opacity:.75}
+.inner .filters button.on:not([data-category=All])::before{background:#fff;opacity:1}
+.inner .filters button{padding-inline:11px}
+/* Pay sits on a shared scale, so cards can be compared by eye. */
+.inner .tpl2 .pay{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 9px;padding-top:18px}
+.inner .tpl2 .pay:has(>i:not([hidden]))::before,.inner .tpl2 .pay:has(>i:not([hidden]))::after{font-size:12px;line-height:1;color:#5d6972;font-variant-numeric:tabular-nums;grid-row:2}
+.inner .tpl2 .pay:has(>i:not([hidden]))::before{content:"$40k" / ""}
+.inner .tpl2 .pay:has(>i:not([hidden]))::after{content:"$220k" / ""}
+.inner .tpl2 .pay span{grid-row:1;grid-column:1/-1;margin:0;font-size:14.5px;letter-spacing:-.018em;color:var(--ink)}
+.inner .tpl2 .pay i{grid-row:2;height:8px;border-radius:3px;box-shadow:inset 0 1px 1.5px rgba(11,26,46,.1);
+  background:linear-gradient(90deg,transparent calc(100% - 1px),#c3ccd2 0) 0 0/25% 100%,#e9edef}
+.inner .tpl2 .pay b{border-radius:3px;background:linear-gradient(#2c5f95,#1f4a78);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+/* One quiet pair of actions at rest; the blue arrives with the pointer. */
+.inner .tpl2 .acts2{margin-top:18px;padding-top:16px;border-top:1px dashed #d5dce1}
+.inner .tpl2 .acts2 .btn-main{border:1px solid #bcd0e2;background:var(--ice);color:var(--blue);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(11,26,46,.05)}
+.inner .tpl2 .acts2 .btn-main:focus-visible{background:var(--blue);border-color:#163859;color:#fff}
+@media(hover:hover){.inner .tpl2:hover .acts2 .btn-main{background:var(--blue);border-color:#163859;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 8px -4px rgba(11,40,72,.6)}
+.inner .tpl2 .acts2 .btn-main:hover{background:var(--hover)}}
+@media(min-width:1100px){.inner .search input{width:272px}}
+.inner .tpl2 .top2 .years{margin-right:-8px}
+.inner .tpl2 .pay span{font-size:13.8px;letter-spacing:-.024em}
+
+/* ---------- template page ---------- */
+.inner.template-page .dochead2{border-bottom-color:var(--cat-line);
+  background:linear-gradient(90deg,var(--cat) 50%,transparent),radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--cat-ink) 30%,transparent) .8px,transparent 1.2px) 0 0/12px 12px,var(--cat)}
+.inner.template-page .dochead2 h2{font-size:16.5px;letter-spacing:-.02em}
+.inner.template-page .sheetdoc{box-shadow:0 0 0 7px #f3f7fa,0 0 0 8px #cfdae4,0 3px 5px 7px rgba(11,26,46,.04),0 38px 60px -30px rgba(16,44,74,.34)}
+/* Each part of the job post is its own block on the sheet. */
+.inner.template-page .jd-section+.jd-section{margin-top:26px;padding-top:25px;border-top:1px solid var(--line-soft)}
+.inner.template-page .jd-section h2{font-size:18.5px;letter-spacing:-.028em}
+.inner.template-page .jd-section h2 .fill{padding:0 6px}
+.inner.template-page .jd-section li::marker{color:color-mix(in srgb,var(--cat-ink) 45%,#8a979f)}
+.fill{border-bottom:1px dashed #b8a473;box-shadow:inset 0 0 0 1px var(--sand-line)}
+.inner aside{gap:16px}
+.inner .template-details{overflow:hidden;padding-top:0}
+.inner .template-details>b:first-child{margin:0 -20px;padding:13px 20px;border-bottom:1px solid var(--cat-line);background:var(--cat);color:var(--cat-ink);font-size:14px}
+.inner .template-details .template-facts p:first-child{border-top:0;padding-top:12px;font-weight:600;color:var(--cat-ink)}
+.inner .template-details .template-facts p{font-variant-numeric:tabular-nums}
+.inner .related-badge[data-category]{border-color:var(--cat-line);background:var(--cat);color:var(--cat-ink);font-weight:600}
+.inner.template-page .template-resources a.related-card{position:relative;isolation:isolate}
+.inner.template-page .template-resources a.related-card::before{content:"";position:absolute;inset:6px -14px;z-index:-1;border-radius:12px;background:#f1f6f9;opacity:0;transition:opacity var(--feedback)}
+@media(hover:hover){.inner.template-page .template-resources a.related-card:hover::before{opacity:1}}
+.inner.template-page .pgtop .sub{text-wrap:pretty}
+@media(min-width:901px){.inner.template-page .pgtop .sub{max-width:660px}}
+
+/* ---------- tool stage ---------- */
+/* The stage cools toward its lower edge, so the white reading area starts clearly. */
+.inner .toolzone{background:linear-gradient(var(--bg),#edf2f6)}
+.inner .toolzone::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--lattice-cool) 50% 0/14px 14px;
+  -webkit-mask-image:linear-gradient(transparent 24%,#000),linear-gradient(90deg,#000,transparent 21%,transparent 79%,#000);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(transparent 24%,#000),linear-gradient(90deg,#000,transparent 21%,transparent 79%,#000);mask-composite:intersect;opacity:.75}
+/* Controls that run the tool sit on a band across the sheet, not in a card of their own.
+   Until there is a result or a message, the band is the foot of the sheet. */
+.inner .toolcard{--pad:28px}
+.inner .toolcard :is(.lp-checker-actions,.kit-controls,.pay-controls){margin:22px calc(var(--pad)*-1) 0;padding:16px var(--pad);border-block:1px solid var(--ice-line);background:linear-gradient(#f7fafc,#eff5f9)}
+.inner .toolcard :is(.match-status,.post-status):empty{min-height:0;margin:0}
+.inner .toolcard:has(:is(#results,#payResults,#kitResult,#profileResult)[hidden]):not(:has(:is(.match-status,.post-status,#turnstileBox):not(:empty))) :is(.lp-checker-actions,.kit-controls,.pay-controls){margin-bottom:calc(var(--pad)*-1);border-bottom:0;border-radius:0 0 17px 17px}
+.inner .toolcard .post-step:not(#payResults,#kitResult) h2::first-letter{color:#426d97}
+.inner .toolcard :is(textarea,input)::placeholder{color:#66727c}
+.inner .pay-place{border-color:#dbe2e7;box-shadow:0 1px 1.5px rgba(11,26,46,.035)}
+.inner .pay-place:has(:checked){box-shadow:inset 0 0 0 1px #9db9d3}
+/* An empty resume shows the shape of the page to come. */
+.inner .cv-paper:has(.cv-empty){--in:44px;--bar:linear-gradient(#e8edf1,#e8edf1);background:
+    var(--bar) var(--in) 96px/38% 12px,var(--bar) var(--in) 120px/56% 7px,
+    linear-gradient(#d9e3ec,#d9e3ec) var(--in) 164px/18% 9px,linear-gradient(#e4e9ed,#e4e9ed) var(--in) 182px/calc(100% - 2*var(--in)) 1px,
+    var(--bar) var(--in) 198px/76% 7px,var(--bar) var(--in) 216px/70% 7px,var(--bar) var(--in) 234px/48% 7px,
+    linear-gradient(#d9e3ec,#d9e3ec) var(--in) 276px/22% 9px,linear-gradient(#e4e9ed,#e4e9ed) var(--in) 294px/calc(100% - 2*var(--in)) 1px,
+    var(--bar) var(--in) 310px/72% 7px,var(--bar) var(--in) 328px/78% 7px,var(--bar) var(--in) 346px/40% 7px,
+    linear-gradient(#d9e3ec,#d9e3ec) var(--in) 388px/14% 9px,linear-gradient(#e4e9ed,#e4e9ed) var(--in) 406px/calc(100% - 2*var(--in)) 1px,
+    var(--bar) var(--in) 422px/58% 7px,#fff;background-repeat:no-repeat}
+.inner .cv-side{box-shadow:inset 0 1px 0 #fff}
+
+/* ---------- reading blocks: questions and next steps get the same panel as the tables ---------- */
+.inner .reading:is(.tool-reading,.article-reading) :is(.qa,.related-grid),.inner.template-page .template-faqs .qa{border:1px solid var(--line-cool);border-radius:14px;background:#fff;box-shadow:0 20px 32px -28px rgba(16,44,74,.34);overflow:hidden}
+.inner .reading .qa details:first-child{border-top:0}
+.inner .reading .qa details:last-child{border-bottom:0}
+.inner .reading .qa summary,.inner.template-page .template-faqs .qa summary{padding:17px 18px 17px 20px;min-height:0;font-weight:550;transition:background-color var(--feedback)}
+.inner .reading .qa summary h3{font-weight:550}
+.inner .reading .qa details[open] summary{background:linear-gradient(var(--ice),#f5f9fb)}
+.inner .reading .qa details[open] :is(p,.faq-answer){padding:14px 58px 20px 20px;margin:0}
+.inner .reading .qa summary:focus-visible{outline-offset:-3px;border-radius:12px}
+@media(hover:hover){.inner .reading .qa details:not([open]) summary:hover{background:#f6f9fb}}
+.inner .reading:is(.tool-reading,.article-reading) .related-grid a.related-card{padding:17px 20px;border-top:1px solid var(--line-soft);transition:background-color var(--feedback)}
+.inner .reading:is(.tool-reading,.article-reading) .related-grid a.related-card:first-child{border-top:0}
+.inner .reading:is(.tool-reading,.article-reading) .related-card:focus-visible{outline-offset:-3px;border-radius:12px}
+@media(hover:hover){.inner .reading:is(.tool-reading,.article-reading) .related-card:hover{background:#f4f8fb}}
+/* Labels take their own line, so the list scans by its first words. */
+.inner .reading article .lp-checks:not(.is-inline) strong{display:block;margin-bottom:2px;font-size:15.5px;letter-spacing:-.015em}
+.inner .reading article .lp-checks li{font-size:14.5px}
+/* Side boxes share the headed look of the template details. */
+.inner aside .box:not(.template-details){overflow:hidden;padding-top:0;padding-bottom:8px}
+.inner aside .box:not(.template-details)>b:first-child{margin:0 -20px 6px;padding:12px 20px;border-bottom:1px solid var(--line-soft);background:#f4f7f9}
+@media(hover:hover){.inner aside .box>a:hover{color:var(--blue)}}
+@media(max-width:720px){
+  .inner .toolzone::before{display:none}
+  .inner .reading .qa summary,.inner.template-page .template-faqs .qa summary{padding:15px 14px 15px 16px}
+  .inner .reading .qa details[open] :is(p,.faq-answer){padding:12px 18px 18px 16px}
+  .inner .reading:is(.tool-reading,.article-reading) .related-grid a.related-card{padding:16px}
+}
+
+/* ---------- result states ---------- */
+.inner .toolcard [id=turnstileBox]:not(:empty){margin-top:12px}
+/* Verdicts are tags: red needs a fix, amber needs a look, green is done. */
+.inner .pay-result-head{align-items:center}
+.inner .pay-result-head h3{font-size:18px;letter-spacing:-.025em}
+.inner .pay-result-head strong{padding:3px 10px;border:1px solid var(--line-cool);border-radius:7px;background:#f4f7f9;font-size:13px}
+.inner .pay-result:is(.is-missing,.is-issues) .pay-result-head strong{border-color:#efc9c5;background:#fdf3f2}
+.inner .pay-result.is-no_problems_found .pay-result-head strong{border-color:var(--mint-line);background:var(--mint)}
+.inner :is(.pay-items,.match-checks) li{align-items:start}
+.inner :is(.pay-items,.match-checks) b{justify-self:start;padding:1px 7px;border:1px solid var(--line-cool);border-radius:6px;background:#f7f9fa;font-size:12px;line-height:1.6}
+.inner .pay-items .is-fix b{border-color:#efc9c5;background:#fdf3f2}
+.inner :is(.pay-items .is-pass,.match-checks .is-ok) b{border-color:var(--mint-line);background:var(--mint)}
+.inner .match-checks .is-fix b{border-color:#ecd9b0;background:#fdf7e9;color:#80530a}
+.inner .match-checks li{grid-template-columns:66px 1fr}
+.inner .match-checks li+li{border-top-color:var(--line-soft)}
+.inner .report-row>:first-child{letter-spacing:-.015em}
+/* Each job, project or school is its own slip on the form. */
+.inner .cv-form .cv-form-entry{margin:0 0 12px;padding:14px 14px 6px;border:1px solid #dbe3e9;border-radius:13px;background:#f8fafb}
+.inner .post-devices{margin-bottom:12px}
+.inner .kit-item::before{background:linear-gradient(#fff,var(--ice) 70%);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(11,26,46,.07)}
+.inner .profile-headline textarea{min-height:52px}
+@media(max-width:720px){.inner .cv-paper:has(.cv-empty){--in:20px}}
+
+/* ---------- line length and last words ---------- */
+.inner .reading:is(.tool-reading,.article-reading) article :is(.lp-prose,.lp-section>p,section>p){max-width:620px;font-size:16px;line-height:1.72;text-wrap:pretty}
+.inner :is(.promo p,.group-intro,.directory-row p,.tpl2>p,.ai-callout p,.upsell p){text-wrap:balance}
+.inner :is(.reading h2,.reading h3,.dochead2 h2,.jd-section h2){text-wrap:balance}
+@media(max-width:900px){.inner .toolcard{--pad:20px}}
+@media(max-width:720px){.inner .toolcard{--pad:16px}}
+/* Twenty places in one column is a long scroll on a phone. */
+@media(max-width:720px){.inner .pay-place-list{columns:2;column-gap:8px}.inner .pay-place{min-height:52px;padding:4px 8px;font-size:13.5px;line-height:1.3;text-wrap:balance}}
+@media(max-width:640px){
+  .inner .kit-skill{position:absolute;top:24px;left:48px;display:flex;align-items:center;min-height:36px}
+  .inner .kit-item h3{margin-top:0}
+  .inner .kit-bar .cv-input{width:100%;margin-right:0}
+}
+.inner .lp-checks li{text-wrap:balance}
+.inner .lp-checks li:last-child:nth-child(odd){grid-column:1/-1}
+
+/* ---------- preview pane ---------- */
+/* The preview is the right half of the sheet, edge to edge, not a card on top of it. */
+.inner :is(.post-app,.cv-app).toolcard{isolation:isolate;column-gap:52px}
+.inner :is(.post-app,.cv-app).toolcard::after{content:"";z-index:-1;grid-area:1/2;align-self:stretch;margin:calc(var(--pad)*-1) calc(var(--pad)*-1) calc(var(--pad)*-1) -26px;border-left:1px solid var(--ice-line);border-radius:0 17px 17px 0;
+  background:linear-gradient(var(--ice) 45%,transparent),var(--lattice-cool) 0 0/14px 14px,var(--ice)}
+.inner :is(.post-app,.cv-app).toolcard>:first-child{grid-area:1/1}
+.inner :is(.post-app .post-side,.cv-app .cv-side){grid-area:1/2;top:88px}
+.inner .post-side>.post-step,.inner .cv-side{padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+@media(max-width:1100px){
+  .inner :is(.post-app,.cv-app).toolcard{gap:52px 0}
+  .inner :is(.post-app,.cv-app).toolcard::after{grid-area:2/1;margin:-26px calc(var(--pad)*-1) calc(var(--pad)*-1);border-left:0;border-top:1px solid var(--ice-line);border-radius:0 0 17px 17px}
+  .inner :is(.post-app .post-side,.cv-app .cv-side){grid-area:2/1}
+}
+@media(max-width:720px){.inner :is(.post-app,.cv-app).toolcard::after{background:var(--ice)}}
+/* The empty page's bars start where its text starts. */
+@media(max-width:1100px){.inner .cv-paper:has(.cv-empty){--in:20px}}
+@media(max-width:760px){.inner main.directory{padding-top:0}.inner .directory-jump{margin-bottom:20px}}
+.inner .jd-section :is(li,p){text-wrap:pretty}
+.inner .template-facts p:last-child{column-gap:6px;letter-spacing:-.022em}
+@media(min-width:1100px){.inner .filters{flex:1;justify-content:space-between}}
+
+/* ---------- skip link and stopped fields ---------- */
+.skip-link{position:fixed;top:10px;left:16px;z-index:200;padding:12px 18px;border-radius:10px;background:var(--blue);color:#fff;font-size:14px;font-weight:600;opacity:0;transform:translateY(-80px)}
+.skip-link:focus{opacity:1;transform:none;outline:2px solid #fff;outline-offset:-5px}
+#content:focus{outline:0}
+.inner .toolcard.toolcard :is(textarea,input)[aria-invalid=true][aria-invalid=true]:is(:focus,:not(:focus)){border-color:#a93226;background:#fffafa;box-shadow:0 0 0 3px rgba(169,50,38,.13)}
+.inner .toolcard [aria-describedby]{scroll-margin-top:110px}
+/* Related templates use the same panel as the questions above them. */
+.inner.template-page .template-resources .related-grid{border:1px solid var(--line-cool);border-radius:14px;background:#fff;box-shadow:0 20px 32px -28px rgba(16,44,74,.34);overflow:hidden}
+.inner.template-page .template-resources a.related-card{padding:18px 20px;border-bottom:0;border-top:1px solid var(--line-soft)}
+.inner.template-page .template-resources a.related-card:first-child{border-top:0}
+.inner.template-page .template-resources a.related-card::before{inset:0;border-radius:0}
+.inner.template-page .template-resources a.related-card:focus-visible{outline-offset:-3px;border-radius:12px}
+.inner .toolcard .match-status{color:#a93226;font-size:14px;font-weight:550}
+.inner #results>.match-status{margin:0}
+/* ---------- third pass: tools ---------- */
+.inner #job-seeker-tools .directory-row>svg{color:#6b5320}
+@media(hover:hover){.inner #job-seeker-tools .directory-row:hover>svg{color:#5f4a1f}}
+/* The band's crosses stay out from behind the role buttons' text. */
+.inner footer.site .cchips button:not(:hover){background:#193b60}
+/* Grid lines only in the thin strip: its button would cut the crosses in half. */
+.inner.inner.inner.inner .upsell::before{background-size:0 0,44px 44px,44px 44px;-webkit-mask-image:linear-gradient(270deg,#000,transparent 60%);mask-image:linear-gradient(270deg,#000,transparent 60%)}
+.inner .reading td{text-wrap:balance}
+.inner .bear-seat+.upsell,.inner .toolcard+.upsell{margin-top:44px}
+.inner .kit-signals p{text-wrap:balance}
+/* A job has five short fields: location takes a full row so start and end sit together. */
+.inner .cv-form-entry>label:nth-child(3):has(~label:nth-child(5):not(.cv-input-wide)){grid-column:1/-1}
+.inner .cv-form textarea{field-sizing:content;min-height:84px;max-height:320px}
+@media(max-width:560px){.inner .cv-form-entry:has(>label:nth-child(4):not(.cv-input-wide)){grid-template-columns:1fr 1fr}
+.inner .cv-form-entry:has(>label:nth-child(4):not(.cv-input-wide))>label:nth-child(-n+2){grid-column:1/-1}}
+.inner .qa details :is(p,.faq-answer){text-wrap:pretty}
+@media(max-width:560px){.inner.template-page .dochead2 h2{font-size:15px;letter-spacing:-.025em;text-wrap:balance}}
+@media(max-width:560px){.inner .cv-toolbar label{flex:1 0 100%;margin:0}.inner .cv-toolbar select{flex:1}
+.inner .cv-toolbar button{flex:1 1 auto;justify-content:center}.inner .cv-toolbar .btn-primary-lg{flex-basis:100%}}
+
+/* Fixes from the separate design and technical reviews. */
+.inner .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.inner .field-error{margin:8px 0 0;color:#a93226;font-size:14px;font-weight:550}
+.inner .field-error:empty{display:none}
+.inner .report-head.is-clear{border-color:#c3ddd0;background:#eaf5ef}
+.inner .report-clear{margin:12px 0 0;color:var(--ink-soft)}
+.inner .lp-summary{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr))}
+.inner .lp-summary span{overflow-wrap:normal}
+/* Tool rows: one hover tone per group, and no bright edge on a filled tile. */
+.inner .directory-group .directory-row:is(:hover,:focus-visible) .tool-mark{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 2px rgba(11,26,46,.12)}
+.inner #job-seeker-tools{border-color:var(--sand-line)}
+.inner #job-seeker-tools .directory-row:is(:hover,:focus-visible) .tool-mark{border-color:#54411a;background:#6b5423}
+@media(hover:hover){.inner #job-seeker-tools .directory-row:hover h3{color:#54411a}}
+.inner .directory-col .directory-guides{border:1px solid var(--sand-line);background:var(--sand)}
+@media(min-width:901px){
+  .inner .directory-col{gap:20px}
+  .inner .directory-col .directory-guides{display:flex;flex-wrap:wrap;justify-content:flex-start;align-content:center;gap:0 24px;padding:12px 22px}
+  .inner .directory-row p{text-wrap:pretty}
+}
+/* Side card: quiet, so the sheet beside it stays the main object. */
+.inner aside .promo{border-color:var(--ice-line);background:var(--ice);color:var(--ink);box-shadow:none}
+.inner aside .promo::before{display:none}
+.inner aside .promo p{color:var(--ink-soft)}
+.inner aside .promo .btn-white{border:1px solid #163859;background:var(--blue);color:#fff}
+.inner aside .promo .btn-white:focus-visible{outline-color:var(--blue)}
+@media(hover:hover){.inner aside .promo .btn-white:hover{background:#193d63;color:#fff}}
+/* One arrow drawing everywhere. */
+.inner .arr{position:relative;display:inline-block;flex:none;width:16px;height:16px;overflow:hidden;line-height:16px;text-indent:24px;white-space:nowrap;vertical-align:-3px}
+.inner .arr::before{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-6-6 6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-6-6 6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat}
+@media(forced-colors:active){.inner .arr::before{forced-color-adjust:none;background:CanvasText}}
+.inner.template-page .related-card .related-link{display:inline-flex;align-items:center}
+/* Footer panel: lines only, since the crosses ran through its text and fields. */
+.inner footer.site .cta::before{background:linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/44px 44px,linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/44px 44px}
+.inner .toolzone{--rail:#d8e0e6}
+/* Template pages */
+.inner.template-page #copyTemplateBtn2{padding:6px 12px;font-size:13px}
+.inner.template-page .is-copied{border-color:#9cc7b1;background:#eaf5ef;color:#1d5a41}
+.inner .template-details .template-skill{border-color:var(--cat-line);background:var(--cat);color:var(--cat-ink)}
+.inner .template-details .template-facts p{font-size:13px;letter-spacing:normal}
+.inner .toast{border-radius:11px}
+@media(max-width:720px){
+  .inner .pgtop .pills{margin-bottom:16px}
+  .inner.template-page .template-resources a.related-card{padding:16px 44px 16px 16px}
+  .inner.template-page .related-card .related-link{position:absolute;right:16px;top:50%;min-height:0;width:16px;margin:0;overflow:hidden;justify-content:flex-end;white-space:nowrap;translate:0 -50%}
+}
+@media(max-width:560px){
+  .inner .report-head .lp-summary{display:grid;grid-template-columns:1fr;gap:0}
+  .inner .report-head .lp-summary span{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;padding:7px 0;font-size:14px}
+  .inner .report-head .lp-summary span+span{border-top:1px solid rgba(31,74,120,.14)}
+  .inner .report-head .lp-summary strong{margin:0}
+}

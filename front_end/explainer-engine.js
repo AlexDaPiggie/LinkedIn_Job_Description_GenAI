@@ -295,7 +295,8 @@ window.Explainer = function (svg, build) {
   let playing = false;
   let started = false;
   let last = 0;
-  let speed = 1;
+  const SPEEDS = [0.75, 1, 1.25, 1.5];
+  let speed = 1.25;
   let capIdx = -1;
 
   const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -322,9 +323,11 @@ window.Explainer = function (svg, build) {
 
   function update() {
     render(T);
-    seek.value = String(Math.round(T * 10));
-    seek.style.setProperty("--p", `${(T / DUR) * 100}%`);
-    timeEl.textContent = `${fmt(T)} / ${fmt(DUR)}`;
+    const at = started ? T : 0; // the cover shows a later frame than 0:00
+    seek.value = String(Math.round(at * 10));
+    seek.style.setProperty("--p", `${(at / DUR) * 100}%`);
+    timeEl.textContent = `${fmt(at)} / ${fmt(DUR)}`;
+    seek.setAttribute("aria-valuetext", `${fmt(at)} of ${fmt(DUR)}`);
     const i = started ? CAPTIONS.findIndex(([a, b]) => T >= a && T < b) : -1;
     if (i !== capIdx) {
       capIdx = i;
@@ -332,12 +335,25 @@ window.Explainer = function (svg, build) {
     }
     let ch = 0;
     CHAPTERS.forEach(([t], k) => { if (T >= t) ch = k; });
-    chapBtns.forEach((b, k) => b.classList.toggle("is-active", started && k === ch));
+    if (!started) ch = 0;
+    chapBtns.forEach((b, k) => {
+      b.classList.toggle("is-active", k === ch);
+      if (k === ch) b.setAttribute("aria-current", "true");
+      else b.removeAttribute("aria-current");
+    });
   }
 
+  function showSpeed() {
+    speedBtn.textContent = `${speed}x`;
+    speedBtn.setAttribute("aria-label", `Playback speed ${speed}x`);
+  }
+  showSpeed();
+
   function setT(t) {
+    if (!started) { started = true; bigPlay.hidden = true; T = 0; }
     T = Math.max(0, Math.min(DUR, t));
     update();
+    if (!playing) playBtn.setAttribute("aria-label", T >= DUR ? "Replay" : "Play");
   }
 
   function frame(now) {
@@ -401,18 +417,21 @@ window.Explainer = function (svg, build) {
     setT(Number(seek.value) / 10);
   });
   speedBtn.addEventListener("click", () => {
-    speed = speed === 1 ? 1.5 : speed === 1.5 ? 0.75 : 1;
-    speedBtn.textContent = `${speed}x`;
+    speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length];
+    showSpeed();
   });
   fsBtn.addEventListener("click", () => {
     if (document.fullscreenElement) document.exitFullscreen();
     else if (fig.requestFullscreen) fig.requestFullscreen();
   });
   fig.addEventListener("keydown", (e) => {
-    if (e.target === seek) return;
+    // Space presses whichever button has focus
+    if (e.key === " " && e.target.closest("button")) return;
+    // the slider keeps its own Home, End and Page keys
+    if (e.target === seek && !["ArrowRight", "ArrowLeft"].includes(e.key)) return;
     if (e.key === " " || e.key === "k") { e.preventDefault(); toggle(); }
-    else if (e.key === "ArrowRight") { e.preventDefault(); setT(T + 5); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); setT(T - 5); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); setT((started ? T : 0) + 5); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); setT((started ? T : 0) - 5); }
   });
 
   // Pause when scrolled out of view.

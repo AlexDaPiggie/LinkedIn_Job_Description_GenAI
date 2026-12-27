@@ -1,6 +1,20 @@
-@font-face{font-family:Signature Manrope;src:url('/fonts/manrope-bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Signature Manrope;src:url('/fonts/manrope-bold-latin.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
 /* Shared neutral surfaces and blue action roles. See /DESIGN.md. */
 :root{
+  /* Finish tokens, used by home-polish.css and inner-polish.css. */
+  --ice:#ebf3f8;          /* cool tint: anything the tool does */
+  --ice-line:#d2deea;     /* border on ice */
+  --sand:#f6f3ec;         /* warm tint: anything from outside the tool */
+  --sand-line:#e4ddcf;    /* border on sand */
+  --mint:#eff5f0;         /* green tint: plain code and passed checks */
+  --mint-line:#d3e2d8;
+  --line-cool:#d2dae0;    /* panel borders */
+  --line-soft:#e6e9ea;    /* rules inside a panel */
+  --rail:#e6e8e6;         /* page rails and joints */
+  --joint:#a9b4be;
+  --r-s:8px;--r-m:11px;--r-l:16px;--r-xl:22px;
+  --edge:inset 0 1px 0 #fff;
+  --lift:0 1px 2px rgba(11,26,46,.05),0 12px 24px -16px rgba(11,26,46,.22);
   --bg:#fafaf8;
   --body:#505b65;
   --line:#dedfdb;
@@ -116,13 +130,13 @@
  text-shadow:none;
 }
 .J::before,.hero .J::before,.gradient-letter::before,.glass-word::before{
- content:attr(data-glass);display:block;position:absolute;inset:0;z-index:1;pointer-events:none;
+ content:attr(data-glass);content:attr(data-glass) / "";display:block;position:absolute;inset:0;z-index:1;pointer-events:none;
  background:none;color:transparent;-webkit-text-fill-color:transparent;
  -webkit-text-stroke:.65px rgba(245,251,255,.92);
  transform:translate(-.012em,-.025em);opacity:1;filter:none;text-shadow:none;
 }
 .J::after,.hero .J::after,.gradient-letter::after,.glass-word::after{
- content:attr(data-glass);display:block;position:absolute;inset:0;z-index:2;pointer-events:none;
+ content:attr(data-glass);content:attr(data-glass) / "";display:block;position:absolute;inset:0;z-index:2;pointer-events:none;
  background:linear-gradient(110deg,transparent 15%,rgba(255,255,255,.88) 22%,rgba(255,255,255,.15) 32%,transparent 44%);
  background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
  -webkit-text-stroke:0;transform:none;opacity:.7;filter:none;text-shadow:none;
@@ -198,7 +212,7 @@ header.top .tools-panel .tools-all{margin-top:14px;padding-top:14px;border-top:1
 header.top .tools-panel{width:680px;padding:16px;transform-origin:top left;max-height:calc(100dvh - 110px);overflow-y:auto}
 .tools-menu-groups{gap:16px}
 .tools-menu-group{min-width:0}
-.tools-group-header{display:flex;align-items:center;gap:10px;padding:13px 12px;margin-bottom:8px;background:var(--paper-soft);border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+.tools-group-header{display:flex;align-items:center;gap:10px;padding:13px 12px;margin-bottom:8px;background:#f4f7f9;border:1px solid var(--line-cool);border-radius:10px;color:var(--ink)}
 header.top .tools-menu-heading{padding:0;margin:0;font:700 13px/1.4 Geist,sans-serif;color:var(--ink);letter-spacing:.01em}
 .tools-count{margin-left:auto;font-size:11px;color:var(--body);font-variant-numeric:tabular-nums}
 header.top .tools-panel a{align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;line-height:1.4;transition:background-color 160ms var(--ease),color 160ms var(--ease)}
@@ -212,7 +226,7 @@ header.top .tools-panel a:focus-visible,header.top .tools-toggle:focus-visible{o
  .tools-panel a:hover .tools-link-arrow{transform:translateX(3px);opacity:1}
  .tools-toggle:active{transform:scale(.97)}
 }
-@media(max-width:1240px){header.top .tools-panel{width:100%;max-height:none;overflow:visible}.tools-group-header{background:var(--paper)}}
+@media(max-width:1240px){header.top .tools-panel{width:100%;max-height:none;overflow:visible}.tools-group-header{background:#f4f7f9}}
 @media(prefers-reduced-motion:reduce){.tools-toggle svg,.tools-link-arrow{transition:none}.tools-panel a:hover .tools-link-arrow{transform:none}}
 /* Motion polish: feedback first, one arrival per result surface. */
 .inner :is(.btn,.btn-primary-lg,.btn-secondary-lg,.primary-button,.post-button,.cv-tab,.filters button,.chips button,.cchips button,.seg button){
@@ -703,3 +717,57 @@ html[data-input=keyboard] body :is(button,[role=button],input[type=submit],input
     padding-right: 0;
   }
 }
+
+/* One button shape on every page: a soft corner, matching the form fields. */
+:root{--btn-radius:11px}
+body :is(.btn,.primary-button,.secondary-button,.btn-primary-lg,.btn-secondary-lg){border-radius:var(--btn-radius)}
+header.top :is(nav a,.tools-toggle){border-radius:9px}
+
+/* Shared footer finish: call to action panel, link columns and legal line. */
+footer.site{background:#f8f8f5}
+footer.site .cta{
+ border-radius:22px;
+ background:linear-gradient(#1f4a78,#193d63) #1d446f;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 1px #12304d,0 0 0 7px #fff,0 0 0 8px #d9dfe3,0 40px 60px -34px rgba(16,44,74,.55);
+}
+.cta::before{
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cpath d='M44 40.5v7M40.5 44h7' stroke='%23b9dcff' stroke-opacity='.5'/%3E%3C/svg%3E") .5px .5px/88px 88px,
+  linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/44px 44px,
+  linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/44px 44px;
+ -webkit-mask-image:linear-gradient(250deg,#000,transparent 70%);mask-image:linear-gradient(250deg,#000,transparent 70%);
+}
+footer.site .cta ul{font-size:14.5px}
+.cta li::before{border-radius:2px}
+footer.site .cr label{font-size:15px}
+footer.site .cin input{min-width:0;border-radius:11px;border-color:#0f2a45;background:#fff;color:var(--ink);padding:0 16px;font-size:16px;box-shadow:inset 0 2px 3px rgba(11,26,46,.08)}
+footer.site .cin input::placeholder{color:#626d76;opacity:1}
+footer.site .cta .cin input:not(:focus){border-color:#0f2a45}
+footer.site .cta .cr .cin input:focus{border-color:#fff;background:#fff;box-shadow:0 0 0 2px #1d446f,0 0 0 5px #b9dcff}
+footer.site .btn-white{border-color:#d9ecff;background:var(--aqua);color:var(--night);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 12px -6px rgba(0,0,0,.45)}
+footer.site .btn-white:hover{background:#d3e9ff;border-color:#fff}
+footer.site .cchips button{border-radius:9px;border-color:rgba(200,225,255,.32);background:rgba(8,26,46,.2)}
+footer.site .cchips button:hover{background:#fff;border-color:#fff}
+footer.site .cols nav b{font-size:14px;letter-spacing:-.01em}
+footer.site .legal{border-top-color:#d6d9d6;align-items:center}
+@media(max-width:560px){
+ footer.site .cta{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 1px #12304d,0 0 0 5px #fff,0 0 0 6px #d9dfe3,0 30px 44px -30px rgba(16,44,74,.55)}
+ footer.site .cin .btn{width:100%}
+ footer.site .cin input{flex-basis:100%}
+}
+/* Light buttons have dark text, which would give a dark ring on these dark panels. */
+.dark .btn:focus-visible,footer.site .cta .btn:focus-visible{outline-color:#fff}
+/* Same gap after one-line and two-line links. */
+footer.site .cols nav a{padding:11px 0}
+@media(min-width:901px){footer.site .cchips{display:grid;grid-template-columns:repeat(2,max-content)}}
+@media(forced-colors:active){footer.site .cin input:focus{outline:2px solid Highlight}}
+@media(max-width:560px){footer.site .cta{grid-template-columns:minmax(0,1fr)}footer.site .cchips{display:grid;grid-template-columns:1fr 1fr}}
+
+header.top .tools-toggle[aria-current=page]{color:var(--ink);font-weight:600}
+/* The open menu is only a fallback for visitors without scripts. Hide it while site.js loads, so the page does not jump. */
+@media(scripting:enabled) and (max-width:1240px){
+  html:not(.menu-ready) header.top{position:sticky}
+  html:not(.menu-ready) header.top nav{display:none}
+  header.top .menu{display:grid}
+}
+@media(scripting:enabled) and (max-width:560px){html:not(.menu-ready) header.top .signin{display:none}}
