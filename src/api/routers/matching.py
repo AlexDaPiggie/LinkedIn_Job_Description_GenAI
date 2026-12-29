@@ -1,10 +1,12 @@
 """CV vs job match endpoints. Free, no account, no AI call, nothing stored."""
 
+from collections.abc import Iterator
+
 from fastapi import APIRouter, File, HTTPException, Request, UploadFile
 from pydantic import BaseModel, Field
 
 from src.agent.doc_parser import extract_text_from_file
-from src.api.services import MAX_UPLOAD_BYTES
+from src.api.services import MAX_UPLOAD_BYTES, sse_response, to_sse
 from src.matching import MatchReport, match_resume
 from src.security.limits import check_tool_limit
 
@@ -27,6 +29,31 @@ def match(payload: MatchRequest, request: Request):
     """Compares a CV with a job description."""
     check_tool_limit(request)
     return match_resume(payload.resume_text, payload.job_text)
+
+
+@router.post("/stream")
+def match_stream(payload: MatchRequest, request: Request):
+    """Streams a CV vs job description match report as Server-Sent Events."""
+    check_tool_limit(request)
+    report = match_resume(payload.resume_text, payload.job_text)
+
+    def event_stream() -> Iterator[str]:
+        yield to_sse({"event": "head", "score": report.score, "note": report.note})
+        required = [s.name for s in report.missing if s.required]
+        if required:
+            yield to_sse({"event": "section", "kind": "missing_required", "items": required})
+        optional = [s.name for s in report.missing if not s.required]
+        if optional:
+            yield to_sse({"event": "section", "kind": "missing_optional", "items": optional})
+        if report.matched:
+            yield to_sse({"event": "section", "kind": "matched", "items": [s.name for s in report.matched]})
+        if report.missing_keywords:
+            yield to_sse({"event": "section", "kind": "missing_keywords", "items": list(report.missing_keywords)})
+        yield to_sse({"event": "section", "kind": "experience", "data": report.experience.model_dump()})
+        yield to_sse({"event": "section", "kind": "checks", "items": [c.model_dump() for c in report.checks]})
+        yield to_sse({"event": "done", "score": report.score})
+
+    return sse_response(event_stream())
 
 
 @router.post("/extract-cv")

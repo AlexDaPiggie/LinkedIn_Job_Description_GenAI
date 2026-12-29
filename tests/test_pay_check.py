@@ -199,3 +199,21 @@ def test_page_is_served_and_listed(client):
         assert client.get(path).status_code == 200
     for path in ("/tools/", "/sitemap.xml"):
         assert "/pay-transparency-checker/" in client.get(path).text
+
+
+def test_pay_check_stream_yields_meta_results_and_done(client):
+    import json
+
+    response = client.post("/pay-check/stream", json={"ad_text": FILLER, "locations": ["US-CO", "US-CA"]})
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/event-stream")
+    events = [
+        json.loads(block.strip().removeprefix("data:").strip())
+        for block in response.text.strip().split("\n\n")
+        if block.strip().startswith("data:")
+    ]
+    assert events[0]["event"] == "meta"
+    assert events[0]["reviewed"]
+    results = [e["data"] for e in events if e["event"] == "result"]
+    assert [r["code"] for r in results] == ["US-CO", "US-CA"]
+    assert events[-1] == {"event": "done"}

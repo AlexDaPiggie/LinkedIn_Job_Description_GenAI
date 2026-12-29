@@ -1117,7 +1117,7 @@ async function generateDraft() {
       },
       (chunk) => {
         streamedRaw += chunk;
-        elements.markdownPreview.textContent = streamedRaw.replace(/^```(?:json)?\s*/i, "");
+        renderStreamingDraftPreview(streamedRaw);
       },
       (data) => {
         state.currentDraft = data.draft;
@@ -1193,7 +1193,7 @@ async function refineDraft() {
       },
       (chunk) => {
         streamedRaw += chunk;
-        elements.markdownPreview.textContent = streamedRaw.replace(/^```(?:json)?\s*/i, "");
+        renderStreamingDraftPreview(streamedRaw);
       },
       (data) => {
         state.currentDraft = data.draft;
@@ -1221,6 +1221,50 @@ async function refineDraft() {
   } finally {
     restore();
   }
+}
+
+function partialDraftToMarkdown(partial, companyName, skippedFields = []) {
+  if (!partial || typeof partial !== "object") return "";
+  const skip = new Set(skippedFields);
+  const lines = [];
+  if (typeof partial.title === "string" && partial.title.trim()) {
+    lines.push(`# ${partial.title.trim()}`);
+  }
+  const addText = (heading, value) => {
+    if (typeof value === "string" && value.trim()) {
+      lines.push(`\n## ${heading}\n${value.trim()}`);
+    }
+  };
+  const addList = (heading, items) => {
+    if (!Array.isArray(items)) return;
+    const valid = items.filter((item) => typeof item === "string" && item.trim());
+    if (valid.length) {
+      lines.push(`\n## ${heading}\n${valid.map((item) => `- ${item.trim()}`).join("\n")}`);
+    }
+  };
+  if (!skip.has("company_description")) {
+    const companyHeading = companyName && companyName.trim() ? `About ${companyName.trim()}` : "About the Company";
+    addText(companyHeading, partial.about_company);
+  }
+  addText("About the Role", partial.about_role);
+  addList("Responsibilities", partial.responsibilities);
+  addList("Requirements", partial.requirements);
+  if (!skip.has("nice_to_haves")) addList("Nice to Have", partial.nice_to_haves);
+  if (!skip.has("benefits")) addList("Benefits", partial.benefits);
+  if (!skip.has("why_join_us")) addText("Why Join Us", partial.why_join_us);
+  if (!skip.has("equal_opportunity")) addText("Equal Opportunity", partial.equal_opportunity);
+  return lines.join("\n").trim();
+}
+
+function renderStreamingDraftPreview(streamedRaw) {
+  const parsed = window.parsePartialJson?.(streamedRaw);
+  const md = partialDraftToMarkdown(parsed, state.answers.company_name || "", getSkippedFields());
+  elements.markdownPreview.classList.remove("empty");
+  if (md) {
+    elements.markdownPreview.innerHTML = markdownToHtml(md);
+    return;
+  }
+  elements.markdownPreview.textContent = streamedRaw.replace(/^```(?:json)?\s*/i, "");
 }
 
 function markdownToHtml(markdown) {

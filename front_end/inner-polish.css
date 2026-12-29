@@ -421,7 +421,7 @@ body:has(>.app-shell){background:linear-gradient(#e8f0f6,#f2f6f8 220px,var(--bg)
 }
 
 @media(forced-colors:active){
-  .inner .pgtop::before,.inner .pgtop::after,.inner :is(.toolzone,.reading)::after,.inner :is(.upsell,.ai-callout,.promo)::before{display:none}
+  .inner .pgtop::before,.inner .pgtop::after,.inner .toolzone::before,.inner :is(.toolzone,.reading)::after,.inner :is(.upsell,.ai-callout,.promo)::before{display:none}
   .inner .pay-place:has(:checked){outline:2px solid Highlight}
   .inner .filters button.on,.inner .post-devices button[aria-pressed=true],.inner .kit-rating input:checked+span,.app-shell .segment-btn.active{forced-color-adjust:none;background:Highlight;color:HighlightText}
 }
@@ -534,10 +534,12 @@ body:has(>.app-shell){background:linear-gradient(#e8f0f6,#f2f6f8 220px,var(--bg)
 
 /* ---------- tool stage ---------- */
 /* The stage cools toward its lower edge, so the white reading area starts clearly. */
+.inner .pgtop:has(+ main .toolzone)::before{opacity:.35}
 .inner .toolzone{background:linear-gradient(var(--bg),#edf2f6)}
-.inner .toolzone::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--lattice-cool) 50% 0/14px 14px;
-  -webkit-mask-image:linear-gradient(transparent 24%,#000),linear-gradient(90deg,#000,transparent 21%,transparent 79%,#000);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(transparent 24%,#000),linear-gradient(90deg,#000,transparent 21%,transparent 79%,#000);mask-composite:intersect;opacity:.75}
+.inner .toolzone::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 760' preserveAspectRatio='none' fill='none'%3E%3Cpolygon points='-40,560 1480,100 1480,310 -40,770' fill='%231f4a78' fill-opacity='.042'/%3E%3Cpolygon points='-40,340 1480,-120 1480,-20 -40,440' fill='%231f4a78' fill-opacity='.028'/%3E%3Cline x1='-40' y1='560' x2='1480' y2='100' stroke='%231f4a78' stroke-opacity='.09' stroke-width='1'/%3E%3Cline x1='-40' y1='340' x2='1480' y2='-120' stroke='%231f4a78' stroke-opacity='.07' stroke-width='1'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);
+  mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 /* Controls that run the tool sit on a band across the sheet, not in a card of their own.
    Until there is a result or a message, the band is the foot of the sheet. */
 .inner .toolcard{--pad:28px}

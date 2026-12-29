@@ -146,3 +146,52 @@ def test_guests_need_the_human_check_when_enabled(client, monkeypatch):
 def test_post_writer_page_is_served(client):
     for path in ("/linkedin-post-writer/", "/linkedin-post-writer/post-core.js", "/linkedin-post-writer/writer.js"):
         assert client.get(path).status_code == 200
+
+
+def _parse_sse(text):
+    events = []
+    for block in text.strip().split("\n\n"):
+        line = block.strip()
+        if line.startswith("data:"):
+            events.append(json.loads(line.removeprefix("data:").strip()))
+    return events
+
+
+def test_draft_stream_yields_chunks_and_done(client, monkeypatch):
+    def fake_stream(prompt, provider, model, **kwargs):
+        yield '{"post": "Builds went '
+        yield 'from 20 minutes to 4."}'
+
+    monkeypatch.setattr(post_writer, "stream_text", fake_stream)
+    response = client.post("/post/draft/stream", json={"notes": NOTES})
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/event-stream")
+    events = _parse_sse(response.text)
+    assert [e["event"] for e in events] == ["chunk", "chunk", "done"]
+    assert events[-1]["post"] == "Builds went from 20 minutes to 4."
+
+
+def test_draft_stream_retries_once_on_broken_json(client, monkeypatch):
+    def bad_stream(prompt, provider, model, **kwargs):
+        yield '{"post": "cut off'
+
+    monkeypatch.setattr(post_writer, "stream_text", bad_stream)
+    fake = use(monkeypatch, good())
+    response = client.post("/post/draft/stream", json={"notes": NOTES})
+    assert response.status_code == 200
+    events = _parse_sse(response.text)
+    assert events[-1] == {"event": "done", "post": "Builds went from 20 minutes to 4."}
+    assert len(fake.calls) == 1
+
+
+def test_draft_stream_emits_error_event_on_failure(client, monkeypatch):
+    def failing_stream(prompt, provider, model, **kwargs):
+        raise RuntimeError("secret upstream detail")
+        yield ""
+
+    monkeypatch.setattr(post_writer, "stream_text", failing_stream)
+    response = client.post("/post/draft/stream", json={"notes": NOTES})
+    assert response.status_code == 200
+    events = _parse_sse(response.text)
+    assert events[-1]["event"] == "error"
+    assert "secret" not in events[-1]["detail"]

@@ -2,13 +2,14 @@
 
 import json
 import re
+from collections.abc import Callable, Iterator
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
 from src.agent.cleanup import clean_text
 from src.agent.parser import strip_json
-from src.llm.client import generate_text
+from src.llm.client import generate_text, stream_text
 from src.llm.models import MODEL_FALLBACKS
 
 # Fixed on the server: the free endpoint must not let a caller pick a costly model.
@@ -140,3 +141,27 @@ def write_profile(request: ProfileRequest) -> Profile:
         return attempt()
     except ValueError:
         return attempt()
+
+
+def stream_profile(request: ProfileRequest, stream_text_fn: Callable | None = None) -> Iterator[dict]:
+    """Streams profile headlines and About text, retrying once if unreadable.
+
+    Yields:
+        `{"event": "chunk", "data": text}` then `{"event": "done", "profile": dict}`.
+    """
+    stream_fn = stream_text_fn or stream_text
+    prompt = build_profile_prompt(
+        redact_contacts(request.source_text), redact_contacts(request.target_role), request.tone
+    )
+    fallbacks = MODEL_FALLBACKS.get(PROFILE_MODEL, PROFILE_FALLBACKS)
+    raw = ""
+    for chunk in stream_fn(prompt, PROFILE_PROVIDER, PROFILE_MODEL, fallback_models=fallbacks):
+        raw += chunk
+        yield {"event": "chunk", "data": chunk}
+
+    try:
+        profile = parse_profile(raw)
+    except ValueError:
+        result = generate_text(prompt, PROFILE_PROVIDER, PROFILE_MODEL, fallback_models=fallbacks)
+        profile = parse_profile(result.text)
+    yield {"event": "done", "profile": profile.model_dump()}

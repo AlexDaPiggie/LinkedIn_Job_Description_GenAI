@@ -136,3 +136,33 @@ def test_parsers():
     assert parse_section('```json\n{"why_join_us": "Hi"}\n```', "why_join_us", False) == "Hi"
     with pytest.raises(ValueError):
         parse_section('{"requirements": "text"}', "requirements", True)
+
+
+def test_stream_quick_edit_yields_chunks_and_done():
+    payload = json.dumps(DRAFT_JSON)
+    agent = JobAgent(generate_text_fn=lambda *a, **k: llm(payload))
+
+    def fake_stream(prompt, provider, model, fallback_models=None):
+        mid = len(payload) // 2
+        yield payload[:mid]
+        yield payload[mid:]
+
+    draft = JobDescriptionDraft(**DRAFT_JSON, pay_range="$1 - $2 per year")
+    events = list(agent.stream_quick_edit("Acme", draft, "shorter", "openrouter", "m", stream_text_fn=fake_stream))
+    assert [e["event"] for e in events] == ["chunk", "chunk", "done"]
+    assert events[-1]["draft"]["pay_range"] == "$1 - $2 per year"
+
+
+def test_stream_regenerate_section_updates_only_that_section():
+    payload = json.dumps({"responsibilities": ["streamed one"]})
+    agent = JobAgent(generate_text_fn=lambda *a, **k: llm(payload))
+
+    def fake_stream(prompt, provider, model, fallback_models=None):
+        yield payload[:15]
+        yield payload[15:]
+
+    draft = JobDescriptionDraft(**DRAFT_JSON, pay_range="$1 - $2 per year")
+    events = list(agent.stream_regenerate_section("Acme", draft, "responsibilities", "openrouter", "m", stream_text_fn=fake_stream))
+    assert [e["event"] for e in events] == ["chunk", "chunk", "done"]
+    assert events[-1]["draft"]["responsibilities"] == ["streamed one"]
+    assert events[-1]["draft"]["requirements"] == draft.requirements

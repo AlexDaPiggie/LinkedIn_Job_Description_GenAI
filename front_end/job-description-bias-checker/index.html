@@ -89,7 +89,7 @@
     </script>
   
 <link rel="stylesheet" href="/site.css" /><link rel="stylesheet" href="/pages.css?v=polish-2" />
-    <link rel="stylesheet" href="/theme.css?v=8"><link rel="stylesheet" href="/inner-polish.css?v=7" media="screen">
+    <link rel="stylesheet" href="/theme.css?v=8"><link rel="stylesheet" href="/inner-polish.css?v=8" media="screen">
   </head>
   <body class="inner"><a class="skip-link" href="#content">Skip to content</a>
 <header class="top" id="hd"><div class="wrap">
@@ -345,8 +345,11 @@
         resultsEl.scrollIntoView({ behavior: instant ? "instant" : "smooth", block: "start" });
       }
 
+      let activeQueue = null;
+
       function render(isExample = false) {
         const text = inputEl.value.trim();
+        activeQueue?.cancel();
         resultsEl.replaceChildren();
         resultsEl.hidden = !text;
         if (!text) {
@@ -377,7 +380,9 @@
           return;
         }
         const detail = el("div", "report-detail");
-        r.findings.forEach((f) => {
+        resultsEl.append(detail);
+        showResults();
+        const buildRow = (f) => {
           const row = el("div", "report-row");
           const content = el("div");
           content.append(el("p", "", f.msg));
@@ -387,10 +392,14 @@
             content.append(terms);
           }
           row.append(el("h3", "", f.title), content);
-          detail.append(row);
-        });
-        resultsEl.append(detail);
-        showResults();
+          return row;
+        };
+        if (typeof window.createStreamQueue === "function") {
+          activeQueue = window.createStreamQueue((f) => detail.append(buildRow(f)));
+          r.findings.forEach((f) => activeQueue.push(f));
+        } else {
+          r.findings.forEach((f) => detail.append(buildRow(f)));
+        }
         if (typeof gtag === "function") gtag("event", "bias_check", { issues: r.findings.length });
       }
 

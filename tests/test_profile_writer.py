@@ -154,3 +154,55 @@ def test_page_is_served_and_listed(client):
         assert client.get(path).status_code == 200
     for path in ("/tools/", "/sitemap.xml"):
         assert "/headline-about-writer/" in client.get(path).text
+
+
+def _parse_sse(text):
+    events = []
+    for block in text.strip().split("\n\n"):
+        line = block.strip()
+        if line.startswith("data:"):
+            events.append(json.loads(line.removeprefix("data:").strip()))
+    return events
+
+
+def test_profile_stream_yields_chunks_and_done(client, monkeypatch):
+    full = reply()
+
+    def fake_stream(prompt, provider, model, **kwargs):
+        mid = len(full) // 2
+        yield full[:mid]
+        yield full[mid:]
+
+    monkeypatch.setattr(profile_writer, "stream_text", fake_stream)
+    response = client.post("/profile/draft/stream", json={"source_text": SOURCE})
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/event-stream")
+    events = _parse_sse(response.text)
+    assert [e["event"] for e in events] == ["chunk", "chunk", "done"]
+    assert len(events[-1]["profile"]["headlines"]) == 3
+
+
+def test_profile_stream_retries_on_broken_json(client, monkeypatch):
+    def bad_stream(prompt, provider, model, **kwargs):
+        yield "not json"
+
+    monkeypatch.setattr(profile_writer, "stream_text", bad_stream)
+    fake = use(monkeypatch, reply())
+    response = client.post("/profile/draft/stream", json={"source_text": SOURCE})
+    assert response.status_code == 200
+    events = _parse_sse(response.text)
+    assert events[-1]["event"] == "done"
+    assert len(fake.calls) == 1
+
+
+def test_profile_stream_emits_error_event_on_failure(client, monkeypatch):
+    def failing_stream(prompt, provider, model, **kwargs):
+        raise RuntimeError("secret upstream detail")
+        yield ""
+
+    monkeypatch.setattr(profile_writer, "stream_text", failing_stream)
+    response = client.post("/profile/draft/stream", json={"source_text": SOURCE})
+    assert response.status_code == 200
+    events = _parse_sse(response.text)
+    assert events[-1]["event"] == "error"
+    assert "secret" not in events[-1]["detail"]

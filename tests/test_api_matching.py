@@ -79,3 +79,23 @@ def test_extract_cv_reports_unreadable_pdf(client):
 def test_tool_pages_are_served(client):
     for path in ("/tools/", "/resume-job-match/"):
         assert client.get(path).status_code == 200
+
+
+def test_match_stream_yields_head_sections_and_done(client):
+    import json
+
+    response = client.post("/match/stream", json={"resume_text": RESUME, "job_text": JOB})
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/event-stream")
+    events = [
+        json.loads(block.strip().removeprefix("data:").strip())
+        for block in response.text.strip().split("\n\n")
+        if block.strip().startswith("data:")
+    ]
+    assert events[0]["event"] == "head"
+    assert 0 <= events[0]["score"] <= 100
+    kinds = [e["kind"] for e in events if e["event"] == "section"]
+    assert "missing_required" in kinds
+    assert "experience" in kinds
+    assert "checks" in kinds
+    assert events[-1] == {"event": "done", "score": events[0]["score"]}

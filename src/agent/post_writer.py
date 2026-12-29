@@ -2,12 +2,13 @@
 
 import json
 import re
+from collections.abc import Callable, Iterator
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
 from src.agent.parser import strip_json
-from src.llm.client import generate_text
+from src.llm.client import generate_text, stream_text
 from src.llm.models import MODEL_FALLBACKS
 
 # Fixed on the server: the free endpoint must not let a caller pick a costly model.
@@ -138,3 +139,25 @@ def write_post(request: PostRequest) -> str:
         return attempt()
     except ValueError:
         return attempt()
+
+
+def stream_post(request: PostRequest, stream_text_fn: Callable | None = None) -> Iterator[dict]:
+    """Streams a LinkedIn post draft, retrying once without streaming if unreadable.
+
+    Yields:
+        `{"event": "chunk", "data": text}` then `{"event": "done", "post": str}`.
+    """
+    stream_fn = stream_text_fn or stream_text
+    prompt = build_post_prompt(request.notes, request.kind, request.tone, request.length)
+    fallbacks = MODEL_FALLBACKS.get(POST_MODEL, POST_FALLBACKS)
+    raw = ""
+    for chunk in stream_fn(prompt, POST_PROVIDER, POST_MODEL, fallback_models=fallbacks):
+        raw += chunk
+        yield {"event": "chunk", "data": chunk}
+
+    try:
+        post = parse_post(raw)
+    except ValueError:
+        result = generate_text(prompt, POST_PROVIDER, POST_MODEL, fallback_models=fallbacks)
+        post = parse_post(result.text)
+    yield {"event": "done", "post": post}

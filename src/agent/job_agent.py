@@ -340,3 +340,61 @@ class JobAgent:
             draft, company_name=company_name, skipped_fields=skipped_fields or []
         )
         return AgentResult(draft=draft, markdown=markdown, llm_result=llm_result)
+
+    def stream_quick_edit(
+        self,
+        company_name: str,
+        current_draft: JobDescriptionDraft,
+        action: str,
+        provider: str,
+        model: str,
+        skipped_fields: list[str] | None = None,
+        stream_text_fn: Callable = stream_text,
+    ) -> Iterator[dict]:
+        """Streams a fixed one-click edit (shorter, more inclusive, ...).
+
+        Yields:
+            "chunk" events while text streams, then one "done" event with
+            the revised draft and its Markdown.
+        """
+        skipped = skipped_fields or []
+        prompt = build_quick_action_prompt(current_draft, action)
+        yield from self._stream_draft_events(
+            stream_text_fn, prompt, provider, model, company_name, skipped,
+            pay_range=current_draft.pay_range,
+        )
+
+    def stream_regenerate_section(
+        self,
+        company_name: str,
+        current_draft: JobDescriptionDraft,
+        section: str,
+        provider: str,
+        model: str,
+        skipped_fields: list[str] | None = None,
+        stream_text_fn: Callable = stream_text,
+    ) -> Iterator[dict]:
+        """Streams a single-section rewrite and yields the updated draft.
+
+        Yields:
+            "chunk" events while text streams, then one "done" event with
+            the updated draft and its Markdown.
+        """
+        prompt = build_section_prompt(current_draft, section)
+        is_list = section in LIST_SECTION_KEYS
+        fallback_models = MODEL_FALLBACKS.get(model, [])
+        accumulated_text = ""
+        for chunk in stream_text_fn(prompt, provider, model, fallback_models=fallback_models):
+            accumulated_text += chunk
+            yield {"event": "chunk", "data": chunk}
+
+        try:
+            value = parse_section(accumulated_text, section, is_list)
+        except ValueError:
+            retry_result = self._call_llm(prompt, provider, model)
+            value = parse_section(retry_result.text, section, is_list)
+        draft = current_draft.model_copy(update={section: value})
+        markdown = render_job_description(
+            draft, company_name=company_name, skipped_fields=skipped_fields or []
+        )
+        yield {"event": "done", "draft": draft.model_dump(), "markdown": markdown}

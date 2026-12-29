@@ -326,15 +326,37 @@
     });
   }
 
+  function previewFreeEditChunk(path, extra, streamedRaw) {
+    const preview = $("markdownPreview");
+    if (!preview) return;
+    const parsed = window.parsePartialJson?.(streamedRaw);
+    if (!parsed || typeof parsed !== "object") return;
+    const companyName = state.answers.company_name || "";
+    const skipped = getSkippedFields();
+    let candidate = parsed;
+    if (path === "/regenerate-section" && extra.section && state.currentDraft) {
+      if (parsed[extra.section] === undefined) return;
+      candidate = { ...state.currentDraft, [extra.section]: parsed[extra.section] };
+    }
+    const md = typeof partialDraftToMarkdown === "function"
+      ? partialDraftToMarkdown(candidate, companyName, skipped)
+      : "";
+    if (md) {
+      preview.classList.remove("empty");
+      preview.innerHTML = markdownToHtml(md);
+    }
+  }
+
   async function runFreeEdit(path, extra, label) {
     if (busy || !state.currentDraft) return;
     busy = true;
     updateEditControls();
     setMessage("Working on it. This edit is free.", "info");
+    let streamedRaw = "";
     try {
       const headers = await guestHeaders();
-      const data = await callApi(
-        path,
+      await streamApi(
+        `${path}/stream`,
         {
           company_name: state.answers.company_name || "",
           current_draft: state.currentDraft,
@@ -342,11 +364,17 @@
           job_info: buildJobInfo(),
           ...extra,
         },
+        (chunk) => {
+          streamedRaw += chunk;
+          previewFreeEditChunk(path, extra, streamedRaw);
+        },
+        (data) => {
+          busy = false;
+          applyEditResult(data, label);
+          setMessage("");
+        },
         headers
       );
-      busy = false;
-      applyEditResult(data, label);
-      setMessage("");
     } catch (error) {
       setMessage(error.message);
     } finally {

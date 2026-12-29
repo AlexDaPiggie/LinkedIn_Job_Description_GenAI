@@ -100,6 +100,16 @@
     return body && typeof body.detail === "string" ? body.detail : "Something went wrong. Please try again.";
   }
 
+  function previewPostChunk(raw) {
+    const trimmed = raw.trimStart();
+    if (trimmed.startsWith("{") || trimmed.startsWith("```")) {
+      const parsed = window.parsePartialJson?.(trimmed);
+      if (parsed && typeof parsed.post === "string") return parsed.post;
+      return "";
+    }
+    return trimmed;
+  }
+
   async function draft() {
     const status = $("draftStatus");
     const button = $("draftBtn");
@@ -113,8 +123,11 @@
     button.disabled = true;
     button.textContent = "Writing...";
     const before = fields.post.value;
+    let raw = "";
+    let receivedDone = false;
+    let streamError = null;
     try {
-      const response = await fetch("/post/draft", {
+      const response = await fetch("/post/draft/stream", {
         method: "POST",
         headers: { "Content-Type": "application/json", ...(await guestCheckHeaders($("turnstileBox"))) },
         body: JSON.stringify({ notes, kind: fields.kind.value, tone: fields.tone.value, length: fields.length.value }),
@@ -123,14 +136,31 @@
         status.textContent = await errorMessage(response);
         return;
       }
-      const { post } = await response.json();
-      // Keep whatever was in the editor, including edits made while waiting.
-      const current = fields.post.value;
-      previousPost = current.trim() ? current : before.trim() ? before : null;
-      setPost(post);
-      track("post_draft");
+      previousPost = before.trim() ? before : null;
+      await window.readSSE(response, (event) => {
+        if (event.event === "chunk") {
+          raw += event.data || "";
+          const partial = previewPostChunk(raw);
+          if (partial) {
+            fields.post.value = partial;
+            expanded = false;
+            render();
+          }
+        } else if (event.event === "done") {
+          receivedDone = true;
+          setPost(event.post);
+          track("post_draft");
+        } else if (event.event === "error") {
+          streamError = event.detail || "Something went wrong. Please try again.";
+        }
+      });
+      if (streamError) {
+        status.textContent = streamError;
+        if (!receivedDone && before !== fields.post.value) setPost(before);
+      }
     } catch {
       status.textContent = "Could not reach the server. Check your connection and try again.";
+      if (!receivedDone && before !== fields.post.value) setPost(before);
     } finally {
       button.disabled = false;
       button.textContent = "Draft with AI";

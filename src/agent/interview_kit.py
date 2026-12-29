@@ -2,13 +2,14 @@
 
 import json
 import re
+from collections.abc import Callable, Iterator
 from typing import Literal, NamedTuple
 
 from pydantic import BaseModel, Field
 
 from src.agent.cleanup import clean_text
 from src.agent.parser import strip_json
-from src.llm.client import generate_text
+from src.llm.client import generate_text, stream_text
 from src.llm.models import MODEL_FALLBACKS
 
 # Fixed on the server: the free endpoint must not let a caller pick a costly model.
@@ -161,3 +162,25 @@ def write_kit(request: KitRequest) -> Kit:
         return attempt()
     except ValueError:
         return attempt()
+
+
+def stream_kit(request: KitRequest, stream_text_fn: Callable | None = None) -> Iterator[dict]:
+    """Streams an interview kit, retrying once without streaming if unreadable.
+
+    Yields:
+        `{"event": "chunk", "data": text}` then `{"event": "done", "kit": dict}`.
+    """
+    stream_fn = stream_text_fn or stream_text
+    prompt = build_kit_prompt(request.job_text, request.length)
+    fallbacks = MODEL_FALLBACKS.get(KIT_MODEL, KIT_FALLBACKS)
+    raw = ""
+    for chunk in stream_fn(prompt, KIT_PROVIDER, KIT_MODEL, fallback_models=fallbacks):
+        raw += chunk
+        yield {"event": "chunk", "data": chunk}
+
+    try:
+        kit = parse_kit(raw, request.length)
+    except ValueError:
+        result = generate_text(prompt, KIT_PROVIDER, KIT_MODEL, fallback_models=fallbacks)
+        kit = parse_kit(result.text, request.length)
+    yield {"event": "done", "kit": kit.model_dump()}

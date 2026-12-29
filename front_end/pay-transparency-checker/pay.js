@@ -84,6 +84,9 @@
     return "Something went wrong. Please try again.";
   }
 
+  let activeRunId = 0;
+  let activeQueue = null;
+
   async function check() {
     const status = $("payStatus");
     const button = $("checkBtn");
@@ -94,24 +97,40 @@
     if (!locations.length) { status.textContent = "Pick at least one place."; $("placeList").querySelector("input")?.focus(); return; }
     status.textContent = "";
     button.disabled = true;
+    activeRunId += 1;
+    const runId = activeRunId;
+    activeQueue?.cancel();
+    activeQueue = window.createStreamQueue((node) => {
+      if (runId !== activeRunId) return;
+      $("payList").append(node);
+    });
     try {
-      const response = await fetch("/pay-check", {
+      const response = await fetch("/pay-check/stream", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ad_text: ad, locations, employees: employees > 0 ? employees : null }),
       });
       if (!response.ok) { status.textContent = await errorMessage(response); return; }
-      const report = await response.json();
-      $("paySummary").textContent = report.pay_found ? `Pay found in the ad: ${report.pay_found}.` : "No pay figure found in the ad.";
-      $("payReviewed").textContent = `Rules last reviewed ${report.reviewed}. Not legal advice.`;
-      $("payList").replaceChildren(...report.results.map(placeResult));
-      $("payResults").hidden = false;
-      $("payResults").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.input === "keyboard" ? "instant" : "smooth" });
-      track("pay_check");
+      await window.readSSE(response, (event) => {
+        if (runId !== activeRunId) return;
+        if (event.event === "meta") {
+          $("paySummary").textContent = event.pay_found ? `Pay found in the ad: ${event.pay_found}.` : "No pay figure found in the ad.";
+          $("payReviewed").textContent = `Rules last reviewed ${event.reviewed}. Not legal advice.`;
+          $("payList").replaceChildren();
+          $("payResults").hidden = false;
+          $("payResults").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.input === "keyboard" ? "instant" : "smooth" });
+        } else if (event.event === "result") {
+          activeQueue.push(placeResult(event.data));
+        } else if (event.event === "done") {
+          track("pay_check");
+        }
+      });
     } catch {
-      status.textContent = "Could not reach the server. Check your connection and try again.";
+      if (runId === activeRunId) {
+        status.textContent = "Could not reach the server. Check your connection and try again.";
+      }
     } finally {
-      button.disabled = false;
+      if (runId === activeRunId) button.disabled = false;
     }
   }
 

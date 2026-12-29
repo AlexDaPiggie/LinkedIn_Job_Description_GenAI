@@ -393,3 +393,159 @@ document.addEventListener("click", (event) => {
   document.fonts.ready.then(schedule);
   window.addEventListener("resize", schedule);
 })();
+
+// Shared SSE reader, partial-JSON parser, and progressive DOM queue for all tools.
+window.readSSE = async function readSSE(response, onEvent) {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  const dispatchBlock = (block) => {
+    const trimmed = block.trim();
+    if (!trimmed) return;
+    const dataLines = [];
+    for (const line of trimmed.split(/\r?\n/)) {
+      if (line.startsWith("data:")) {
+        dataLines.push(line.slice(5).trimStart());
+      }
+    }
+    if (!dataLines.length) return;
+    let payload;
+    try {
+      payload = JSON.parse(dataLines.join("\n"));
+    } catch {
+      return;
+    }
+    onEvent(payload);
+  };
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const blocks = buffer.split(/\r?\n\r?\n/);
+    buffer = blocks.pop();
+    for (const block of blocks) dispatchBlock(block);
+  }
+  buffer += decoder.decode();
+  if (buffer.trim()) dispatchBlock(buffer);
+};
+
+window.parsePartialJson = function parsePartialJson(raw) {
+  if (typeof raw !== "string") return null;
+  let text = raw.trimStart();
+  if (text.startsWith("```")) {
+    text = text.replace(/^```(?:json)?\s*/i, "");
+  }
+  const start = text.indexOf("{");
+  if (start === -1) return null;
+  text = text.slice(start);
+
+  const tryParse = (candidate) => {
+    try {
+      return JSON.parse(candidate);
+    } catch {
+      return null;
+    }
+  };
+
+  const direct = tryParse(text);
+  if (direct !== null) return direct;
+
+  // Walk characters to track string state and open containers.
+  const stack = [];
+  let inString = false;
+  let escaped = false;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (ch === "\\") {
+        escaped = true;
+      } else if (ch === '"') {
+        inString = false;
+      }
+    } else if (ch === '"') {
+      inString = true;
+    } else if (ch === "{") {
+      stack.push("}");
+    } else if (ch === "[") {
+      stack.push("]");
+    } else if ((ch === "}" || ch === "]") && stack.length && stack[stack.length - 1] === ch) {
+      stack.pop();
+    }
+  }
+
+  let repaired = text;
+  if (inString) {
+    if (escaped) repaired = repaired.slice(0, -1);
+    repaired += '"';
+  }
+
+  // Strip trailing incomplete object key/colon or trailing comma so closing brackets parse.
+  repaired = repaired.trimEnd();
+  if (stack[stack.length - 1] === "}") {
+    repaired = repaired.replace(/,\s*"[^"]*"\s*:\s*$/, "");
+    repaired = repaired.replace(/\{\s*"[^"]*"\s*:\s*$/, "{");
+    repaired = repaired.replace(/,\s*"[^"]*"\s*$/, "");
+    repaired = repaired.replace(/\{\s*"[^"]*"\s*$/, "{");
+    repaired = repaired.replace(/:\s*$/, ": null");
+  }
+  repaired = repaired.replace(/,\s*$/, "");
+
+  const closing = stack.slice().reverse().join("");
+  const parsed = tryParse(repaired + closing);
+  if (parsed !== null) return parsed;
+
+  // Fallback: if a dangling key without colon was inside an object, drop it and retry.
+  const fallback = repaired.replace(/,\s*[^,:{}\[\]]+$/, "") + closing;
+  return tryParse(fallback);
+};
+
+window.createStreamQueue = function createStreamQueue(onItem, delayMs = 75) {
+  const reduced = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const items = [];
+  let timer = null;
+  let cancelled = false;
+
+  const drainNext = () => {
+    timer = null;
+    if (cancelled || !items.length) return;
+    onItem(items.shift());
+    if (items.length && !cancelled) {
+      timer = setTimeout(drainNext, delayMs);
+    }
+  };
+
+  return {
+    push(item) {
+      if (cancelled) return;
+      if (reduced || delayMs <= 0) {
+        onItem(item);
+        return;
+      }
+      items.push(item);
+      if (timer === null) {
+        drainNext();
+      }
+    },
+    flush() {
+      if (timer !== null) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      while (!cancelled && items.length) {
+        onItem(items.shift());
+      }
+    },
+    cancel() {
+      cancelled = true;
+      if (timer !== null) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      items.length = 0;
+    },
+  };
+};

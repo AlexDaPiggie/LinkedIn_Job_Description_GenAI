@@ -96,6 +96,23 @@
     return body && typeof body.detail === "string" ? body.detail : "Something went wrong. Please try again.";
   }
 
+  function updateStreamingHeadlines(headlines) {
+    const list = $("headlineList");
+    for (let i = 0; i < headlines.length; i += 1) {
+      const val = typeof headlines[i] === "string" ? headlines[i] : "";
+      let row = list.children[i];
+      if (!row) {
+        row = headlineRow(val, i);
+        list.append(row);
+      } else {
+        const input = row.querySelector("textarea");
+        const count = row.querySelector(".post-count");
+        if (input && input.value !== val) input.value = val;
+        if (count) showCount(count, val.length, MAX_HEADLINE);
+      }
+    }
+  }
+
   async function write() {
     const status = $("writeStatus");
     const button = $("writeBtn");
@@ -108,23 +125,57 @@
     status.textContent = "";
     button.disabled = true;
     button.textContent = "Writing...";
+    const prevSnapshot = state.about ? { headlines: [...state.headlines], about: state.about } : null;
+    let raw = "";
+    let revealed = false;
+    let receivedDone = false;
+    let streamError = null;
     try {
-      const response = await fetch("/profile/draft", {
+      const response = await fetch("/profile/draft/stream", {
         method: "POST",
         headers: { "Content-Type": "application/json", ...(await guestCheckHeaders($("turnstileBox"))) },
         body: JSON.stringify({ source_text: source, target_role: state.role.trim(), tone: state.tone }),
       });
       if (!response.ok) { status.textContent = await errorMessage(response); return; }
-      const profile = await response.json();
-      // Keep the text being replaced, including edits made while waiting.
-      if (state.about) previous = { headlines: state.headlines, about: state.about };
-      state = { ...state, headlines: profile.headlines, about: profile.about };
-      save();
-      render();
-      $("profileResult").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.input === "keyboard" ? "instant" : "smooth" });
-      track("profile_write");
+      await window.readSSE(response, (event) => {
+        if (event.event === "chunk") {
+          raw += event.data || "";
+          if (!revealed) {
+            revealed = true;
+            if (prevSnapshot) previous = prevSnapshot;
+            $("headlineList").replaceChildren();
+            $("aboutInput").value = "";
+            showCount($("aboutCount"), 0, MAX_ABOUT);
+            $("profileResult").hidden = false;
+            $("profileResult").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.input === "keyboard" ? "instant" : "smooth" });
+          }
+          const parsed = window.parsePartialJson?.(raw);
+          if (!parsed || typeof parsed !== "object") return;
+          if (Array.isArray(parsed.headlines)) updateStreamingHeadlines(parsed.headlines);
+          if (typeof parsed.about === "string") {
+            $("aboutInput").value = parsed.about;
+            showCount($("aboutCount"), parsed.about.length, MAX_ABOUT);
+          }
+        } else if (event.event === "done") {
+          receivedDone = true;
+          state = { ...state, headlines: event.profile.headlines, about: event.profile.about };
+          save();
+          render();
+          if (!revealed) {
+            $("profileResult").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.input === "keyboard" ? "instant" : "smooth" });
+          }
+          track("profile_write");
+        } else if (event.event === "error") {
+          streamError = event.detail || "Something went wrong. Please try again.";
+        }
+      });
+      if (streamError) {
+        status.textContent = streamError;
+        if (!receivedDone) render();
+      }
     } catch {
       status.textContent = "Could not reach the server. Check your connection and try again.";
+      if (!receivedDone) render();
     } finally {
       button.disabled = false;
       button.textContent = "Write headline and About";

@@ -110,6 +110,39 @@
     return body && typeof body.detail === "string" ? body.detail : "Something went wrong. Please try again.";
   }
 
+  function renderStreamingQuestions(questions) {
+    const list = $("kitList");
+    for (let i = 0; i < questions.length; i += 1) {
+      const q = questions[i];
+      if (!q || typeof q !== "object") continue;
+      let item = list.children[i];
+      if (!item) {
+        item = el("li", "kit-item");
+        item.append(el("span", "kit-skill", ""), el("h3", "", ""));
+        const follow = el("p", "kit-follow", "");
+        follow.hidden = true;
+        const signals = el("div", "kit-signals");
+        signals.append(signal("Strong answer", "", "kit-strong"), signal("Weak answer", "", "kit-weak"));
+        item.append(follow, signals);
+        list.append(item);
+      }
+      const skillEl = item.querySelector(".kit-skill");
+      const qEl = item.querySelector("h3");
+      const followEl = item.querySelector(".kit-follow");
+      const strongEl = item.querySelector(".kit-strong p");
+      const weakEl = item.querySelector(".kit-weak p");
+      if (skillEl) skillEl.textContent = typeof q.skill === "string" ? q.skill : "";
+      if (qEl) qEl.textContent = typeof q.question === "string" ? q.question : "";
+      if (followEl) {
+        const hasFollow = typeof q.follow_up === "string" && q.follow_up.trim();
+        followEl.hidden = !hasFollow;
+        followEl.textContent = hasFollow ? `Follow up: ${q.follow_up}` : "";
+      }
+      if (strongEl) strongEl.textContent = typeof q.strong === "string" ? q.strong : "";
+      if (weakEl) weakEl.textContent = typeof q.weak === "string" ? q.weak : "";
+    }
+  }
+
   async function build() {
     const status = $("buildStatus");
     const button = $("buildBtn");
@@ -122,8 +155,12 @@
     status.textContent = "";
     button.disabled = true;
     button.textContent = "Building...";
+    let raw = "";
+    let revealed = false;
+    let receivedDone = false;
+    let streamError = null;
     try {
-      const response = await fetch("/interview/kit", {
+      const response = await fetch("/interview/kit/stream", {
         method: "POST",
         headers: { "Content-Type": "application/json", ...(await guestCheckHeaders($("turnstileBox"))) },
         body: JSON.stringify({ job_text: job, length: state.length }),
@@ -132,11 +169,43 @@
         status.textContent = await errorMessage(response);
         return;
       }
-      replaceSheet({ kit: await response.json() });
-      $("kitResult").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.input === "keyboard" ? "instant" : "smooth" });
-      track("interview_kit_build");
+      await window.readSSE(response, (event) => {
+        if (event.event === "chunk") {
+          raw += event.data || "";
+          if (!revealed) {
+            revealed = true;
+            $("kitRole").textContent = "Writing questions...";
+            $("kitList").replaceChildren();
+            $("kitScore").textContent = "";
+            $("kitResult").hidden = false;
+            $("kitResult").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.input === "keyboard" ? "instant" : "smooth" });
+          }
+          const parsed = window.parsePartialJson?.(raw);
+          if (!parsed || typeof parsed !== "object") return;
+          if (typeof parsed.role === "string" && parsed.role.trim()) {
+            $("kitRole").textContent = parsed.role;
+          }
+          if (Array.isArray(parsed.questions)) {
+            renderStreamingQuestions(parsed.questions);
+          }
+        } else if (event.event === "done") {
+          receivedDone = true;
+          replaceSheet({ kit: event.kit });
+          if (!revealed) {
+            $("kitResult").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.input === "keyboard" ? "instant" : "smooth" });
+          }
+          track("interview_kit_build");
+        } else if (event.event === "error") {
+          streamError = event.detail || "Something went wrong. Please try again.";
+        }
+      });
+      if (streamError) {
+        status.textContent = streamError;
+        if (!receivedDone) render();
+      }
     } catch {
       status.textContent = "Could not reach the server. Check your connection and try again.";
+      if (!receivedDone) render();
     } finally {
       button.disabled = false;
       button.textContent = "Build interview kit";

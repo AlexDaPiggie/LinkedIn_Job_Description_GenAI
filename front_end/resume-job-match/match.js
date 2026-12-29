@@ -120,6 +120,41 @@ function render(report, isExample) {
   resultsEl.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.input === "keyboard" ? "instant" : "smooth", block: "start" });
 }
 
+let activeRunId = 0;
+let activeQueue = null;
+
+function sectionNode(event) {
+  if (event.kind === "missing_required") {
+    return block("Missing required skills", "Only add the ones you really have.", chips(event.items, ""));
+  }
+  if (event.kind === "missing_optional") {
+    return block("Missing nice-to-haves", "", chips(event.items, "match-chip-optional"));
+  }
+  if (event.kind === "matched") {
+    return block("Found in your resume", "", chips(event.items, "lp-chip-ok"));
+  }
+  if (event.kind === "missing_keywords") {
+    return block(
+      "Words the job repeats that your resume never uses",
+      "Not all of these matter. Use the ones that describe your work.",
+      chips(event.items, "match-chip-optional"),
+    );
+  }
+  if (event.kind === "experience") {
+    return block("Years of experience", experienceText(event.data));
+  }
+  if (event.kind === "checks") {
+    const list = el("ul", "match-checks");
+    event.items.forEach((check) => {
+      const item = el("li", check.ok ? "is-ok" : "is-fix");
+      item.append(el("b", "", check.ok ? "Pass" : "Review"), el("span", "", check.message));
+      list.append(item);
+    });
+    return block("Resume basics", "", list);
+  }
+  return null;
+}
+
 async function runMatch(isExample = false) {
   if (buttonEl.disabled) return;
   const resume = resumeEl.value.trim();
@@ -136,8 +171,16 @@ async function runMatch(isExample = false) {
   buttonEl.disabled = true;
   exampleEl.disabled = true;
   buttonEl.textContent = "Comparing...";
+  activeRunId += 1;
+  const runId = activeRunId;
+  activeQueue?.cancel();
+  let detailEl = null;
+  activeQueue = window.createStreamQueue((node) => {
+    if (runId !== activeRunId || !detailEl || !node) return;
+    detailEl.append(node);
+  });
   try {
-    const response = await fetch("/match", {
+    const response = await fetch("/match/stream", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ resume_text: resume, job_text: job }),
@@ -146,15 +189,35 @@ async function runMatch(isExample = false) {
       statusEl.textContent = await readError(response);
       return;
     }
-    const report = await response.json();
-    render(report, isExample);
-    track("resume_match", { score: report.score });
+    await window.readSSE(response, (event) => {
+      if (runId !== activeRunId) return;
+      if (event.event === "head") {
+        const score = el("div", "report-head");
+        const headline = event.score === null ? "Match score unavailable" : `${event.score} / 100 match score`;
+        score.append(el("h2", "", headline));
+        if (isExample) score.append(el("p", "report-context", "Example - Jordan Lee for Senior Backend Engineer"));
+        score.append(el("p", "match-verdict", event.score === null ? event.note : verdict(event.score)));
+        detailEl = el("div", "report-detail");
+        resultsEl.replaceChildren(score, detailEl);
+        resultsEl.hidden = false;
+        resultsEl.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.input === "keyboard" ? "instant" : "smooth", block: "start" });
+      } else if (event.event === "section") {
+        const node = sectionNode(event);
+        if (node) activeQueue.push(node);
+      } else if (event.event === "done") {
+        track("resume_match", { score: event.score });
+      }
+    });
   } catch {
-    statusEl.textContent = "Could not reach the server. Check your connection and try again.";
+    if (runId === activeRunId) {
+      statusEl.textContent = "Could not reach the server. Check your connection and try again.";
+    }
   } finally {
-    buttonEl.disabled = false;
-    exampleEl.disabled = false;
-    buttonEl.textContent = "Compare";
+    if (runId === activeRunId) {
+      buttonEl.disabled = false;
+      exampleEl.disabled = false;
+      buttonEl.textContent = "Compare";
+    }
   }
 }
 

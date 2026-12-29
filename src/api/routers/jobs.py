@@ -10,7 +10,6 @@ import os
 from collections.abc import Iterator
 
 from fastapi import APIRouter, Depends, File, Header, HTTPException, Request, UploadFile
-from fastapi.responses import StreamingResponse
 
 from src.agent.job_agent import JobAgent
 from src.agent.prompts import QUICK_ACTIONS, SECTION_LABELS
@@ -31,8 +30,11 @@ from src.api.services import (
     list_questions,
     quick_edit_job_description,
     regenerate_section_job_description,
+    sse_response,
     stream_generate_job_description,
+    stream_quick_edit_job_description,
     stream_refine_job_description,
+    stream_regenerate_section_job_description,
     to_sse,
 )
 from src.credits import ledger
@@ -47,18 +49,13 @@ from src.security.turnstile import turnstile_enabled
 router = APIRouter()
 
 ALLOWED_UPLOAD_EXTENSIONS = (".pdf", ".docx", ".doc", ".txt", ".md")
-SSE_HEADERS = {"Cache-Control": "no-cache", "Connection": "keep-alive"}
 ALLOWED_EVENTS = {"quick_action", "section_regen", "refine_click", "pack_view", "pack_click", "export", "upload"}
 MAX_REFINE_CHARS = 2000
 
 
-def _sse_response(event_stream: Iterator[str]) -> StreamingResponse:
+def _sse_response(event_stream: Iterator[str]):
     """Wraps an event iterator in a Server-Sent Events response."""
-    return StreamingResponse(
-        event_stream,
-        media_type="text/event-stream",
-        headers=SSE_HEADERS,
-    )
+    return sse_response(event_stream)
 
 
 @router.api_route("/health", methods=["GET", "HEAD"])
@@ -235,6 +232,56 @@ def quick_edit(
         raise HTTPException(status_code=502, detail=_public_error(exc))
 
 
+@router.post("/regenerate-section/stream")
+def regenerate_section_stream(
+    payload: SectionRequest,
+    request: Request,
+    user_id: str | None = Depends(get_optional_user_id_from_auth),
+    x_turnstile_token: str | None = Header(default=None),
+):
+    """Streams a single-section rewrite as Server-Sent Events (free)."""
+    if payload.section not in SECTION_LABELS:
+        raise HTTPException(status_code=422, detail="Unknown section")
+    guard_free_llm_call(request, user_id, x_turnstile_token)
+
+    def event_stream() -> Iterator[str]:
+        try:
+            for event in stream_regenerate_section_job_description(
+                payload.company_name, payload.current_draft, payload.section,
+                payload.skipped_fields, payload.job_info, payload.provider, payload.model,
+            ):
+                yield to_sse(event)
+        except Exception as exc:
+            yield to_sse({"event": "error", "detail": _public_error(exc)})
+
+    return _sse_response(event_stream())
+
+
+@router.post("/quick-edit/stream")
+def quick_edit_stream(
+    payload: QuickEditRequest,
+    request: Request,
+    user_id: str | None = Depends(get_optional_user_id_from_auth),
+    x_turnstile_token: str | None = Header(default=None),
+):
+    """Streams a one-click edit as Server-Sent Events (free)."""
+    if payload.action not in QUICK_ACTIONS:
+        raise HTTPException(status_code=422, detail="Unknown action")
+    guard_free_llm_call(request, user_id, x_turnstile_token)
+
+    def event_stream() -> Iterator[str]:
+        try:
+            for event in stream_quick_edit_job_description(
+                payload.company_name, payload.current_draft, payload.action,
+                payload.skipped_fields, payload.job_info, payload.provider, payload.model,
+            ):
+                yield to_sse(event)
+        except Exception as exc:
+            yield to_sse({"event": "error", "detail": _public_error(exc)})
+
+    return _sse_response(event_stream())
+
+
 @router.post("/regenerate-section")
 def regenerate_section(
     payload: SectionRequest,
@@ -253,6 +300,31 @@ def regenerate_section(
         )
     except Exception as exc:
         raise HTTPException(status_code=502, detail=_public_error(exc))
+
+
+@router.post("/regenerate-section/stream")
+def regenerate_section_stream(
+    payload: SectionRequest,
+    request: Request,
+    user_id: str | None = Depends(get_optional_user_id_from_auth),
+    x_turnstile_token: str | None = Header(default=None),
+):
+    """Streams a single-section rewrite as Server-Sent Events (free)."""
+    if payload.section not in SECTION_LABELS:
+        raise HTTPException(status_code=422, detail="Unknown section")
+    guard_free_llm_call(request, user_id, x_turnstile_token)
+
+    def event_stream() -> Iterator[str]:
+        try:
+            for event in stream_regenerate_section_job_description(
+                payload.company_name, payload.current_draft, payload.section,
+                payload.skipped_fields, payload.job_info, payload.provider, payload.model,
+            ):
+                yield to_sse(event)
+        except Exception as exc:
+            yield to_sse({"event": "error", "detail": _public_error(exc)})
+
+    return _sse_response(event_stream())
 
 
 @router.post("/quality")

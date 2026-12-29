@@ -6,6 +6,8 @@ import threading
 from collections import OrderedDict
 from collections.abc import Iterator
 
+from fastapi.responses import StreamingResponse
+
 from src.agent.doc_parser import extract_text_from_file
 from src.agent.job_agent import JobAgent
 from src.agent.parser import parse_extracted_doc
@@ -28,6 +30,7 @@ EXTRACTION_MODEL = "google/gemini-2.5-flash-lite"
 EXTRACTION_DEFAULT_FALLBACKS = ["openai/gpt-4o-mini"]
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 CACHE_MAX_ENTRIES = 200
+SSE_HEADERS = {"Cache-Control": "no-cache", "Connection": "keep-alive", "X-Accel-Buffering": "no"}
 
 _cache: "OrderedDict[str, dict]" = OrderedDict()
 _cache_lock = threading.Lock()
@@ -241,6 +244,42 @@ def regenerate_section_job_description(
     }
 
 
+def stream_quick_edit_job_description(
+    company_name: str,
+    draft: JobDescriptionDraft,
+    action: str,
+    skipped_fields: list[str],
+    job_info: dict,
+    provider: str,
+    model: str,
+) -> Iterator[dict]:
+    """Streams a one-click edit and attaches a quality report to the done event."""
+    for event in JobAgent().stream_quick_edit(
+        company_name, draft, action, provider, model, skipped_fields
+    ):
+        if event.get("event") == "done":
+            event["quality"] = build_quality_report(event["draft"], job_info).model_dump()
+        yield event
+
+
+def stream_regenerate_section_job_description(
+    company_name: str,
+    draft: JobDescriptionDraft,
+    section: str,
+    skipped_fields: list[str],
+    job_info: dict,
+    provider: str,
+    model: str,
+) -> Iterator[dict]:
+    """Streams a section rewrite and attaches a quality report to the done event."""
+    for event in JobAgent().stream_regenerate_section(
+        company_name, draft, section, provider, model, skipped_fields
+    ):
+        if event.get("event") == "done":
+            event["quality"] = build_quality_report(event["draft"], job_info).model_dump()
+        yield event
+
+
 def to_sse(event: dict) -> str:
     """Formats an event as a Server-Sent Events `data:` message.
 
@@ -251,6 +290,15 @@ def to_sse(event: dict) -> str:
         The encoded message including the trailing blank line.
     """
     return f"data: {json.dumps(event)}\n\n"
+
+
+def sse_response(event_stream: Iterator[str]) -> StreamingResponse:
+    """Wraps an event iterator in a Server-Sent Events response."""
+    return StreamingResponse(
+        event_stream,
+        media_type="text/event-stream",
+        headers=SSE_HEADERS,
+    )
 
 
 def extract_job_info_from_doc(file_bytes: bytes, filename: str) -> dict:
