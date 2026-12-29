@@ -55,7 +55,7 @@ Use thin neutral borders and soft offset shadows. Inputs are white with clear bo
 - **Placeholders:** text a visitor must replace, such as `[Company Name]`, sits in `<mark class="fill">`.
 - **Category tones:** templates carry one muted tone per category (`[data-category]` sets `--cat`, `--cat-line`, `--cat-ink`): Engineering ice, Product sand, Data teal, Sales clay, Operations olive. Use them on card heads, badges, filters and the template sheet head only.
 - **Tools directory:** hiring tools are ice, job seeker tools are sand.
-- **Stage:** the tool area cools toward its lower edge with soft diagonal light ribbons across the stage (disabled on phones and forced-colors), then the white reading area starts.
+- **Stage:** the tool area cools toward its lower edge with user-authorized beveled pale-blue glass diagonal ribbons across the stage (matching `.glass-word`, disabled on phones and forced-colors), then the white reading area starts.
 - **Side card and arrows:** the card beside a page is quiet ice, never dark, so the sheet stays the main object. Inner pages use one drawn arrow. A missing field is explained right under that field.
 - **Panels:** questions and related links sit in one bordered panel with row rules. Tool run buttons sit on an ice band that runs edge to edge across the sheet, and it is the foot of the sheet until there is a result. The preview in the post writer and resume builder is the ice half of the sheet, not a card on top of it.
 - **Verdicts:** results use bordered tags, red for a fix, amber for a look, green for a pass.
