@@ -192,7 +192,7 @@ const person=(a,i)=>`<article class="person up1" style="--d:${.15+i*.1}s">
  <p class="pdesc">${esc(a.desc)}</p>
  <p class="ptags">${(a.skills||[]).map(s=>`<span class="chipo">${esc(s)}</span>`).join('')}</p>
  <p class="plinks">${(a.contacts||[]).map(c=>`<a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)} <span class="arr">↗</span></a>`).join('')}</p>
- ${a.donation_qr?`<div class="tipjar"><a href="${esc(a.donation_url)}" target="_blank" rel="noopener"><img src="${esc(root(a.donation_qr))}" alt="Donation QR code for ${esc(a.name)}" width="92" height="92" loading="lazy"></a><p>"${esc(a.donation_caption)}&nbsp;${a.donation_icon==='crying-face'?cryingFace:cryingSkull}"<small>Scan or click to support</small></p></div>`:''}
+ ${a.donation_qr?`<div class="tipjar"><a href="${esc(a.donation_url)}" target="_blank" rel="noopener"><img src="${esc(root(a.donation_qr))}" alt="PayPal QR code for ${esc(a.name)}" width="92" height="92" loading="lazy"></a><p>"${esc(a.donation_caption)}&nbsp;${a.donation_icon==='crying-face'?cryingFace:cryingSkull}"<small>Scan or click to support</small></p></div>`:''}
 </article>`;
 const people=$('#people');
 fetch('/data/authors.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(list=>{people.innerHTML=list.map(person).join('');if(location.hash==='#authors')$('#authors').scrollIntoView()}).catch(e=>{console.warn('Authors failed to load:',e);people.innerHTML='<p class="fail">Failed to load authors.</p>'});
